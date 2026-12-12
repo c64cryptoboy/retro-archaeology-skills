@@ -579,8 +579,15 @@ def interval_union_size(intervals: Sequence[tuple[int, int]]) -> int:
 def _display_instruction(value: dict[str, Any] | None) -> str:
     if value is None:
         return "—"
-    location = value["address"] if value["address"] is not None else value["offset"]
-    return f"${location:04X} {value['bytes']:<6} {value['text']}"
+    text = value["text"]
+    if value["address"] is None:
+        location = f"offset ${value['offset']:04X}"
+        if value.get("mode") == "rel":
+            # Older reports formatted the region offset as a CPU program counter.
+            text = anchor.unmapped_branch_text(value["mnemonic"], value["operand"])
+    else:
+        location = f"${value['address']:04X}"
+    return f"{location} {value['bytes']:<6} {text}"
 
 
 def render_markdown(report: dict[str, Any]) -> str:

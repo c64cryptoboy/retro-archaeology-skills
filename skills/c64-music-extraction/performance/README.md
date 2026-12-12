@@ -13,18 +13,18 @@ python3 performance_midi.py --type 1 examples/lantern-relay.json editable.mid
 python3 -B -m unittest discover -s tests -v
 ```
 
-Or import the same writer and pass a decoded dictionary and an output path:
+The CLI and `load_ledger` reject duplicate keys within any JSON object before writing MIDI.  For example, a second `notes` list could otherwise erase a voice's attacks.  The writer still accepts a dictionary, but it cannot detect keys already discarded by another decoder.
 
 ```python
-import json
-from pathlib import Path
-from performance_midi import write_performance_midi
+from performance_midi import load_ledger, write_performance_midi
 
-ledger = json.loads(Path('examples/lantern-relay.json').read_text())
+ledger = load_ledger('examples/lantern-relay.json')
 write_performance_midi(ledger, 'editable.mid', smf_type=1)
 ```
 
 For legacy single-track Type 0, omit `--type 1` or call `write_performance_midi(ledger, path)` as before.  This is the format of the bundled MIDI fixture, not the editable master.
+
+For a complete example starting with SID stores rather than authored notes, [turn the Glass Steps capture into editable MIDI](../examples/ordered-capture/README.md#turn-these-writes-into-editable-midi).
 
 ### Supply the evidence, not just the notes
 

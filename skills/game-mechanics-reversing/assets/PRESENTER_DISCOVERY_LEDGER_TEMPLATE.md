@@ -63,6 +63,7 @@ Use one row per meaningful action or state transition rather than one row per ro
 - [ ] Every unusual-design item has a purpose disposition before final route synthesis, including unused alternates and recovery functions.
 - [ ] Gameplay-function hypotheses and documented authorial intent are labeled separately.
 - [ ] Every SKIP has a reason.
+- [ ] Check each SAY note against the current narration at its planned cue, even if marked integrated.  Reopen missing or changed notes after cuts.
 - [ ] Every step records hidden time/update/hazard costs where applicable.
 - [ ] Required health/resources/weight/equipment/state are explicit.
 - [ ] Every irreversible action has preparation and failure consequences.

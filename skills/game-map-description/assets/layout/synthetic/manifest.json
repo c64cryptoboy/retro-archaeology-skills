@@ -1,0 +1,847 @@
+{
+  "format": "sealed-map-fixtures-v1",
+  "purpose": "Independent held-out inputs for a frozen automatic-layout evaluation; no expected positions or routes.",
+  "fixture_count": 8,
+  "provenance": {
+    "author": "Independent fixture-preparation agent",
+    "basis": "Schema and existing map validator only; no layout implementation, implementation tests, existing example maps, or source games were read.",
+    "synthetic": true,
+    "implementation_invoked": false,
+    "construction": "Topology, labels, and opaque identifiers were authored for this set.  Input record order was deterministically shuffled, without deriving coordinates.",
+    "access_boundary": "The main implementation author must not read this directory before code freeze."
+  },
+  "definitions": {
+    "nominal_graph": "One vertex per room; collapse all exit records to unique directed (from,to) pairs.  Ignore transition outcomes and exit outcomes for this graph.  Include all exit states, not only initial exits.",
+    "potential_graph": "Start with the nominal graph, then add each exit outcome and each transition outcome with a room destination as an arc from its source.  Collapse duplicate arcs.  Non-room outcomes are not vertices.  This is a structural union, not a claim of guaranteed reachability, equal probabilities, or simultaneously enabled conditions.",
+    "undirected_graph": "Discard arc orientation and collapse parallel pairs, retaining every room, including isolated rooms.",
+    "undirected_cycle_rank": "Undirected edge count minus room count plus weak-component count.",
+    "components": "Lists of room-ID sets; component order and member order are immaterial.",
+    "exit_return_classification": "For each exit record, prefer an opposite-direction return from its nominal target.  Otherwise classify any direct return as mismatched, or no return as one-way.  These are record counts, not collapsed-arc counts, and say nothing about indirect paths or random return guarantees.",
+    "compass": "Constrain every same-region cardinal nominal exit jointly, including conditional and dynamic exits.  Horizontal directions require equal y and strict x order; vertical compass directions require equal x and strict y order.  Distinct rooms must not share regional coordinates.  UP/DOWN, IN/OUT, cross-region exits, random alternatives, and transitions do not create planar compass constraints.",
+    "planarity": "Abstract undirected simple graph planarity, independently of compass feasibility, bends, edge routing, or whether semantic links can be displayed as listed links.",
+    "minimum_listed_compass_exceptions": "Fewest cardinal exit constraints that must be explicitly excluded to allow injective geometry while retaining the original semantic records.  No particular exception is prescribed."
+  },
+  "fixture_contract": {
+    "forbidden_input_fields": [
+      "position",
+      "coordinates",
+      "bend_points",
+      "waypoints",
+      "entry_order"
+    ],
+    "allowed_input_layout_modes": [
+      "auto",
+      "listed"
+    ],
+    "positioned_rooms": 0,
+    "preplacement_planar_validated_exits": 0,
+    "pixel_or_coordinate_expectations": false,
+    "all_current_exit_layout_modes": "auto",
+    "note": "AUTO with absent positions is intentionally valid before placement, including contradictory inputs.  Schema acceptance alone is not a geometry result."
+  },
+  "fixtures": [
+    {
+      "input": "inputs/01.json",
+      "expected": {
+        "categories": [
+          "compass-grid",
+          "reciprocal-exits"
+        ],
+        "compass": {
+          "status": "feasible",
+          "constraint_count": 14,
+          "reason": "Equality classes admit strict acyclic axis orders, with no forced room coincidence."
+        },
+        "planarity": {
+          "nominal": "planar",
+          "potential": "planar",
+          "proof": "The underlying simple graph is the Cartesian product of paths on two and three vertices."
+        },
+        "room_count": 6,
+        "region_count": 1,
+        "exit_record_count": 14,
+        "transition_record_count": 0,
+        "exit_return_classification": {
+          "opposite_return_records": 14,
+          "mismatched_return_records": 0,
+          "one_way_direct_records": 0
+        },
+        "nominal_graph": {
+          "unique_directed_arc_count": 14,
+          "undirected_edge_count": 7,
+          "weak_components": [
+            [
+              "mp9",
+              "qx6",
+              "rk7",
+              "sd4",
+              "tb3",
+              "va2"
+            ]
+          ],
+          "strong_components": [
+            [
+              "mp9",
+              "qx6",
+              "rk7",
+              "sd4",
+              "tb3",
+              "va2"
+            ]
+          ],
+          "undirected_cycle_rank": 2,
+          "undirected_degree_multiset": [
+            2,
+            2,
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        "potential_graph": {
+          "unique_directed_arc_count": 14,
+          "undirected_edge_count": 7,
+          "weak_components": [
+            [
+              "mp9",
+              "qx6",
+              "rk7",
+              "sd4",
+              "tb3",
+              "va2"
+            ]
+          ],
+          "strong_components": [
+            [
+              "mp9",
+              "qx6",
+              "rk7",
+              "sd4",
+              "tb3",
+              "va2"
+            ]
+          ],
+          "undirected_cycle_rank": 2,
+          "undirected_degree_multiset": [
+            2,
+            2,
+            2,
+            2,
+            3,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "input": "inputs/02.json",
+      "expected": {
+        "categories": [
+          "asymmetric-exits",
+          "one-way-exits",
+          "mismatched-return",
+          "conditional-exit"
+        ],
+        "compass": {
+          "status": "feasible",
+          "constraint_count": 6,
+          "reason": "Equality classes admit strict acyclic axis orders, with no forced room coincidence.  The IN return has no compass constraint."
+        },
+        "planarity": {
+          "nominal": "planar",
+          "potential": "planar",
+          "proof": "The underlying simple graph is a cycle on five vertices."
+        },
+        "room_count": 5,
+        "region_count": 1,
+        "exit_record_count": 7,
+        "transition_record_count": 0,
+        "exit_return_classification": {
+          "opposite_return_records": 2,
+          "mismatched_return_records": 2,
+          "one_way_direct_records": 3
+        },
+        "nominal_graph": {
+          "unique_directed_arc_count": 7,
+          "undirected_edge_count": 5,
+          "weak_components": [
+            [
+              "dw9",
+              "hc8",
+              "kt1",
+              "pf3",
+              "zm6"
+            ]
+          ],
+          "strong_components": [
+            [
+              "dw9",
+              "hc8",
+              "kt1",
+              "pf3",
+              "zm6"
+            ]
+          ],
+          "undirected_cycle_rank": 1,
+          "undirected_degree_multiset": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "potential_graph": {
+          "unique_directed_arc_count": 7,
+          "undirected_edge_count": 5,
+          "weak_components": [
+            [
+              "dw9",
+              "hc8",
+              "kt1",
+              "pf3",
+              "zm6"
+            ]
+          ],
+          "strong_components": [
+            [
+              "dw9",
+              "hc8",
+              "kt1",
+              "pf3",
+              "zm6"
+            ]
+          ],
+          "undirected_cycle_rank": 1,
+          "undirected_degree_multiset": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "input": "inputs/03.json",
+      "expected": {
+        "categories": [
+          "vertical-exits",
+          "random-exit-outcomes",
+          "random-transition",
+          "non-room-outcomes",
+          "cross-region-exit"
+        ],
+        "outcome_counts": {
+          "exit_room_references": 3,
+          "transition_room_references": 3,
+          "transition_non_room_outcomes": 2
+        },
+        "compass": {
+          "status": "feasible",
+          "constraint_count": 4,
+          "reason": "Only the four same-region compass exits constrain geometry.  Vertical, IN/OUT, and transition outcomes do not impose compass vectors."
+        },
+        "planarity": {
+          "nominal": "planar",
+          "potential": "planar",
+          "proof": "The nominal simple graph is a path on six vertices.  Suppressing degree-two vertex wf4 in the potential simple graph yields K5 minus one edge, which is planar."
+        },
+        "room_count": 6,
+        "region_count": 2,
+        "exit_record_count": 10,
+        "transition_record_count": 2,
+        "exit_return_classification": {
+          "opposite_return_records": 8,
+          "mismatched_return_records": 1,
+          "one_way_direct_records": 1
+        },
+        "nominal_graph": {
+          "unique_directed_arc_count": 9,
+          "undirected_edge_count": 5,
+          "weak_components": [
+            [
+              "bz2",
+              "cj1",
+              "ht9",
+              "kn8",
+              "vr6",
+              "wf4"
+            ]
+          ],
+          "strong_components": [
+            [
+              "bz2",
+              "kn8",
+              "wf4"
+            ],
+            [
+              "cj1",
+              "ht9",
+              "vr6"
+            ]
+          ],
+          "undirected_cycle_rank": 0,
+          "undirected_degree_multiset": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "potential_graph": {
+          "unique_directed_arc_count": 14,
+          "undirected_edge_count": 10,
+          "weak_components": [
+            [
+              "bz2",
+              "cj1",
+              "ht9",
+              "kn8",
+              "vr6",
+              "wf4"
+            ]
+          ],
+          "strong_components": [
+            [
+              "bz2",
+              "cj1",
+              "ht9",
+              "kn8",
+              "vr6",
+              "wf4"
+            ]
+          ],
+          "undirected_cycle_rank": 5,
+          "undirected_degree_multiset": [
+            2,
+            3,
+            3,
+            4,
+            4,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "input": "inputs/04.json",
+      "expected": {
+        "categories": [
+          "disconnected-graph",
+          "multiple-regions",
+          "isolated-room"
+        ],
+        "compass": {
+          "status": "feasible",
+          "constraint_count": 7,
+          "reason": "Each regional constraint system is acyclic and has no forced room coincidence.  The isolated room has no constraints."
+        },
+        "planarity": {
+          "nominal": "planar",
+          "potential": "planar",
+          "proof": "The underlying simple graph is a forest with three connected components, including one isolated vertex."
+        },
+        "room_count": 7,
+        "region_count": 3,
+        "exit_record_count": 7,
+        "transition_record_count": 0,
+        "exit_return_classification": {
+          "opposite_return_records": 6,
+          "mismatched_return_records": 0,
+          "one_way_direct_records": 1
+        },
+        "nominal_graph": {
+          "unique_directed_arc_count": 7,
+          "undirected_edge_count": 4,
+          "weak_components": [
+            [
+              "bc4",
+              "qu7",
+              "yx1"
+            ],
+            [
+              "ft2",
+              "gv5",
+              "na8"
+            ],
+            [
+              "sp9"
+            ]
+          ],
+          "strong_components": [
+            [
+              "bc4",
+              "qu7"
+            ],
+            [
+              "ft2",
+              "gv5",
+              "na8"
+            ],
+            [
+              "sp9"
+            ],
+            [
+              "yx1"
+            ]
+          ],
+          "undirected_cycle_rank": 0,
+          "undirected_degree_multiset": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        "potential_graph": {
+          "unique_directed_arc_count": 7,
+          "undirected_edge_count": 4,
+          "weak_components": [
+            [
+              "bc4",
+              "qu7",
+              "yx1"
+            ],
+            [
+              "ft2",
+              "gv5",
+              "na8"
+            ],
+            [
+              "sp9"
+            ]
+          ],
+          "strong_components": [
+            [
+              "bc4",
+              "qu7"
+            ],
+            [
+              "ft2",
+              "gv5",
+              "na8"
+            ],
+            [
+              "sp9"
+            ],
+            [
+              "yx1"
+            ]
+          ],
+          "undirected_cycle_rank": 0,
+          "undirected_degree_multiset": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "input": "inputs/05.json",
+      "expected": {
+        "categories": [
+          "long-labels",
+          "shared-label-prefix",
+          "unicode-and-punctuation",
+          "dynamic-action-exit"
+        ],
+        "labels": {
+          "maximum_name_codepoints": 178,
+          "shared_prefix_room_ids": [
+            "ld6",
+            "wp2"
+          ],
+          "shared_prefix_codepoints": 177
+        },
+        "compass": {
+          "status": "feasible",
+          "constraint_count": 9,
+          "reason": "Equality classes admit strict acyclic axis orders, with no forced room coincidence, including the dynamic exit."
+        },
+        "planarity": {
+          "nominal": "planar",
+          "potential": "planar",
+          "proof": "The underlying simple graph is a cycle on four vertices with one pendant vertex."
+        },
+        "room_count": 5,
+        "region_count": 1,
+        "exit_record_count": 9,
+        "transition_record_count": 0,
+        "exit_return_classification": {
+          "opposite_return_records": 8,
+          "mismatched_return_records": 0,
+          "one_way_direct_records": 1
+        },
+        "nominal_graph": {
+          "unique_directed_arc_count": 9,
+          "undirected_edge_count": 5,
+          "weak_components": [
+            [
+              "av1",
+              "ck5",
+              "ld6",
+              "sm8",
+              "wp2"
+            ]
+          ],
+          "strong_components": [
+            [
+              "av1",
+              "ld6",
+              "sm8",
+              "wp2"
+            ],
+            [
+              "ck5"
+            ]
+          ],
+          "undirected_cycle_rank": 1,
+          "undirected_degree_multiset": [
+            1,
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        "potential_graph": {
+          "unique_directed_arc_count": 9,
+          "undirected_edge_count": 5,
+          "weak_components": [
+            [
+              "av1",
+              "ck5",
+              "ld6",
+              "sm8",
+              "wp2"
+            ]
+          ],
+          "strong_components": [
+            [
+              "av1",
+              "ld6",
+              "sm8",
+              "wp2"
+            ],
+            [
+              "ck5"
+            ]
+          ],
+          "undirected_cycle_rank": 1,
+          "undirected_degree_multiset": [
+            1,
+            2,
+            2,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "input": "inputs/06.json",
+      "expected": {
+        "categories": [
+          "genuinely-nonplanar-graph",
+          "noncompass-exits"
+        ],
+        "compass": {
+          "status": "feasible",
+          "constraint_count": 0,
+          "reason": "Vacuously feasible: all direction classes are nonplanar, so there are no compass inequalities."
+        },
+        "planarity": {
+          "nominal": "nonplanar",
+          "potential": "nonplanar",
+          "proof": "The underlying simple graph is exactly K3,3.  A simple planar bipartite graph on six vertices has at most eight edges; this graph has nine.",
+          "bipartition": [
+            [
+              "us3",
+              "eh7",
+              "pn1"
+            ],
+            [
+              "fc8",
+              "jw4",
+              "my6"
+            ]
+          ]
+        },
+        "room_count": 6,
+        "region_count": 1,
+        "exit_record_count": 18,
+        "transition_record_count": 0,
+        "exit_return_classification": {
+          "opposite_return_records": 18,
+          "mismatched_return_records": 0,
+          "one_way_direct_records": 0
+        },
+        "nominal_graph": {
+          "unique_directed_arc_count": 18,
+          "undirected_edge_count": 9,
+          "weak_components": [
+            [
+              "eh7",
+              "fc8",
+              "jw4",
+              "my6",
+              "pn1",
+              "us3"
+            ]
+          ],
+          "strong_components": [
+            [
+              "eh7",
+              "fc8",
+              "jw4",
+              "my6",
+              "pn1",
+              "us3"
+            ]
+          ],
+          "undirected_cycle_rank": 4,
+          "undirected_degree_multiset": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "potential_graph": {
+          "unique_directed_arc_count": 18,
+          "undirected_edge_count": 9,
+          "weak_components": [
+            [
+              "eh7",
+              "fc8",
+              "jw4",
+              "my6",
+              "pn1",
+              "us3"
+            ]
+          ],
+          "strong_components": [
+            [
+              "eh7",
+              "fc8",
+              "jw4",
+              "my6",
+              "pn1",
+              "us3"
+            ]
+          ],
+          "undirected_cycle_rank": 4,
+          "undirected_degree_multiset": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "input": "inputs/07.json",
+      "expected": {
+        "categories": [
+          "contradictory-compass-order"
+        ],
+        "compass": {
+          "status": "contradictory",
+          "constraint_count": 5,
+          "reason": "The EAST cycle requires x(tj4) < x(rv9) < x(kh2) < x(tj4).  Strict inequalities cannot contain a cycle.",
+          "strict_order_cycle": [
+            "tj4",
+            "rv9",
+            "kh2",
+            "tj4"
+          ],
+          "minimum_listed_compass_exceptions": 1
+        },
+        "planarity": {
+          "nominal": "planar",
+          "potential": "planar",
+          "proof": "The underlying simple graph is a triangle with one pendant vertex.  Compass contradiction does not imply graph nonplanarity."
+        },
+        "room_count": 4,
+        "region_count": 1,
+        "exit_record_count": 5,
+        "transition_record_count": 0,
+        "exit_return_classification": {
+          "opposite_return_records": 2,
+          "mismatched_return_records": 0,
+          "one_way_direct_records": 3
+        },
+        "nominal_graph": {
+          "unique_directed_arc_count": 5,
+          "undirected_edge_count": 4,
+          "weak_components": [
+            [
+              "bn6",
+              "kh2",
+              "rv9",
+              "tj4"
+            ]
+          ],
+          "strong_components": [
+            [
+              "bn6",
+              "kh2",
+              "rv9",
+              "tj4"
+            ]
+          ],
+          "undirected_cycle_rank": 1,
+          "undirected_degree_multiset": [
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        "potential_graph": {
+          "unique_directed_arc_count": 5,
+          "undirected_edge_count": 4,
+          "weak_components": [
+            [
+              "bn6",
+              "kh2",
+              "rv9",
+              "tj4"
+            ]
+          ],
+          "strong_components": [
+            [
+              "bn6",
+              "kh2",
+              "rv9",
+              "tj4"
+            ]
+          ],
+          "undirected_cycle_rank": 1,
+          "undirected_degree_multiset": [
+            1,
+            2,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "input": "inputs/08.json",
+      "expected": {
+        "categories": [
+          "contradictory-compass-coincidence"
+        ],
+        "compass": {
+          "status": "contradictory",
+          "constraint_count": 6,
+          "reason": "SOUTH la3→mo1 and NORTH qn5→la3 force equal x for mo1 and qn5.  WEST mo1→vp7 and EAST vp7→qn5 force equal y for mo1 and qn5.  These distinct same-region rooms would coincide, forbidden by the schema, even though axis inequalities alone are acyclic.",
+          "forced_coincidence_room_ids": [
+            "mo1",
+            "qn5"
+          ],
+          "minimum_listed_compass_exceptions": 1
+        },
+        "planarity": {
+          "nominal": "planar",
+          "potential": "planar",
+          "proof": "The underlying simple graph is K2,3, with bipartition {la3, vp7} and {dx8, mo1, qn5}."
+        },
+        "room_count": 5,
+        "region_count": 1,
+        "exit_record_count": 6,
+        "transition_record_count": 0,
+        "exit_return_classification": {
+          "opposite_return_records": 0,
+          "mismatched_return_records": 0,
+          "one_way_direct_records": 6
+        },
+        "nominal_graph": {
+          "unique_directed_arc_count": 6,
+          "undirected_edge_count": 6,
+          "weak_components": [
+            [
+              "dx8",
+              "la3",
+              "mo1",
+              "qn5",
+              "vp7"
+            ]
+          ],
+          "strong_components": [
+            [
+              "dx8"
+            ],
+            [
+              "la3",
+              "mo1",
+              "qn5",
+              "vp7"
+            ]
+          ],
+          "undirected_cycle_rank": 2,
+          "undirected_degree_multiset": [
+            2,
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        "potential_graph": {
+          "unique_directed_arc_count": 6,
+          "undirected_edge_count": 6,
+          "weak_components": [
+            [
+              "dx8",
+              "la3",
+              "mo1",
+              "qn5",
+              "vp7"
+            ]
+          ],
+          "strong_components": [
+            [
+              "dx8"
+            ],
+            [
+              "la3",
+              "mo1",
+              "qn5",
+              "vp7"
+            ]
+          ],
+          "undirected_cycle_rank": 2,
+          "undirected_degree_multiset": [
+            2,
+            2,
+            2,
+            3,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "inventory": "SHA256SUMS",
+  "validation_evidence": "validation/input-validation.json"
+}

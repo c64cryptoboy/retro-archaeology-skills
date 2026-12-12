@@ -50,6 +50,17 @@ def call(name, arguments, *, origin=None):
     return DisplayExpr('call', name, tuple(arguments), origin)
 
 
+def explicit_binary(symbol, left, right):
+    """Join already explicit operand texts without changing their grouping."""
+    # Parentheses around the whole power do not protect a literal's sign.
+    if symbol == '^':
+        if _NEGATIVE.fullmatch(left):
+            left = '(' + left + ')'
+        if _NEGATIVE.fullmatch(right):
+            right = '(' + right + ')'
+    return f'({left} {symbol} {right})'
+
+
 def precedence(expression):
     if expression.kind == 'binary':
         return PRECEDENCE[expression.token]

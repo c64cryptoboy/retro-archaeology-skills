@@ -60,7 +60,7 @@ python3 scripts/analyze_build_log.py BUILD.log \
 
 ### Portable analyzer scope
 
-The analyzer recognizes location-prefixed MSVC and Clang/MSBuild diagnostics, including `error :` and `warning :`, bare diagnostics, selected compiler/linker tool prefixes (including `cl : Command line error D8021` and `cl.exe : Command line warning D9002`), and common CMake/PowerShell failure lines.  Diagnostic recognition is line-shaped to avoid treating quoted commands, narrative mentions, or caret/source excerpts as failures.  Optional numeric MSBuild project prefixes are normalized for classification, including wrapper failures, without changing retained evidence.  Echo, `Write-Host`, and `Write-Output` command lines, including PowerShell `+ ` excerpts, are excluded, but source locations such as `echo.cpp(10)` are not commands; genuine PowerShell `+ CategoryInfo` errors remain recognized.  The success marker must occupy its own line, apart from surrounding whitespace; an echoed command containing the marker is not acceptance.  `first_error` remains the earliest recognized error in log order.
+The analyzer recognizes location-prefixed MSVC and Clang/MSBuild diagnostics, including `error :` and `warning :`, bare diagnostics, selected compiler/linker tool prefixes (including `cl : Command line error D8021` and `cl.exe : Command line warning D9002`), and common CMake/PowerShell failure lines.  Solution diagnostics such as `App.sln : error MSB4126: ...` count as errors even if a later line reports success.  Diagnostic recognition is line-shaped to avoid treating quoted commands, narrative mentions, or caret/source excerpts as failures.  Optional numeric MSBuild project prefixes are normalized for classification, including wrapper failures, without changing retained evidence.  Echo, `Write-Host`, and `Write-Output` command lines, including PowerShell `+ ` excerpts, are excluded, but source locations such as `echo.cpp(10)` are not commands; genuine PowerShell `+ CategoryInfo` errors remain recognized.  The success marker must occupy its own line, apart from surrounding whitespace; an echoed command containing the marker is not acceptance.  `first_error` remains the earliest recognized error in log order.
 
 UTF-8, UTF-8 BOM, and UTF-16 BOM decoding are supported.  The analyzer also recognizes ASCII-dominant BOM-less UTF-16LE by its alternating NUL-byte pattern; this is a bounded heuristic, not general encoding detection.  Damaged encodings retain decodable diagnostic lines and report `decoding_error` in JSON and text output.  That additional JSON field appears only when decoding fails; valid transcripts retain the existing field set.  A recognized error still fails; otherwise, a decoding error makes the result indeterminate, even with a success marker.  Existing CLI options, prior JSON fields, artifact hashing, and exit-code meanings are unchanged.  `warning_counts` now includes Clang `-W...` options and an `uncoded` bucket alongside existing compiler/linker codes.  Warning counts can include repeated diagnostics from the transcript and do not certify warning-free code or runtime acceptance.  Unrecognized diagnostic formats still require raw-log inspection.
 
@@ -68,17 +68,17 @@ UTF-8, UTF-8 BOM, and UTF-16 BOM decoding are supported.  The analyzer also reco
 
 First inspect the current settings-path implementation. Redirect only the launched process's settings root; do not rename or delete the contributor's normal profile. **Changing `LOCALAPPDATA` is not sufficient:** Windows shell-folder APIs such as `SHGetFolderPathW` do not use that environment override as the settings contract. Engine revisions supporting `MT_SETTINGS_DIR` explicitly honor that variable. An automated-test fallback folder is separate from the normal profile but is not necessarily fresh.
 
-For a revision verified to support `MT_SETTINGS_DIR`, run the following from `cmd.exe` after adjusting the checkout and profile paths.  The example explicitly changes to the **RetroDebugger checkout root**, because contributor builds resolve resources through their working directory.  Choose a new, unused profile directory:
+For a revision verified to support `MT_SETTINGS_DIR`, save the example as a `.cmd` file and adjust the checkout and profile paths.  Launch it in `cmd.exe`.  Use the **RetroDebugger checkout root** as the working directory so the contributor build can find its resources.  Use a new profile path for each run.  The script stops if it cannot create a fresh directory and scopes the override to the script and its child.
 
 ```bat
+@echo off
+setlocal
 cd /d "C:\develop\retrodebugger-work\RetroDebugger" || exit /b 1
-set "RD_ORIGINAL_MT_SETTINGS_DIR=%MT_SETTINGS_DIR%"
 set "MT_SETTINGS_DIR=C:\develop\retrodebugger-work\smoke-profile-new"
-mkdir "%MT_SETTINGS_DIR%"
-mkdir "%MT_SETTINGS_DIR%\logs"
-start "" /wait "C:\develop\retrodebugger-work\RetroDebugger\platform\Windows\bin\x64\Debug\c64d.exe" --log-dir "%MT_SETTINGS_DIR%\logs"
-set "MT_SETTINGS_DIR=%RD_ORIGINAL_MT_SETTINGS_DIR%"
-set "RD_ORIGINAL_MT_SETTINGS_DIR="
+mkdir "%MT_SETTINGS_DIR%" || exit /b 1
+mkdir "%MT_SETTINGS_DIR%\logs" || exit /b 1
+start "" /wait "platform\Windows\bin\x64\Debug\c64d.exe" --log-dir "%MT_SETTINGS_DIR%\logs"
+exit /b %errorlevel%
 ```
 
 Verify the runtime log's actual `pathToSettings` points to the intended directory before claiming isolated-profile acceptance. Prefer a per-child environment and exception-safe cleanup in scripted runners. If earlier runs used an ineffective override, correct the evidence claims, preserve current settings before further launches, and tell the user; do not silently call those runs clean-profile tests.

@@ -19,16 +19,16 @@ Do not mistake it for an exact source tree/build of the stock C64 BASIC V2 ROM, 
 
 ## ROM assets
 
-**ROM images are not bundled.**  Supply lawfully obtained files with the names below in `assets/roms/`, or set `C64_ROM_DIR` to your own ROM directory.  Their source URLs, revisions, sizes, and expected SHA-256 values are listed in [the ROM manifest](references/rom-manifest.md).  Verify supplied assets before analysis.  No download occurs during verification or ordinary tool use.
+**ROM images are not bundled.**  Supply lawfully obtained files with the names below in `assets/roms/`, or set `C64_ROM_DIR` to your own ROM directory.  Their source URLs, revisions, sizes, and expected SHA-256 values are listed in [the ROM manifest](references/rom-manifest.md).  From the skill directory, run `python3 scripts/rom-tool.py verify` before analysis.  No download occurs during verification or ordinary tool use.
 
-If you explicitly choose network acquisition, run the downloader yourself from the skill directory after reviewing [source and licensing notes](references/SOURCES.md):
+If assets are missing and you explicitly choose network acquisition, run the downloader yourself from the skill directory after reviewing [source and licensing notes](references/SOURCES.md):
 
 ```bash
 python3 scripts/download-roms.py
 python3 scripts/rom-tool.py verify
 ```
 
-The downloader verifies every source part and final image before an atomic install. Existing valid files are retained; invalid files refuse replacement unless `--replace-invalid` is supplied. Set `C64_ROM_DIR` or pass downloader `--output-dir` to use an external location.
+The downloader verifies every source part and final image before an atomic install. Existing valid files are retained; invalid files refuse replacement unless `--replace-invalid` is supplied.  The downloader also accepts `--output-dir` to select a different directory.
 
 Expected local filenames:
 

@@ -368,8 +368,17 @@ def fingerprint_digest(tokens: Sequence[Token]) -> str:
     return hashlib.sha256(encoded).hexdigest()[:16]
 
 
+def unmapped_branch_text(mnemonic: str, operand: int) -> str:
+    displacement = operand - 256 if operand >= 128 else operand
+    return f"{mnemonic} next{displacement:+d}"
+
+
 def instruction_json(instruction: Instruction) -> dict[str, Any]:
-    pc = instruction.address if instruction.address is not None else instruction.offset
+    if instruction.address is None and instruction.mode == "rel":
+        text = unmapped_branch_text(instruction.mnemonic, instruction.raw[1])
+    else:
+        operand = format_operand(instruction.mode, instruction.raw, instruction.address)
+        text = f"{instruction.mnemonic} {operand}".rstrip()
     return {
         "offset": instruction.offset,
         "address": instruction.address,
@@ -377,7 +386,7 @@ def instruction_json(instruction: Instruction) -> dict[str, Any]:
         "mnemonic": instruction.mnemonic,
         "mode": instruction.mode,
         "operand": instruction.operand,
-        "text": f"{instruction.mnemonic} {format_operand(instruction.mode, instruction.raw, pc)}".rstrip(),
+        "text": text,
     }
 
 

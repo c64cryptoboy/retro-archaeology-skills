@@ -18,6 +18,8 @@ def summarize(events):
     writes = []
     fetches = []
     for kind, value in events:
+        if type(value) is not int or not 0 <= value <= 0xFF:
+            raise ValueError("expected an integer byte for each write or fetch")
         if kind == "W":
             current = value
             writes.append(value)
@@ -43,6 +45,20 @@ class FetchWitness(unittest.TestCase):
         self.assertEqual(summary_a, summary_b)
         self.assertEqual(fetched_a, (TEMP,))
         self.assertEqual(fetched_b, (INITIAL,))
+
+    def test_non_byte_evidence_rejected(self):
+        for events in (
+            (("W", None), ("X", None), RESTORE),
+            (("W", 1), ("X", True), RESTORE),  # hit flag, not an opcode
+            (("W", -1), RESTORE),
+            (("W", 0x100), ("X", 0x100)),
+        ):
+            with self.subTest(events=events), self.assertRaises(ValueError):
+                summarize(events)
+
+    def test_byte_limits_allowed(self):
+        _, fetched = summarize((("W", 0), ("X", 0), ("W", 0xFF), ("X", 0xFF)))
+        self.assertEqual(fetched, (0, 0xFF))
 
     def test_stale_fetch_value_rejected(self):
         with self.assertRaisesRegex(ValueError, "inconsistent"):

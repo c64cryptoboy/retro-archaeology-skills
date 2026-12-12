@@ -13,6 +13,8 @@ observed in-map chain sectors, including trailers.  ``observed-payload.bin``
 and ``slack.bin`` concatenate only sectors with valid used-byte counts, stopping
 before an invalid count.  Their per-sector offsets are recorded in ``chain``.
 ``trailers.bin`` includes every observed sector's three trailer bytes.
+``chain_terminated`` records a zero link even if the final used-byte count
+is invalid.  It does not establish payload integrity.
 ``payload.bin`` is emitted only for an issue-free entry, after cross-link checks.
 Neither observed bytes nor an issue-free chain imply valid application content.
 Global ``issues`` concern allocation metadata; per-entry issues concern files.
@@ -141,6 +143,7 @@ def read_image(data: bytes) -> tuple[dict, dict[str, bytes]]:
             used = block[127]
             file_id = block[125] >> 2
             next_sector = ((block[125] & 3) << 8) | block[126]
+            terminated = next_sector == 0
             valid_used = used <= 125
             chain.append({
                 "sector": number, "atr_offset": 16 + (number - 1) * SECTOR_SIZE,
@@ -167,7 +170,6 @@ def read_image(data: bytes) -> tuple[dict, dict[str, bytes]]:
             payload_size += used
             slack_size += 125 - used
             number = next_sector
-            terminated = number == 0
         if len(chain) != declared_sectors:
             issues.append({"code": "sector_count_mismatch", "declared": declared_sectors,
                            "observed": len(chain)})

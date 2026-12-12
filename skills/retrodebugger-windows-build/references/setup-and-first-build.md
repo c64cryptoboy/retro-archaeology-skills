@@ -73,7 +73,7 @@ Install only missing components required by the agreed matrix. For an MSVC build
 
 ## 5. Run the first build without source edits
 
-From RetroDebugger's root, use the repository's current command.  In a Visual Studio developer PowerShell, a representative x64 MSVC Debug build without CUDA is:
+From RetroDebugger's root, use the repository's current command.  In a Visual Studio developer PowerShell, using a fresh log path, a representative x64 MSVC Debug build without CUDA is:
 
 ```powershell
 & .\build-windows.ps1 -Platform x64 -Configuration Debug -Compiler MSVC -SkipCuda *> ..\build-msvc-x64-debug.log

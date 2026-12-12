@@ -15,6 +15,8 @@ with open("input.sid", "rb") as stream:
 print(result["default"], result["selected"])
 ```
 
+Specify `--song` at most once.  The CLI rejects repeated options rather than letting the last one silently change the song or its interrupt source.
+
 Both interfaces return the default and selected records (JSON on stdout for the CLI).  Each record contains the 1-based `song`, `init_a` (song minus one), `speed_bit_index` (zero-based, counted from the least significant bit), `speed_bit` (0 or 1), and `initial_source`.  A selected bit value of 0 means VBI; 1 means CIA 1 Timer A.  This is the header's initial setup, not a measurement of calls per second or a prediction of timer reprogramming.
 
 | Fixed PSID header | Speed-bit index for songs above 32 |

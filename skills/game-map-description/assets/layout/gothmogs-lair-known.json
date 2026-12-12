@@ -1,0 +1,2944 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Gothmog's Lair -- known topology regression",
+  "scope": "Original C64 edition, all-unlocks directed movement.  Forced chute and random EAST use actual outcomes.  This is not a simultaneous-state or full-hazard map.  Rooms 1 and 60 are unreachable; 66 and 75 are transient and are represented by their actual outcomes, not room boxes.",
+  "sources": [
+    {
+      "id": "d1",
+      "label": "Decoded original D1 room and exit table",
+      "sha256": "c0a0d79b3f32f1462ad6bef5fd36c04039e2cf09d6d997d4aeb742fa6a026332"
+    },
+    {
+      "id": "logic",
+      "label": "Previously confirmed BASIC transition handlers",
+      "sha256": "3f94cf760d4548f2466e9615be47401d519fb9adb6f0a87a6edd625e66ae05a6"
+    }
+  ],
+  "regions": [
+    {
+      "id": "world",
+      "name": "Connected schematic",
+      "order": 1
+    }
+  ],
+  "rooms": [
+    {
+      "id": "2",
+      "name": "Curving Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "NORMAL START"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Pine Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Pine Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Pine Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Old Shack",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "First entry prints the OLD SHACK description."
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Clearing",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "First entry starts the woodpile question. YES exposes WATCH but leaves SNAKE present; NO/invalid/timeout permanently loses WATCH because the event rearm is defective."
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Pine Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Gravel Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Spruce Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Spruce Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Abandoned Ranger Station",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "The blocking tree initially prevents EAST."
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Field",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "Fresh dirt hints at the hidden shaft."
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Spruce Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Spruce Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Muddy Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "West bank of the river; BOAT starts here."
+      ]
+    },
+    {
+      "id": "23",
+      "name": "Damp Tunnel",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Muddy Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "East bank of the river; RAFT starts here."
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Deserted Miner'S Camp",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "26",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "27",
+      "name": "Redwood Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "28",
+      "name": "Redwood Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "29",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "First CAR entry can trigger the pothole. Foot-first entry consumes the event; CAR-first can strand the CAR until SANDBAGS are dropped here."
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Lake",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "Lake/shark event affects CHEST availability but does not alter the listed exits."
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Redwood Forest",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "34",
+      "name": "Bridge",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "35",
+      "name": "Winding Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "HARD START"
+      ]
+    },
+    {
+      "id": "36",
+      "name": "Narrow Road",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "37",
+      "name": "Raster City",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "On entry, fewer than 15 carried treasure points forces the player back to room 2. With at least 15 carried points, 250 total carried/in-CAR points wins."
+      ],
+      "flags": [
+        "ENDING CHECK"
+      ]
+    },
+    {
+      "id": "38",
+      "name": "Ghost Town",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "First entry adds 1 HP to every active positive-location entity from SWAMP DEMON through OLD MAN."
+      ]
+    },
+    {
+      "id": "39",
+      "name": "Footpath",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Trail",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "First/rearmed entry may open the PIT and force a fall with probability TW/60."
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Pit",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "The return to TRAIL exists only if ROPE was carried when the pit event fired.",
+        "Dark room: a light source is required."
+      ],
+      "flags": [
+        "DARK"
+      ]
+    },
+    {
+      "id": "42",
+      "name": "Drafty Cave",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "43",
+      "name": "Slanting Passage",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "44",
+      "name": "Narrow Tunnel",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "45",
+      "name": "Marsh",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "On first entry, FLASK is permanently hidden unless GLASSES are carried."
+      ]
+    },
+    {
+      "id": "46",
+      "name": "Mud Bog",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "47",
+      "name": "Swamp",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "48",
+      "name": "Swamp",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "49",
+      "name": "Weed Bog",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "Entry quicksand: SIGN prevents it; without SIGN, TW<=20 returns the player to room 46, while TW>20 is fatal."
+      ]
+    },
+    {
+      "id": "50",
+      "name": "Weed Bog",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "Entry quicksand: SIGN prevents it; without SIGN, TW<=20 returns the player to room 47, while TW>20 is fatal."
+      ]
+    },
+    {
+      "id": "51",
+      "name": "Swamp",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "52",
+      "name": "Swamp",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "53",
+      "name": "Swamp",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "id": "54",
+      "name": "Courtyard",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "55",
+      "name": "Hallway",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "56",
+      "name": "Living Room",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "EXAMINE FIREPLACE opens a route to room 59. Despite the prose, it never enters named room 60.",
+        "Dark room: a light source is required."
+      ],
+      "flags": [
+        "DARK"
+      ]
+    },
+    {
+      "id": "57",
+      "name": "Study",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "58",
+      "name": "Library",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "59",
+      "name": "Stairs",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "61",
+      "name": "Game Room",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "62",
+      "name": "Museum",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "EXAMINE activates GARGOYLE. The southward CHAPEL move is refused while JEWELED AMULET is carried.",
+        "Dark room: a light source is required."
+      ],
+      "flags": [
+        "DARK"
+      ]
+    },
+    {
+      "id": "63",
+      "name": "Chapel",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "64",
+      "name": "Gallery",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "65",
+      "name": "Corridor",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "SOUTH is intercepted by a forced COAL CHUTE sequence; room 66 is named but not occupied.",
+        "Dark room: a light source is required."
+      ],
+      "flags": [
+        "DARK"
+      ]
+    },
+    {
+      "id": "67",
+      "name": "Dining Room",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "68",
+      "name": "Parlor",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "69",
+      "name": "Cellar",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "70",
+      "name": "Huge Cavern",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "71",
+      "name": "Red Cave",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "72",
+      "name": "Gold Cave",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "EAST is intercepted before room 75 can be occupied and randomly uses one of room 75's six destination entries.",
+        "Dark room: a light source is required."
+      ],
+      "flags": [
+        "DARK"
+      ]
+    },
+    {
+      "id": "73",
+      "name": "Catacombs",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "74",
+      "name": "Tomb",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "SEARCH TOMB opens both eastward concealed-tunnel entrances, here and in room 44.",
+        "Dark room: a light source is required."
+      ],
+      "flags": [
+        "DARK"
+      ]
+    },
+    {
+      "id": "76",
+      "name": "Caved-In Mine Shaft",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "SEARCH POOL opens SOUTH to room 80; the search itself permits RAT to attack.",
+        "Dark room: a light source is required."
+      ],
+      "flags": [
+        "DARK"
+      ]
+    },
+    {
+      "id": "77",
+      "name": "Storage Room",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "78",
+      "name": "Hexagonal Chamber",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "79",
+      "name": "Black Cave",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    },
+    {
+      "id": "80",
+      "name": "Gothmog'S Lair",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "First arrival introduces DRAGON. The east vault route requires both an installed edge and the vault-open flag.",
+        "Dark room: a light source is required."
+      ],
+      "flags": [
+        "DARK"
+      ]
+    },
+    {
+      "id": "81",
+      "name": "Treasure Vault",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "notes": [
+        "Taking ARKENSTONE while THIEF or CUTTHROAT is alive seals both vault directions and starts suffocation. THROW DYNAMITE restores both directions; one final damage tick prints on that turn.",
+        "Dark room: a light source is required."
+      ],
+      "flags": [
+        "DARK"
+      ]
+    },
+    {
+      "id": "82",
+      "name": "Concealed Tunnel",
+      "region": "world",
+      "evidence": [
+        "d1"
+      ],
+      "flags": [
+        "DARK"
+      ],
+      "notes": [
+        "Dark room: a light source is required."
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "from": "2",
+      "direction": "south",
+      "to": "4",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "2",
+      "direction": "west",
+      "to": "37",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "3",
+      "direction": "east",
+      "to": "4",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "3",
+      "direction": "south",
+      "to": "6",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "4",
+      "direction": "north",
+      "to": "2",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "4",
+      "direction": "east",
+      "to": "5",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "4",
+      "direction": "south",
+      "to": "7",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "4",
+      "direction": "west",
+      "to": "3",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "5",
+      "direction": "south",
+      "to": "8",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "5",
+      "direction": "west",
+      "to": "4",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "6",
+      "direction": "north",
+      "to": "3",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "6",
+      "direction": "east",
+      "to": "7",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "6",
+      "direction": "south",
+      "to": "9",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "7",
+      "direction": "north",
+      "to": "4",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "7",
+      "direction": "east",
+      "to": "8",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "7",
+      "direction": "south",
+      "to": "10",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "7",
+      "direction": "west",
+      "to": "6",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "8",
+      "direction": "north",
+      "to": "5",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "8",
+      "direction": "south",
+      "to": "11",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "8",
+      "direction": "west",
+      "to": "7",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "9",
+      "direction": "north",
+      "to": "6",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "9",
+      "direction": "east",
+      "to": "10",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "10",
+      "direction": "north",
+      "to": "7",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "10",
+      "direction": "east",
+      "to": "11",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "10",
+      "direction": "south",
+      "to": "12",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "10",
+      "direction": "west",
+      "to": "9",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "11",
+      "direction": "north",
+      "to": "8",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "11",
+      "direction": "west",
+      "to": "10",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "12",
+      "direction": "north",
+      "to": "10",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "12",
+      "direction": "east",
+      "to": "16",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "13",
+      "direction": "east",
+      "to": "14",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "13",
+      "direction": "south",
+      "to": "16",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "14",
+      "direction": "east",
+      "to": "15",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "14",
+      "direction": "south",
+      "to": "17",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "14",
+      "direction": "west",
+      "to": "13",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "15",
+      "direction": "south",
+      "to": "18",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "15",
+      "direction": "west",
+      "to": "14",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "16",
+      "direction": "north",
+      "to": "13",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "16",
+      "direction": "east",
+      "to": "17",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "16",
+      "direction": "south",
+      "to": "19",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "16",
+      "direction": "west",
+      "to": "12",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "17",
+      "direction": "north",
+      "to": "14",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "17",
+      "direction": "east",
+      "to": "18",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "17",
+      "direction": "south",
+      "to": "20",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "17",
+      "direction": "west",
+      "to": "16",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "18",
+      "direction": "north",
+      "to": "15",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "18",
+      "direction": "south",
+      "to": "21",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "18",
+      "direction": "west",
+      "to": "17",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "18",
+      "direction": "east",
+      "to": "22",
+      "state": "dynamic",
+      "kind": "action",
+      "evidence": [
+        "logic"
+      ],
+      "note": "ACTION REQUIRED: chop the blocking tree with carried AXE; initially absent.",
+      "trigger": "chop blocking tree with carried AXE"
+    },
+    {
+      "from": "19",
+      "direction": "north",
+      "to": "16",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "19",
+      "direction": "east",
+      "to": "20",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "19",
+      "direction": "down",
+      "to": "23",
+      "state": "dynamic",
+      "kind": "action",
+      "evidence": [
+        "logic"
+      ],
+      "note": "ACTION REQUIRED: DIG in FIELD with carried SHOVEL.",
+      "trigger": "DIG in FIELD with carried SHOVEL"
+    },
+    {
+      "from": "20",
+      "direction": "north",
+      "to": "17",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "20",
+      "direction": "east",
+      "to": "21",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "20",
+      "direction": "west",
+      "to": "19",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "21",
+      "direction": "north",
+      "to": "18",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "21",
+      "direction": "west",
+      "to": "20",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "22",
+      "direction": "west",
+      "to": "18",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "22",
+      "direction": "east",
+      "to": "24",
+      "state": "dynamic",
+      "kind": "action",
+      "evidence": [
+        "logic"
+      ],
+      "note": "ACTION REQUIRED: successful JUMP river/BOAT interaction permanently installs the crossing.",
+      "trigger": "successful JUMP river interaction"
+    },
+    {
+      "from": "23",
+      "direction": "east",
+      "to": "43",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "23",
+      "direction": "up",
+      "to": "19",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "24",
+      "direction": "north",
+      "to": "32",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "24",
+      "direction": "west",
+      "to": "22",
+      "state": "dynamic",
+      "kind": "action",
+      "evidence": [
+        "logic"
+      ],
+      "note": "ACTION REQUIRED: installed together with the river crossing.",
+      "trigger": "successful JUMP river interaction"
+    },
+    {
+      "from": "25",
+      "direction": "east",
+      "to": "26",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "25",
+      "direction": "south",
+      "to": "28",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "26",
+      "direction": "north",
+      "to": "34",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "26",
+      "direction": "east",
+      "to": "27",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "26",
+      "direction": "south",
+      "to": "29",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "26",
+      "direction": "west",
+      "to": "25",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "27",
+      "direction": "south",
+      "to": "30",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "27",
+      "direction": "west",
+      "to": "26",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "28",
+      "direction": "north",
+      "to": "25",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "28",
+      "direction": "east",
+      "to": "29",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "28",
+      "direction": "south",
+      "to": "31",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "29",
+      "direction": "north",
+      "to": "26",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "29",
+      "direction": "east",
+      "to": "30",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "29",
+      "direction": "south",
+      "to": "32",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "29",
+      "direction": "west",
+      "to": "28",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "30",
+      "direction": "north",
+      "to": "27",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "30",
+      "direction": "east",
+      "to": "36",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "30",
+      "direction": "south",
+      "to": "33",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "30",
+      "direction": "west",
+      "to": "29",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "31",
+      "direction": "north",
+      "to": "28",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "31",
+      "direction": "east",
+      "to": "32",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "32",
+      "direction": "north",
+      "to": "29",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "32",
+      "direction": "east",
+      "to": "33",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "32",
+      "direction": "south",
+      "to": "24",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "32",
+      "direction": "west",
+      "to": "31",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "33",
+      "direction": "north",
+      "to": "30",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "33",
+      "direction": "west",
+      "to": "32",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "34",
+      "direction": "north",
+      "to": "35",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "34",
+      "direction": "south",
+      "to": "26",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "35",
+      "direction": "east",
+      "to": "38",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "35",
+      "direction": "south",
+      "to": "34",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "36",
+      "direction": "east",
+      "to": "54",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "36",
+      "direction": "west",
+      "to": "30",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "37",
+      "direction": "east",
+      "to": "2",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "38",
+      "direction": "west",
+      "to": "35",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "39",
+      "direction": "north",
+      "to": "59",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "39",
+      "direction": "south",
+      "to": "46",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "40",
+      "direction": "north",
+      "to": "52",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "40",
+      "direction": "down",
+      "to": "41",
+      "state": "dynamic",
+      "kind": "conditional",
+      "evidence": [
+        "logic"
+      ],
+      "note": "CONDITIONAL/FORCED: the PIT event creates this exit and immediately drops the player through it.",
+      "trigger": "TRAIL pit event",
+      "condition": "Exit installed by the pit event; the initial fall is forced (see pit-entry transition)"
+    },
+    {
+      "from": "41",
+      "direction": "down",
+      "to": "43",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "41",
+      "direction": "up",
+      "to": "40",
+      "state": "dynamic",
+      "kind": "conditional",
+      "evidence": [
+        "logic"
+      ],
+      "note": "CONDITIONAL: created only when ROPE was carried during the room-40 PIT event.",
+      "trigger": "TRAIL pit event while ROPE is carried",
+      "condition": "ROPE carried when the pit event fires"
+    },
+    {
+      "from": "42",
+      "direction": "north",
+      "to": "69",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "42",
+      "direction": "south",
+      "to": "43",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "43",
+      "direction": "north",
+      "to": "42",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "43",
+      "direction": "south",
+      "to": "44",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "43",
+      "direction": "west",
+      "to": "23",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "43",
+      "direction": "up",
+      "to": "41",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "44",
+      "direction": "north",
+      "to": "43",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "44",
+      "direction": "down",
+      "to": "70",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "44",
+      "direction": "east",
+      "to": "82",
+      "state": "dynamic",
+      "kind": "action",
+      "evidence": [
+        "logic"
+      ],
+      "note": "ACTION REQUIRED: SEARCH TOMB in room 74 opens this remote entrance too.",
+      "trigger": "SEARCH TOMB",
+      "layout": "listed",
+      "layout_reason": "Explicit direction labels override schematic geometry; this is a forced/random or directionally mismatched/routed connection."
+    },
+    {
+      "from": "45",
+      "direction": "east",
+      "to": "46",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "45",
+      "direction": "south",
+      "to": "48",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "46",
+      "direction": "north",
+      "to": "39",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "46",
+      "direction": "east",
+      "to": "47",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "46",
+      "direction": "south",
+      "to": "49",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "46",
+      "direction": "west",
+      "to": "45",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "47",
+      "direction": "south",
+      "to": "50",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "47",
+      "direction": "west",
+      "to": "46",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "48",
+      "direction": "north",
+      "to": "45",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "48",
+      "direction": "east",
+      "to": "49",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "48",
+      "direction": "south",
+      "to": "51",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "49",
+      "direction": "north",
+      "to": "46",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "49",
+      "direction": "east",
+      "to": "50",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "49",
+      "direction": "south",
+      "to": "52",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "49",
+      "direction": "west",
+      "to": "48",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "50",
+      "direction": "north",
+      "to": "47",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "50",
+      "direction": "south",
+      "to": "53",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "50",
+      "direction": "west",
+      "to": "49",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "51",
+      "direction": "north",
+      "to": "48",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "51",
+      "direction": "east",
+      "to": "52",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "52",
+      "direction": "north",
+      "to": "49",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "52",
+      "direction": "east",
+      "to": "53",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "52",
+      "direction": "south",
+      "to": "40",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "52",
+      "direction": "west",
+      "to": "51",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "53",
+      "direction": "north",
+      "to": "50",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "53",
+      "direction": "west",
+      "to": "52",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "54",
+      "direction": "east",
+      "to": "55",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "54",
+      "direction": "south",
+      "to": "65",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "54",
+      "direction": "west",
+      "to": "36",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "55",
+      "direction": "east",
+      "to": "56",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "55",
+      "direction": "west",
+      "to": "54",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "56",
+      "direction": "north",
+      "to": "57",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "56",
+      "direction": "south",
+      "to": "67",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "56",
+      "direction": "west",
+      "to": "55",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "56",
+      "direction": "up",
+      "to": "59",
+      "state": "dynamic",
+      "kind": "action",
+      "evidence": [
+        "logic"
+      ],
+      "note": "ACTION REQUIRED: EXAMINE FIREPLACE. This goes directly to STAIRS, not room 60 SECRET PASSAGE.",
+      "trigger": "EXAMINE FIREPLACE"
+    },
+    {
+      "from": "57",
+      "direction": "east",
+      "to": "58",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "57",
+      "direction": "south",
+      "to": "56",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "58",
+      "direction": "west",
+      "to": "57",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "59",
+      "direction": "east",
+      "to": "61",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "59",
+      "direction": "west",
+      "to": "56",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "59",
+      "direction": "down",
+      "to": "39",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "61",
+      "direction": "east",
+      "to": "62",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "61",
+      "direction": "west",
+      "to": "59",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "62",
+      "direction": "east",
+      "to": "64",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "62",
+      "direction": "south",
+      "to": "63",
+      "state": "initial",
+      "kind": "conditional",
+      "evidence": [
+        "d1",
+        "logic"
+      ],
+      "condition": "JEWELED AMULET not carried"
+    },
+    {
+      "from": "62",
+      "direction": "west",
+      "to": "61",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "63",
+      "direction": "north",
+      "to": "62",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "64",
+      "direction": "west",
+      "to": "62",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "65",
+      "direction": "north",
+      "to": "54",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "65",
+      "direction": "south",
+      "to": "69",
+      "state": "initial",
+      "kind": "forced",
+      "evidence": [
+        "logic"
+      ],
+      "note": "Via transient COAL CHUTE 66; no occupied room 66.",
+      "layout": "listed",
+      "layout_reason": "Explicit direction labels override schematic geometry; this is a forced/random or directionally mismatched/routed connection."
+    },
+    {
+      "from": "67",
+      "direction": "north",
+      "to": "56",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "67",
+      "direction": "west",
+      "to": "68",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "67",
+      "direction": "down",
+      "to": "69",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "68",
+      "direction": "east",
+      "to": "67",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "69",
+      "direction": "south",
+      "to": "42",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "69",
+      "direction": "up",
+      "to": "67",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "70",
+      "direction": "east",
+      "to": "71",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "70",
+      "direction": "south",
+      "to": "72",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "71",
+      "direction": "east",
+      "to": "73",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "71",
+      "direction": "west",
+      "to": "70",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "72",
+      "direction": "north",
+      "to": "70",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "72",
+      "direction": "east",
+      "to": "73",
+      "state": "initial",
+      "kind": "random",
+      "evidence": [
+        "logic"
+      ],
+      "outcomes": [
+        "73",
+        "76",
+        "79",
+        "72",
+        "78",
+        "77"
+      ],
+      "note": "EAST randomly selects one of six destinations, including staying in 72.  The player does not occupy ENCHANTED ARCHES 75.",
+      "layout": "listed",
+      "layout_reason": "Explicit direction labels override schematic geometry; this is a forced/random or directionally mismatched/routed connection."
+    },
+    {
+      "from": "73",
+      "direction": "east",
+      "to": "74",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "73",
+      "direction": "west",
+      "to": "71",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "74",
+      "direction": "west",
+      "to": "73",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "74",
+      "direction": "down",
+      "to": "76",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "74",
+      "direction": "east",
+      "to": "82",
+      "state": "dynamic",
+      "kind": "action",
+      "evidence": [
+        "logic"
+      ],
+      "note": "ACTION REQUIRED: SEARCH TOMB.",
+      "trigger": "SEARCH TOMB"
+    },
+    {
+      "from": "76",
+      "direction": "north",
+      "to": "74",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "76",
+      "direction": "south",
+      "to": "80",
+      "state": "dynamic",
+      "kind": "action",
+      "evidence": [
+        "logic"
+      ],
+      "note": "ACTION REQUIRED: SEARCH POOL.",
+      "trigger": "SEARCH POOL"
+    },
+    {
+      "from": "77",
+      "direction": "east",
+      "to": "79",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "78",
+      "direction": "south",
+      "to": "79",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "79",
+      "direction": "north",
+      "to": "78",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "79",
+      "direction": "east",
+      "to": "80",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "79",
+      "direction": "west",
+      "to": "77",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "80",
+      "direction": "north",
+      "to": "76",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "80",
+      "direction": "west",
+      "to": "79",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    },
+    {
+      "from": "80",
+      "direction": "east",
+      "to": "81",
+      "state": "dynamic",
+      "kind": "action",
+      "evidence": [
+        "logic"
+      ],
+      "note": "ACTION REQUIRED: UNLOCK with KEY, or PIC while carrying GLASSES. The vault-open flag is also checked.",
+      "trigger": "UNLOCK with KEY, or PICK in room 80 with carried GLASSES; same inside-room-81 DYNAMITE escape repairs the outside edge as a side effect",
+      "condition": "Vault-open flag F1=1 as well as installed exit"
+    },
+    {
+      "from": "81",
+      "direction": "west",
+      "to": "80",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1",
+        "logic"
+      ],
+      "note": "Initially present; rival vault trap removes this and the incoming exit.  THROW DYNAMITE restores both."
+    },
+    {
+      "from": "82",
+      "direction": "east",
+      "to": "44",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ],
+      "layout": "listed",
+      "layout_reason": "Explicit direction labels override schematic geometry; this is a forced/random or directionally mismatched/routed connection."
+    },
+    {
+      "from": "82",
+      "direction": "west",
+      "to": "74",
+      "state": "initial",
+      "kind": "ordinary",
+      "evidence": [
+        "d1"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "city-return",
+      "from": "37",
+      "kind": "conditional-forced",
+      "trigger": "Enter with fewer than 15 carried treasure points",
+      "outcomes": [
+        {
+          "to": "2",
+          "description": "Forced return to CURVING ROAD"
+        }
+      ],
+      "evidence": [
+        "logic"
+      ]
+    },
+    {
+      "id": "pit-entry",
+      "from": "40",
+      "kind": "random-forced",
+      "trigger": "First/rearmed entry, probability TW/60",
+      "outcomes": [
+        {
+          "to": "41",
+          "description": "Forced fall into PIT"
+        },
+        {
+          "description": "No forced fall"
+        }
+      ],
+      "evidence": [
+        "logic"
+      ]
+    },
+    {
+      "id": "quicksand-49",
+      "from": "49",
+      "kind": "conditional-forced",
+      "trigger": "Enter without SIGN",
+      "outcomes": [
+        {
+          "to": "46",
+          "description": "Returned to safe ground",
+          "condition": "TW<=20"
+        },
+        {
+          "description": "Death",
+          "condition": "TW>20"
+        }
+      ],
+      "evidence": [
+        "logic"
+      ]
+    },
+    {
+      "id": "quicksand-50",
+      "from": "50",
+      "kind": "conditional-forced",
+      "trigger": "Enter without SIGN",
+      "outcomes": [
+        {
+          "to": "47",
+          "description": "Returned to safe ground",
+          "condition": "TW<=20"
+        },
+        {
+          "description": "Death",
+          "condition": "TW>20"
+        }
+      ],
+      "evidence": [
+        "logic"
+      ]
+    }
+  ]
+}

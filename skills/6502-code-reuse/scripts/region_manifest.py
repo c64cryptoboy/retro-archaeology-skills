@@ -148,7 +148,12 @@ def validate_manifest(manifest: dict[str, Any], output_dir: Path | None = None) 
         if not isinstance(region.get("source"), dict) or not region["source"]:
             raise ManifestError(f"{prefix}.source must be a nonempty object")
         if "baseAddress" in region:
-            _require_int(region["baseAddress"], f"{prefix}.baseAddress")
+            base = _require_int(region["baseAddress"], f"{prefix}.baseAddress")
+            if base + size > 0x10000:
+                raise ManifestError(
+                    f"{region_id}: baseAddress {base:#x} and size {size} exceed the "
+                    "16-bit CPU address space"
+                )
         if "cpuProfile" in region and (
             not isinstance(region["cpuProfile"], str) or not region["cpuProfile"]
         ):

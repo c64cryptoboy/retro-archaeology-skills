@@ -4,9 +4,10 @@
 The pure read_image API returns a JSON-compatible manifest and byte artifacts.
 Unsupported image geometry raises ValueError.  Damaged supported structures are
 reported in manifest['issues']; observed catalog, T/S-list, and data sectors are
-retained.  A broken allocation chain, duplicate logical slot, or gap suppresses
-assembled file artifacts, rather than inventing missing bytes.  'Contiguous'
-describes observed allocation, not a certification that a file is undamaged.
+retained.  Broken allocation chains, duplicate logical slots, gaps, and data
+references to the VTOC, catalog, or file's own T/S lists suppress assembled
+artifacts.  'Contiguous' describes observed allocation, not a certification
+that a file is undamaged.
 
 Files use catalog-chain ordinal * 7 + catalog slot as their entry ID, including
 unused/deleted slots in that numbering.  Disk names are metadata only.  Each
@@ -118,6 +119,8 @@ def read_image(data: bytes) -> tuple[dict, dict[str, bytes]]:
         issue('nonzero_catalog_terminator', f'catalog ends with track 0 and sector {sector}')
         catalog_complete = False
 
+    # Only the VTOC and observed catalog sectors have owners at this point.
+    metadata_sectors = set(owners)
     for entry in entries:
         entry_id = entry['id']
         prefix = f'files/{entry_id}'
@@ -188,6 +191,10 @@ def read_image(data: bytes) -> tuple[dict, dict[str, bytes]]:
                   f'{len(zero_pair_gaps)} with an observed 0/0 pair, '
                   f'{len(unlisted_gaps)} outside observed T/S lists', entry_id)
         if gaps or not allocation_complete:
+            continue
+        # Check after traversal: a data pair can point to a later T/S list.
+        non_data_sectors = metadata_sectors | visited
+        if any((item['track'], item['sector']) in non_data_sectors for item in observed):
             continue
 
         allocated = b''.join(slots[index] for index in range(maximum + 1))

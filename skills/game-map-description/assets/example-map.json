@@ -1,0 +1,116 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Clockwork Keep",
+  "scope": "Synthetic example showing ordinary, dynamic, nonplanar, one-way, and forced-random map behavior.",
+  "sources": [
+    {
+      "id": "table",
+      "label": "Synthetic room table",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "logic",
+      "label": "Synthetic transition logic"
+    }
+  ],
+  "regions": [
+    {
+      "id": "grounds",
+      "name": "Keep grounds",
+      "order": 1,
+      "entry_order": ["1", "2", "3"]
+    },
+    {
+      "id": "tower",
+      "name": "Clock tower",
+      "order": 2,
+      "entry_order": ["4", "5"]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "1",
+      "name": "Gate",
+      "region": "grounds",
+      "position": {"x": 0, "y": 0},
+      "flags": ["START"],
+      "evidence": ["table"]
+    },
+    {
+      "id": "2",
+      "name": "Courtyard",
+      "region": "grounds",
+      "position": {"x": 1, "y": 0},
+      "evidence": ["table"]
+    },
+    {
+      "id": "3",
+      "name": "Workshop",
+      "region": "grounds",
+      "position": {"x": 1, "y": 1},
+      "notes": ["The upper hatch is installed only after the lever is pulled."],
+      "evidence": ["table", "logic"]
+    },
+    {
+      "id": "4",
+      "name": "Belfry",
+      "region": "tower",
+      "position": {"x": 0, "y": 0},
+      "evidence": ["table"]
+    },
+    {
+      "id": "5",
+      "name": "Gear Maze",
+      "region": "tower",
+      "position": {"x": 1, "y": 0},
+      "flags": ["TRANSIENT"],
+      "evidence": ["logic"]
+    }
+  ],
+  "exits": [
+    {"from": "1", "direction": "east", "to": "2", "evidence": ["table"]},
+    {"from": "2", "direction": "west", "to": "1", "evidence": ["table"]},
+    {"from": "2", "direction": "south", "to": "3", "evidence": ["table"]},
+    {"from": "3", "direction": "north", "to": "2", "evidence": ["table"]},
+    {
+      "from": "3",
+      "direction": "up",
+      "to": "4",
+      "kind": "action",
+      "state": "dynamic",
+      "trigger": "Pull the brass lever",
+      "evidence": ["logic"]
+    },
+    {
+      "from": "4",
+      "direction": "down",
+      "to": "3",
+      "layout": "listed",
+      "layout_reason": "Cross-region nonplanar return",
+      "evidence": ["table"]
+    },
+    {
+      "from": "4",
+      "direction": "east",
+      "to": "5",
+      "kind": "random",
+      "outcomes": ["1", "3", "5"],
+      "note": "Entering the gears immediately redirects the player.",
+      "evidence": ["logic"]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "gear-redirect",
+      "from": "5",
+      "kind": "forced-random",
+      "trigger": "Arrival in the Gear Maze",
+      "outcomes": [
+        {"to": "1", "description": "Thrown back to the Gate"},
+        {"to": "3", "description": "Dropped into the Workshop"},
+        {"to": "5", "description": "Remains trapped", "condition": "one random outcome"}
+      ],
+      "evidence": ["logic"]
+    }
+  ]
+}

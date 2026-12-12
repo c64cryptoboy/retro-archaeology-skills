@@ -43,6 +43,44 @@ class DisassemblyEvidenceTests(unittest.TestCase):
         diff = self.cli('code-write-diff.py', 'before.prg', 'after.prg', '--cfg-json', 'cfg.json')
         self.assertEqual(diff['changedExecutedOrCode'], [])
 
+    def test_ptrscan_counts_only_complete_cfg_instructions(self):
+        # Three pointers to separate entries.  Compare RTS, invalid, and
+        # truncated JSR against three complete instructions that also stop flow.
+        table = bytes.fromhex('00 20  06 20  07 20  08 20')
+        for body, expected in [('60 02 20 aa', (1, 'candidate')), ('60 00 60', (3, 'high'))]:
+            with self.subTest(body=body):
+                (self.cwd / 'table.prg').write_bytes(table + bytes.fromhex(body))
+                graph = self.cli('cfg6502.py', 'table.prg', '--entry', '0x2006',
+                                 '--entry', '0x2007', '--entry', '0x2008', '--json')
+                (self.cwd / 'cfg.json').write_text(json.dumps(graph))
+                scan = self.cli('ptrscan6502.py', 'table.prg', '--cfg-json', 'cfg.json')
+                run, = scan['candidates']
+                self.assertEqual(run['targets'], [0x2006, 0x2007, 0x2008])
+                self.assertEqual((run['codeTargetCount'], run['confidence']), expected)
+                subprocess.run([sys.executable, '-B', str(TOOLS / 'disassembly-report.py'),
+                                'cfg.json', '--output', 'report.md'], cwd=self.cwd, check=True)
+                report = (self.cwd / 'report.md').read_text()
+                self.assertIn(f"- Recursively reached instructions: {expected[0]}\n", report)
+                self.assertIn("## Static control-flow evidence", report)
+
+    def test_ptrscan_preserves_overlapping_opposite_alignment(self):
+        # Four words include three RTS hits.  Starting one byte later gives
+        # three hits out of three, not a suffix of the first table.
+        (self.cwd / 'table.prg').write_bytes(bytes.fromhex('59 60  59 60 60 60 60 60 60 60'))
+        graph = self.cli('cfg6502.py', 'table.prg', '--entry', '0x6060', '--json')
+        (self.cwd / 'cfg.json').write_text(json.dumps(graph))
+        runs = self.cli('ptrscan6502.py', 'table.prg', '--cfg-json', 'cfg.json')['candidates']
+        self.assertEqual([(r['address'], r['targets'], r['codeTargetCount'], r['confidence'])
+                          for r in runs], [(0x6059, [0x6059] + [0x6060] * 3, 3, 'candidate'),
+                                           (0x605a, [0x6060] * 3, 3, 'high')])
+
+    def test_ptrscan_returns_maximal_runs_on_both_sides_of_gap(self):
+        body = bytes([0x20]) * 10 + b'\xff\xff' + bytes([0x20]) * 6
+        (self.cwd / 'table.prg').write_bytes(b'\x20\x20' + body)
+        runs = self.cli('ptrscan6502.py', 'table.prg')['candidates']
+        self.assertEqual([(r['address'], r['count']) for r in runs],
+                         [(0x2020, 5), (0x2021, 4), (0x202c, 3)])
+
     def test_vic_report_requires_visible_io(self):
         ram = bytearray(65536)
         ram[0], ram[0xdd00], ram[0xd018] = 0x2f, 3, 0x14

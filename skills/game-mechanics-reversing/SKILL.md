@@ -19,7 +19,7 @@ For a substantial audit, read [the audit contract](references/audit-contract.md)
 | State/update order, systems/boundaries, RNG, remnants or odd feature purpose | [State, systems and purpose](references/state-systems-and-purpose.md) | State/scheduler model, coverage/remnant ledger and evidence-labeled purpose dispositions |
 | Lifecycle, persistence, runtime testing or audit closure | [Validation and closure](references/validation-and-closure.md) | [Runtime experiment ledger](assets/RUNTIME_EXPERIMENT_LEDGER_TEMPLATE.md), semantic oracles, coverage and remaining limits |
 | Fixes/restoration actually in scope | [Repair triage](references/repair-triage.md) | Per-candidate user disposition; conservative versus intent-dependent changes |
-| Tips, walkthrough, video or presentation | [Player guidance](references/player-guidance-and-presentation.md) plus purpose/closure phases above | [Presenter discovery ledger](assets/PRESENTER_DISCOVERY_LEDGER_TEMPLATE.md), revalidated route/alternatives/recovery |
+| Tips, walkthrough, video or presentation | [Player guidance](references/player-guidance-and-presentation.md) and [worked example](references/player-guidance-and-presentation.md#from-observation-to-narration) plus purpose/closure phases above | [Presenter discovery ledger](assets/PRESENTER_DISCOVERY_LEDGER_TEMPLATE.md), revalidated route/alternatives/recovery |
 
 For read-only extraction from Apple DOS 3.3 `.do` images or Atari DOS 2.0 128-byte-sector ATR images, use the bundled [disk-image readers](references/disk-image-readers.md) before source analysis.  They preserve raw bytes and structural diagnostics, not decoded BASIC or repaired files; keep title-specific images and outputs outside this skill.
 

@@ -80,6 +80,7 @@ High-value token handlers include:
 | `$AA80` | PRINT# |
 | `$AA86` | CMD |
 | `$AAA0` | PRINT |
+| `$AB7B` | GET |
 | `$ABBF` | INPUT |
 | `$ABA5` | INPUT# |
 | `$AC06` | READ |
@@ -89,7 +90,7 @@ High-value token handlers include:
 | `$B824` | POKE |
 | `$B82D` | WAIT |
 
-LOAD, SAVE, VERIFY, SYS, OPEN, CLOSE, GET and several other BASIC commands dispatch to routines physically located in the KERNAL ROM; see `kernal-symbols.md`.
+LOAD, SAVE, VERIFY, SYS, OPEN, and CLOSE dispatch to routines physically located in the KERNAL ROM; see `kernal-symbols.md`.
 
 ---
 
@@ -153,6 +154,7 @@ Calls to `$A7E4` are especially significant: software may be handing a tokenized
 | `$AB3B` | `PRINT_SPACING` | Emit cursor-right `$1D` for console (`$13=0`), otherwise space `$20`; verified against pinned ROM |
 | `$AB45` | `OUTQST` | Output literal `?` through `$AB47`; alternate entry within BIT-skip sequence |
 | `$AB4D` | `INPUT_ERROR` | Bad INPUT/GET/READ field path, selected by `$11`; INPUT may issue REDO FROM START, other paths report errors |
+| `$AB7B` | `GET` | GET and GET# statement entry (token `$A1`; `$A04E` holds `$AB7A` for RTS).  The shared input routine calls `$E124` from `$AC35` for GET, then `$FFE4` (GETIN). |
 | `$ABA5` | `INPUTN` | INPUT# |
 | `$ABBF` | `INPUT` | INPUT |
 | `$ABF9` | `QINLIN` | If `$13=0`, output `?` plus cursor-right, then read a CR-terminated line via `$A560` into `$0200`; return X/Y=$FF/$01, not a converted field |
@@ -368,6 +370,7 @@ $A928 IF
 $A96B LINGET           parse line number
 $A9A5 LET
 $AAA0 PRINT
+$AB7B GET
 $ABBF INPUT
 $AC06 READ
 $AD1E NEXT

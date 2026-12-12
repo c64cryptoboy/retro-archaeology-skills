@@ -275,6 +275,27 @@ class ReductionRules6502Tests(unittest.TestCase):
         self.assertEqual(result.reduced, bytes.fromhex('ea 60'))
         self.assertRegex(result.warnings[0], 'cycle padding')
 
+    def test_cli_unknown_outputs_are_live_unless_explicitly_excluded(self):
+        block = bytes.fromhex('a0 42 98 60')  # LDY #$42; TYA; RTS returns both A and Y.
+        for live, expected in ((None, block), (['A', 'Y'], block),
+                               (['A'], bytes.fromhex('a9 42 60'))):
+            with self.subTest(live=live), tempfile.TemporaryDirectory() as tmp:
+                source, output, report = (Path(tmp) / name for name in ('in', 'out', 'report'))
+                source.write_bytes(block)
+                command = [
+                    sys.executable, str(TOOLS / 'reduce6502.py'), str(source), str(output),
+                    '--report', str(report), '--base-address', '0x8000',
+                    '--expected-sha256', sha256(block).hexdigest(),
+                    '--assert-no-interior-entries', '--assert-no-code-as-data',
+                ]
+                if live is not None:
+                    command.extend(['--terminal-live', *live])
+                completed = subprocess.run(command, text=True, capture_output=True)
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                self.assertEqual(output.read_bytes(), expected)
+                recorded = json.loads(report.read_text())['contract']['terminalLive']
+                self.assertEqual(recorded, sorted(ReductionConfig().terminal_live) if live is None else live)
+
     def test_cli_hash_guards_and_writes_fresh_evidence(self):
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)

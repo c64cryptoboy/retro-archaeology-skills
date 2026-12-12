@@ -46,8 +46,10 @@ The current reusable reducer is:
 python3 tools/reduce6502.py INPUT.bin OUTPUT.bin \
   --report REPORT.json --base-address 0x8000 \
   --expected-sha256 HASH --assert-no-interior-entries \
-  --assert-no-code-as-data --timing-policy ordinary --terminal-live A X SP F:N F:Z
+  --assert-no-code-as-data --timing-policy ordinary
 ```
+
+Leave `--terminal-live` out to preserve all modeled register and flag outputs.  List a smaller set only when every omitted output is proven dead.  See the [block extraction and Y example](tool-map.md#straight-line-reducer).
 
 It accepts only one asserted straight-line documented-NMOS block with no interior entries. It does not repair surrounding layout. Current rules cover zero-page narrowing for existing `$00xx` operands, exact binary known-carry immediate adjustment around ADC/SBC, known-state redundant setters/immediate loads, duplicate flag setters, exact transfer round trips, and dead-source load/transfer fusion. Indexed zero-page narrowing requires a known index proving no wrap.
 

@@ -210,6 +210,18 @@ class AtariDos2Tests(unittest.TestCase):
         self.assertNotIn("payload", entry["paths"])
         self.assertEqual(manifest["allocated_unowned"], [6])
 
+    def test_invalid_final_used_count_preserves_observed_end_link(self):
+        fixture = AtrFixture().entry(count=2).block(4, b"GOOD", next_sector=5)
+        fixture.block(5, b"X" * 125, used=126)
+        manifest, artifacts = read_image(fixture.image())
+        entry = manifest["entries"][0]
+        self.assertEqual(codes(entry), {"invalid_used_count"})
+        self.assertEqual(artifacts[entry["paths"]["trailers"]][-3:], b"\x00\x00\x7e")
+        self.assertEqual(entry["chain"][-1]["next_sector"], 0)
+        self.assertTrue(entry["chain_terminated"])
+        self.assertEqual(artifacts[entry["paths"]["observed_payload"]], b"GOOD")
+        self.assertNotIn("payload", entry["paths"])
+
     def test_wrong_file_id_is_reported(self):
         manifest, artifacts = read_image(AtrFixture().entry().block(4, file_id=3).image())
         entry = manifest["entries"][0]

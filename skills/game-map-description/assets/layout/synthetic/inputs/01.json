@@ -1,0 +1,135 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Synthetic sample 01",
+  "scope": "Original normalized synthetic input; no source-game content.",
+  "sources": [
+    {
+      "id": "synthetic",
+      "label": "Original synthetic data authored independently for this held-out evaluation."
+    }
+  ],
+  "regions": [
+    {
+      "id": "rg71",
+      "name": "Collection 1"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "qx6",
+      "name": "Glaze",
+      "region": "rg71"
+    },
+    {
+      "id": "mp9",
+      "name": "Chime",
+      "region": "rg71"
+    },
+    {
+      "id": "va2",
+      "name": "Casket",
+      "region": "rg71"
+    },
+    {
+      "id": "tb3",
+      "name": "Clasp",
+      "region": "rg71"
+    },
+    {
+      "id": "rk7",
+      "name": "Wick",
+      "region": "rg71"
+    },
+    {
+      "id": "sd4",
+      "name": "Spindle",
+      "region": "rg71"
+    }
+  ],
+  "exits": [
+    {
+      "from": "sd4",
+      "direction": "east",
+      "to": "qx6",
+      "layout": "auto"
+    },
+    {
+      "from": "qx6",
+      "direction": "east",
+      "to": "tb3",
+      "layout": "auto"
+    },
+    {
+      "from": "rk7",
+      "direction": "south",
+      "to": "sd4",
+      "layout": "auto"
+    },
+    {
+      "from": "mp9",
+      "direction": "south",
+      "to": "tb3",
+      "layout": "auto"
+    },
+    {
+      "from": "rk7",
+      "direction": "east",
+      "to": "va2",
+      "layout": "auto"
+    },
+    {
+      "from": "tb3",
+      "direction": "north",
+      "to": "mp9",
+      "layout": "auto"
+    },
+    {
+      "from": "va2",
+      "direction": "east",
+      "to": "mp9",
+      "layout": "auto"
+    },
+    {
+      "from": "va2",
+      "direction": "south",
+      "to": "qx6",
+      "layout": "auto"
+    },
+    {
+      "from": "mp9",
+      "direction": "west",
+      "to": "va2",
+      "layout": "auto"
+    },
+    {
+      "from": "qx6",
+      "direction": "west",
+      "to": "sd4",
+      "layout": "auto"
+    },
+    {
+      "from": "sd4",
+      "direction": "north",
+      "to": "rk7",
+      "layout": "auto"
+    },
+    {
+      "from": "va2",
+      "direction": "west",
+      "to": "rk7",
+      "layout": "auto"
+    },
+    {
+      "from": "tb3",
+      "direction": "west",
+      "to": "qx6",
+      "layout": "auto"
+    },
+    {
+      "from": "qx6",
+      "direction": "north",
+      "to": "va2",
+      "layout": "auto"
+    }
+  ]
+}

@@ -9,16 +9,27 @@ import unittest
 
 RUNNER = Path(__file__).resolve().with_name('run.py')
 CLEARED = ('PYTHONPATH', 'C64_ROM_DIR', 'C64_RND_PROJECT',
-           'C64_RND_RUN_DIR', 'C64_RND_SHELL_DIR')
+           'C64_RND_RUN_DIR', 'C64_RND_SHELL_DIR', 'DISASSEMBLY_TOOLS',
+           'DECODE_LOOP_TOOL', 'G64_READER', 'BUILDLOG_ANALYZER')
 
 
 class RunnerEnvironmentTests(unittest.TestCase):
-    def invoke(self, supplied_root, *, reject=False):
+    def invoke(self, supplied_root, *, reject=False, extra_suites=False):
         with tempfile.TemporaryDirectory(prefix='toolkit space ') as directory:
             root = Path(directory)
             tests = root / 'tests'
             tests.mkdir()
             shutil.copyfile(RUNNER, tests / 'run.py')
+            if extra_suites:
+                for name in ('shared', 'skills'):
+                    suite = root / name / 'example' / 'tests'
+                    suite.mkdir(parents=True)
+                    (suite / 'test_bundled.py').write_text(
+                        'import unittest\nclass Good(unittest.TestCase):\n    def test_ok(self): pass\n')
+                vendor = root / '.venv' / 'site-packages' / 'dependency'
+                vendor.mkdir(parents=True)
+                (vendor / 'test_vendor.py').write_text(
+                    "raise RuntimeError('unrelated dependency imported')\n")
             probe = '''import os
 from pathlib import Path
 import unittest
@@ -53,6 +64,13 @@ class Probe(unittest.TestCase):
         result = self.invoke('wrong toolkit')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('Passed 1 test suites.', result.stdout)
+
+    def test_only_bundled_suite_roots_are_run(self):
+        result = self.invoke(None, extra_suites=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for path in (Path('tests'), Path('shared/example/tests'), Path('skills/example/tests')):
+            self.assertIn(f'== {path} ==', result.stdout)
+        self.assertIn('Passed 3 test suites.', result.stdout)
 
     def test_child_failure_is_not_hidden(self):
         result = self.invoke(None, reject=True)

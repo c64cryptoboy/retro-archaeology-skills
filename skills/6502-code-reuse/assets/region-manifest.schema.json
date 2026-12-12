@@ -33,7 +33,10 @@
           "size": {"type": "integer", "minimum": 1},
           "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
           "scanByDefault": {"type": "boolean"},
-          "baseAddress": {"type": "integer", "minimum": 0},
+          "baseAddress": {
+            "type": "integer", "minimum": 0, "maximum": 65535,
+            "description": "CPU address of the first byte.  The manifest validator also requires baseAddress + size <= 65536."
+          },
           "cpuProfile": {"type": "string", "minLength": 1},
           "knownMask": {
             "type": "object",

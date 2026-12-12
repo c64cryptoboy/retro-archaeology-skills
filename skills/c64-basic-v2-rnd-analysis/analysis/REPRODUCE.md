@@ -75,7 +75,7 @@ python3 analyze_final_histograms.py scratch/full-production \
 
 ## Common exact queries
 
-All byte arguments are five bytes in big-endian display order.
+These queries work with the bundled data.  Enter each five-byte argument in big-endian display order, either as ten hex digits or as five two-digit groups.  The parser removes whitespace, commas, colons, and `$` before pairing digits.  It checks the byte count, **not** the grouping.  When transcribing a seed, use `unrank` on its reported rank and compare all five bytes with the original.
 
 ```bash
 # Domain size
@@ -92,14 +92,21 @@ python3 rnd_query.py fac-to-seed '9f f1 ea b4 2a'
 # Every valid normalized negative-FAC preimage of one seed
 python3 rnd_query.py preimages '7e 2a d3 ab c6'
 
-# Rank, mu, lambda, and mu+lambda from completed metadata
-python3 rnd_query.py classify '7e 2a d3 ab c6'
-
 # Per-component cycle, transient, median-depth, maximum-depth, and basin counts
 python3 rnd_query.py components
 ```
 
-Use `--run-dir PATH` for `classify` and `verify-results` when outputs are elsewhere.  Use `--component-depth PATH` for `components`.
+Check that `rank` prints `1708815729`, both `unrank` and `fac-to-seed` print `7e 2a d3 ab c6`, `preimages` reports 64, and `components` lists 15 components.  Use `--component-depth PATH` for a different component table.
+
+### Per-state classification (external metadata required)
+
+Run this only with an existing [completed run](LOCAL_ARTIFACTS.md) containing `metadata.bin`.  The bundled component table cannot give an individual state's `mu` or `lambda`.
+
+```bash
+python3 rnd_query.py classify '7e 2a d3 ab c6' --run-dir /path/to/completed-run
+```
+
+For this fixed point, expect `rank=1708815729`, `mu=0`, `lambda=1`, and `total=1`.  Both `classify` and `verify-results` accept `--run-dir PATH` or `C64_RND_RUN_DIR`.
 
 ## Which draws does a turn test?
 

@@ -19,6 +19,12 @@ def instruction_parts(instruction: dict[str, Any] | None) -> tuple[str, str, str
     mnemonic = instruction.get("mnemonic", "")
     text = instruction.get("text", "")
     operand = text[len(mnemonic) :].strip() if text.startswith(mnemonic) else text
+    if instruction.get("address") is None and instruction.get("mode") == "rel":
+        # The report's formatted target used the region offset as a stand-in PC.
+        displacement = instruction["operand"]
+        if displacement >= 128:
+            displacement -= 256
+        operand = f"next{displacement:+d}"
     return address_text, mnemonic, operand
 
 
@@ -134,11 +140,16 @@ def render_table(
             return " " * side_width
         return f"{address:<{address_width}} {mnemonic:<{mnemonic_width}} {operand:<{operand_width}}"
 
+    def heading(key: str) -> str:
+        # Each side comes from one region.  Ignore leading gaps.
+        first = next((col[key] for col in match.get("columns", []) if col.get(key)), None)
+        location = "Offset" if first and first.get("address") is None else "Address"
+        return f"{location:<{address_width}} {'Operator':<{mnemonic_width}} {'Operand':<{operand_width}}"
+
     separator = " | "
     lines = [
         f"{left_label:<{side_width}}{separator}{right_label:<{side_width}}",
-        f"{'Address':<{address_width}} {'Operator':<{mnemonic_width}} {'Operand':<{operand_width}}"
-        f"{separator}{'Address':<{address_width}} {'Operator':<{mnemonic_width}} {'Operand':<{operand_width}}",
+        f"{heading('left')}{separator}{heading('right')}",
         f"{'-' * side_width}{separator}{'-' * side_width}",
     ]
     for left, right, relation in rows:

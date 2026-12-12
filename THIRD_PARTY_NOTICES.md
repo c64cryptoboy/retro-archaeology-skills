@@ -51,6 +51,10 @@ The new examples use original demonstration artwork, music, players, and synthet
 
 The [example score PDF](skills/c64-music-extraction/notation/fixture/engraved/score.pdf) embeds subsets of C059 Roman and Bold from [URW Base 35](https://github.com/ArtifexSoftware/urw-base35-fonts) and Emmentaler-16 from [LilyPond](https://lilypond.org/).  URW's AGPLv3 font exception permits embedding in PDF documents; Emmentaler's GPL font exception permits embedding unaltered portions without the font alone placing the document under the GPL.  These font programs are not relicensed under the repository MIT license.
 
+## Game map fixtures
+
+The [known Gothmog's Lair topology](skills/game-map-description/assets/layout/README.md) records rooms and transitions derived from the original C64 edition.  The source hashes and scope are in the fixture.  The game's license has not been established.  No game executable, disk, source listing, or personal drawing is included, and the repository license does not cover the underlying game.  The two [compact placement fixtures](skills/game-map-description/assets/layout/compact-transfer/README.md) are original synthetic data dedicated under [CC0-1.0](skills/game-map-description/assets/layout/compact-transfer/LICENSE.txt).
+
 ## Analyzed formats and signatures
 
 The p-code tools include bounded compiler/runtime recognition data and format knowledge, not complete compiler distributions.  A matching signature is evidence within its stated contract, not proof of ownership, a license grant for the recognized program, or permission to redistribute a supplied input.

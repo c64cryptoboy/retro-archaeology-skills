@@ -263,7 +263,7 @@ class Lifter:
             # Arithmetic helpers may destroy their secondary accumulator.
             if self.family in ('petspeed','basic64'):
                 self.regs.pop('arg',None);self.regs.pop('ia',None)
-            self.set(rule['dst'],self.expr(f'({left.text} {rule["symbol"]} {right.text})',[left,right],warns,
+            self.set(rule['dst'],self.expr(display.explicit_binary(rule['symbol'],left.text,right.text),[left,right],warns,
                                            stable=self.family=='dtl' and left.stable and right.stable,
                                            display_node=display.binary(rule['symbol'],display.node(left),display.node(right),origin=r['address']) if self.family=='dtl' else None))
         elif op=='unary':

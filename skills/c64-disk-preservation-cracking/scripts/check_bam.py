@@ -60,7 +60,12 @@ def ledger(disk):
             if slot[2] != 0x81:
                 raise ValueError('only closed SEQ entries in this exercise')
             files.update(chain(tuple(slot[3:5])))
-    return used, used - {header, (40, 1), (40, 2)} - dirs - files
+    claimed = {header, (40, 1), (40, 2)} | dirs | files
+    unallocated = claimed - used
+    if unallocated:
+        coords = ', '.join(f'{t}/{s}' for t, s in sorted(unallocated))
+        raise ValueError(f'DOS claims missing from BAM allocations: {coords}')
+    return used, used - claimed
 
 
 def index_target(disk):
@@ -78,6 +83,14 @@ class BamEvidence(unittest.TestCase):
         expected = {(1, 7), (40, 0), (40, 1), (40, 2), (40, 3), (41, 8), (41, 9)}
         self.assertEqual(ledger(before), (expected, {(41, 9)}))
         self.assertEqual(ledger(after), (expected, {(41, 8), (41, 9)}))
+
+    def test_active_sector_marked_free(self):
+        disk = fixture()
+        bam = bytearray(disk[40, 1])
+        bam[16:18] = bytes.fromhex('28 ff')  # Free 1/7 and update the count.
+        disk[40, 1] = bytes(bam)
+        with self.assertRaisesRegex(ValueError, 'DOS claims missing from BAM allocations: 1/7'):
+            ledger(disk)
 
     def test_index_is_independent_of_allocation(self):
         a, b = fixture(), fixture(target=8)

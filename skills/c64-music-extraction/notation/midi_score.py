@@ -2,11 +2,15 @@
 import argparse
 from bisect import bisect_left
 import csv
+from dataclasses import dataclass
 from fractions import Fraction
 import json
 from pathlib import Path
+from typing import Optional
 
 import mido
+
+from musicxml_score import write_musicxml
 
 
 def read_lanes(path):
@@ -93,15 +97,26 @@ DUR = [(48,'1.'), (32,'1'), (24,'2.'), (16,'2'), (12,'4.'), (8,'4'),
        (6,'8.'), (4,'8'), (3,'16.'), (2,'16'), (1,'32')]
 
 
-def bar_tokens(events, start, length):
+@dataclass(frozen=True)
+class Segment:
+    key: Optional[int]  # None is a rest; otherwise the untransposed MIDI key.
+    units: int
+    value: str
+    mark: str = ''
+    tie_stop: bool = False
+    tie_start: bool = False
+    whole_rest: bool = False
+
+
+def bar_segments(events, start, length):
+    """One shared rhythmic spelling for LilyPond and MusicXML."""
     end = start + length
-    bar = []
-    for a, b, symbol, mark in events:
+    for a, b, key, mark in events:
         lo, hi = max(a, start), min(b, end)
         if hi <= lo:
             continue
-        if symbol == 'r' and lo == start and hi == end:
-            bar.append(f'R1*{length}/32')
+        if key is None and lo == start and hi == end:
+            yield Segment(None, length, '', whole_rest=True)
             continue
         while lo < hi:
             # Syncopations crossing a beat from a weak subdivision are tied
@@ -111,13 +126,24 @@ def bar_tokens(events, start, length):
             if off and span > 8-off:
                 span = 8-off
             units, dur = next(p for p in DUR if p[0] <= span)
-            token = symbol + dur
-            if lo == a and mark:
-                token += '^\\markup \\tiny ' + lp_string(mark)
+            yield Segment(key, units, dur, mark if lo == a else '',
+                          key is not None and lo > a, key is not None and lo+units < b)
             lo += units
-            if symbol != 'r' and lo < b:
-                token += '~'
-            bar.append(token)
+
+
+def bar_tokens(segments, drum=False):
+    bar = []
+    for s in segments:
+        if s.whole_rest:
+            bar.append(f'R1*{s.units}/32')
+            continue
+        symbol = 'r' if s.key is None else ('sn' if drum else pitch(s.key))
+        token = symbol + s.value
+        if s.mark:
+            token += '^\\markup \\tiny ' + lp_string(s.mark)
+        if s.tie_start:
+            token += '~'
+        bar.append(token)
     return ' '.join(bar)
 
 
@@ -131,7 +157,7 @@ def engrave(smf, plan, out, chirp=False):
         raise ValueError('plan must account for every note track exactly once')
     snap = grid_mapper(p['anchors'], end_tick, p['tolerance_ticks'])
     bars = p['bars_32nds']
-    if not bars or min(bars) < 1 or sum(bars) != snap(end_tick):
+    if not bars or any(type(n) is not int or n < 1 for n in bars) or sum(bars) != snap(end_tick):
         raise ValueError('bar plan does not cover the loop, including final silence')
     bpm = Fraction(p['quarter_bpm'])
     if bpm <= 0:
@@ -143,6 +169,7 @@ def engrave(smf, plan, out, chirp=False):
              '  subsubtitle = ' + lp_string(p.get('legend', '')), '  tagline = ##f', '}', '\\paper { indent = 15\\mm short-indent = 9\\mm }',
              '\\score {', '  <<']
     audit = []
+    score = []
     for index, spec in enumerate(specs):
         track = spec['track']
         drum = spec.get('drum')
@@ -177,24 +204,28 @@ def engrave(smf, plan, out, chirp=False):
             threshold = spec.get('mark_wheel_span')
             mark = '*' if threshold is not None and span and span >= threshold else ''
             if a > tail:
-                events.append((tail, a, 'r', ''))
-            events.append((a, b, drum or pitch(n['key']), mark))
+                events.append((tail, a, None, ''))
+            events.append((a, b, n['key'], mark))
             audit.append(dict(track=track, key=n['key'], start_tick=n['start_tick'], end_tick=n['end_tick'],
                               start_32nd=a, end_32nd=b, wheel_start=wheels[0], wheel_min=min(wheels),
                               wheel_max=max(wheels), wheel_writes_in_gate=len(wheels)-1, printed=mark))
             tail = b
         if tail < sum(bars):
-            events.append((tail, sum(bars), 'r', ''))
+            events.append((tail, sum(bars), None, ''))
         start = 0
+        measures = []
         for i, length in enumerate(bars):
             if not i or length != bars[i-1]:
                 lines.append(f'      \\set Timing.measureLength = #(ly:make-moment {length} 32)')
-            lines.append(f'      {bar_tokens(events, start, length)} | % {i+1}')
+            measures.append(list(bar_segments(events, start, length)))
+            lines.append(f'      {bar_tokens(measures[-1], drum)} | % {i+1}')
             if not index and i+1 in p.get('page_turn_after', []):
                 lines.append('      \\pageBreak')
             start += length
+        score.append((spec, measures))
         lines += ['      \\bar "|."', '    }']
     lines += ['  >>', '  \\layout { }', '  \\midi { }', '}', '']
+    write_musicxml(out/'score.musicxml', p, score, bpm)
     (out/'score.ly').write_text('\n'.join(lines), encoding='utf-8')
     with (out/'gates.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, audit[0].keys(), lineterminator='\n')

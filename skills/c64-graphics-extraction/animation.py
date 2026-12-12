@@ -38,6 +38,7 @@ def _color(value):
 def _load_asset(root, spec):
     if ('sprite' in spec) == ('indices' in spec):
         raise ValueError('asset needs exactly one sprite or indices path')
+    ex, ey = (_bool(spec.get(k, False), k) for k in ('expand_x', 'expand_y'))
     if 'sprite' in spec:
         data = (root / spec['sprite']).read_bytes()
         if len(data) not in (63, 64):
@@ -46,8 +47,9 @@ def _load_asset(root, spec):
         own = _color(spec['own'])
         colors = (_color(spec['shared_0']), _color(spec['shared_1'])) if mc else (0, 0)
         pixels = _decode_pixels(data, True, mc, own, *colors)
-        ex, ey = (_bool(spec.get(k, False), k) for k in ('expand_x', 'expand_y'))
         return data, _expand_pixels(pixels, ex, ey), 24 << ex, 21 << ey
+    if ex or ey:
+        raise ValueError('expansion requires a sprite; supply indices at their final dot size')
     w, h = _ints(spec['size'], 2, 'index size', 1)
     data = (root / spec['indices']).read_bytes()
     if len(data) != w*h or set(data) - {*range(16), CLEAR}:

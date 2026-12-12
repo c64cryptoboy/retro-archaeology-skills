@@ -9,7 +9,7 @@ Repeated --exec-range START:END options replace that default; END is exclusive. 
 the existing flat-RAM model, so callers must still supply all material initial state.
 """
 import argparse
-from analysis6502 import load_prg, decode, operand_word, number, dump
+from analysis6502 import cli_prg, decode, operand_word, number, dump
 from dis6502 import ops
 
 def executable_range(value):
@@ -23,8 +23,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__); p.add_argument('prg'); p.add_argument('--start',type=number)
  p.add_argument('--a',type=number,default=0); p.add_argument('--x',type=number,default=0); p.add_argument('--y',type=number,default=0); p.add_argument('--carry',type=int,choices=(0,1),default=0); p.add_argument('--set',action='append',default=[]); p.add_argument('--max-instructions',type=int,default=10000); p.add_argument('--trace-limit',type=int,default=200); p.add_argument('--output-prg',help='write the final simulated bytes over the original PRG load range')
  p.add_argument('--exec-range',action='append',type=executable_range,default=[],metavar='START:END',help='repeatable half-open executable ranges; replaces the PRG load-range default, but does not supply bytes')
- a=p.parse_args(); base,prg=load_prg(a.prg)
- if base+len(prg)>65536: p.error('PRG load range exceeds 16-bit address space')
+ a=p.parse_args(); base,prg=cli_prg(p, a.prg)
  mem=bytearray(65536); mem[base:base+len(prg)]=prg
  known=bytearray(65536); known[base:base+len(prg)]=b'\x01'*len(prg)
  ranges=a.exec_range or [(base,base+len(prg))]

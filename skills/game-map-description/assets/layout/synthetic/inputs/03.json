@@ -1,0 +1,160 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Synthetic sample 03",
+  "scope": "Original normalized synthetic input; no source-game content.",
+  "sources": [
+    {
+      "id": "synthetic",
+      "label": "Original synthetic data authored independently for this held-out evaluation."
+    }
+  ],
+  "regions": [
+    {
+      "id": "rg16",
+      "name": "Collection 2"
+    },
+    {
+      "id": "rg83",
+      "name": "Collection 1"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "cj1",
+      "name": "Folio",
+      "region": "rg16"
+    },
+    {
+      "id": "vr6",
+      "name": "Tassel",
+      "region": "rg16"
+    },
+    {
+      "id": "bz2",
+      "name": "Pebble",
+      "region": "rg83"
+    },
+    {
+      "id": "ht9",
+      "name": "Buckle",
+      "region": "rg16"
+    },
+    {
+      "id": "wf4",
+      "name": "Token",
+      "region": "rg83"
+    },
+    {
+      "id": "kn8",
+      "name": "Seal",
+      "region": "rg83"
+    }
+  ],
+  "exits": [
+    {
+      "from": "bz2",
+      "direction": "out",
+      "to": "vr6",
+      "layout": "auto"
+    },
+    {
+      "from": "kn8",
+      "direction": "down",
+      "to": "wf4",
+      "layout": "auto"
+    },
+    {
+      "from": "wf4",
+      "direction": "up",
+      "to": "kn8",
+      "layout": "auto"
+    },
+    {
+      "from": "ht9",
+      "direction": "north",
+      "to": "cj1",
+      "layout": "auto"
+    },
+    {
+      "from": "vr6",
+      "direction": "east",
+      "to": "cj1",
+      "layout": "auto"
+    },
+    {
+      "from": "cj1",
+      "direction": "west",
+      "to": "vr6",
+      "layout": "auto"
+    },
+    {
+      "from": "kn8",
+      "direction": "up",
+      "to": "bz2",
+      "layout": "auto"
+    },
+    {
+      "from": "kn8",
+      "direction": "in",
+      "to": "wf4",
+      "layout": "auto",
+      "kind": "random",
+      "trigger": "Turn the selector",
+      "outcomes": [
+        "wf4",
+        "vr6",
+        "ht9"
+      ]
+    },
+    {
+      "from": "cj1",
+      "direction": "south",
+      "to": "ht9",
+      "layout": "auto"
+    },
+    {
+      "from": "bz2",
+      "direction": "down",
+      "to": "kn8",
+      "layout": "auto"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "ev52",
+      "from": "cj1",
+      "kind": "random",
+      "trigger": "Touch the dial",
+      "outcomes": [
+        {
+          "to": "bz2",
+          "description": "A clear chime transfers the visitor"
+        },
+        {
+          "to": "wf4",
+          "description": "A dull chime transfers the visitor"
+        },
+        {
+          "description": "A muted chime causes no displacement"
+        }
+      ]
+    },
+    {
+      "id": "ev17",
+      "from": "ht9",
+      "kind": "conditional-forced",
+      "trigger": "Attempt the clasp",
+      "outcomes": [
+        {
+          "to": "vr6",
+          "description": "The open clasp transfers the visitor",
+          "condition": "Clasp unlocked"
+        },
+        {
+          "description": "The attempt is refused",
+          "condition": "Clasp locked"
+        }
+      ]
+    }
+  ]
+}

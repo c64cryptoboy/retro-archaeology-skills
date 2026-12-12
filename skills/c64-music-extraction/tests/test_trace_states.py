@@ -1,12 +1,79 @@
+import json
+import subprocess
 import sys
 import unittest
+from tempfile import TemporaryDirectory
 from fractions import Fraction
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from trace_states import interpret
 
 
+class TraceCSV(unittest.TestCase):
+    def run_trace(self, data):
+        script = Path(__file__).resolve().parents[1] / 'trace_states.py'
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'writes.csv'
+            path.write_text(data)
+            return subprocess.run([sys.executable, '-B', script, 'sid', path,
+                                   '--clock-hz', '1022730', '--tick-hz', '1022730', '--end-tick', '2'],
+                                  capture_output=True, text=True)
+
+    def test_named_metadata_and_reordered_columns(self):
+        result = self.run_trace('address,tick,old,value\n0xd404,0,32,32\n0xd404,1,32,33\n')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = json.loads(result.stdout)['intervals']
+        self.assertEqual(rows[1]['writes'], [[0xd404, 33]])
+        self.assertEqual(rows[1]['gate_edges'], [dict(write_index=0, voice=1, gate=True)])
+
+    def test_multiline_metadata_preserves_gate_on(self):
+        result = self.run_trace('tick,address,value,note\n0,0xd404,32,"gate,\noff"\n1,0xd404,33,on\n')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = json.loads(result.stdout)['intervals']
+        self.assertEqual([row['writes'] for row in rows], [[[0xd404, 32]], [[0xd404, 33]]])
+        self.assertEqual(rows[1]['gate_edges'], [dict(write_index=0, voice=1, gate=True)])
+
+    def test_reject_unclosed_metadata_before_gate_on(self):
+        result = self.run_trace('tick,address,value,note\n0,0xd404,32,"gate,\noff\n1,0xd404,33,on\n')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('error:', result.stderr)
+        self.assertEqual(result.stdout, '')
+
+    def test_reject_ambiguous_columns_before_emitting_states(self):
+        for data, reason in [
+                ('1,0xd404,33\n', 'header'),
+                ('tick,address,value,value\n0,0xd404,32,32\n1,0xd404,33,32\n', 'header'),
+                ('tick,address,value\n0,0xd404,32\n1,0xd404,32,33\n', 'line 3'),
+                ('tick,address,value,pc\n0,0xd404,32\n', 'line 2')]:
+            with self.subTest(data=data):
+                result = self.run_trace(data)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(reason, result.stderr)
+                self.assertEqual(result.stdout, '')
+
+
 class Trace(unittest.TestCase):
+    def test_glass_steps_rejects_gate_before_pitch_despite_same_end_state(self):
+        example = Path(__file__).resolve().parents[1] / 'examples' / 'ordered-capture'
+        sys.path.insert(0, str(example))
+        self.addCleanup(sys.path.remove, str(example))
+        from glass_ledger import glass_ledger
+        from trace_states import _read_writes
+
+        with (example / 'glass-steps-writes.csv').open(newline='') as source:
+            writes = list(_read_writes(source))
+        early = writes.copy()
+        early.insert(28, early.pop(30))  # Move gate-on ahead of the two frequency stores.
+
+        def voices(log):
+            return interpret('sid', log, clock_hz=1022727, tick_hz='1022727/17095',
+                             end_tick=119)['intervals'][0]['voices']
+
+        self.assertEqual(voices(early), voices(writes))
+        self.assertEqual(len(glass_ledger(writes)['voices'][0]['notes']), 8)
+        with self.assertRaisesRegex(ValueError, 'pitch before gate'):
+            glass_ledger(early)
+
     def test_sid_ordered_edges_and_unknown(self):
         writes=[(3,0xd400,0),(3,0xd401,64),(3,0xd404,0x21),
                 (4,0xd404,0x20),(4,0xd404,0x21),(4,0xd404,0x21)]

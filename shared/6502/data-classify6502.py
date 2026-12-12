@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Report conservative string, repetition, sprite, and charset data candidates in a PRG."""
 import argparse
-from analysis6502 import load_prg, dump
+from analysis6502 import cli_prg, dump
 
 # Normal uppercase/graphics screen-code approximation; custom character RAM is unknowable here.
 def screen_char(b):
@@ -13,7 +13,7 @@ def screen_char(b):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('prg'); p.add_argument('--min-string', type=int, default=4)
-    args = p.parse_args(); base, mem = load_prg(args.prg); strings=[]; repeated=[]; graphics=[]
+    args = p.parse_args(); base, mem = cli_prg(p, args.prg); strings=[]; repeated=[]; graphics=[]
     i=0
     while i < len(mem):
         # ASCII/PETSCII printable byte candidates. PETSCII high-bit/reverse variants are deliberately not guessed.

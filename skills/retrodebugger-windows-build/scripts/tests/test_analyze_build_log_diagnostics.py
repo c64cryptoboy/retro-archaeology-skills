@@ -99,6 +99,17 @@ class BuildLogCandidateTests(unittest.TestCase):
         self.assertEqual({"MSB3270": 1}, result["warning_counts"])
         self.assertEqual(2, result["first_error"]["line"])
 
+    def test_solution_configuration_error_invalidates_success_unless_echoed(self):
+        diagnostic = 'App.sln : error MSB4126: The specified solution configuration "Debug|x64" is invalid.'
+        marker = "\n=== Build successful ===\n"
+        result = self.analyze_text(diagnostic + marker)
+        self.assertEqual(1, result["exit_code"])
+        self.assertEqual({"line": 1, "text": diagnostic}, result["first_error"])
+
+        echoed = self.analyze_text("echo " + diagnostic + marker)
+        self.assertEqual(0, echoed["exit_code"])
+        self.assertEqual([], echoed["errors"])
+
     def test_earliest_error_in_full_log_order(self):
         result = self.analyze_text(
             "src/first.cpp:4:2: error: first failure\n"

@@ -66,6 +66,20 @@ its intermediate bytes, and V2 then writes the final whole-image target. A
 source inside a shortened/replaced transformation without stable byte
 provenance refuses.
 
+Both the tail-only and V2 APIs check that the original target, encoded at
+the original source, matches the guarded bytes.  A correct image hash and
+matching bytes alone cannot catch a stale target.  For `rel8`, the source
+is the displacement byte, not the opcode.  Inside the compacted region,
+V2 checks that the source maps to the displacement of a retained branch
+in both layouts, even if the branch needed no repair.  Prefix and shifted
+sources still rely on the manifest for instruction boundaries.
+
+Under `interrupt`, V2 refuses a declared `rel8` branch if taking it would
+cross a page only after relocation.  The comparison uses the PC after the
+displacement byte and the target, even when the displacement is unchanged.
+This is not a whole-image timing proof.  Check every affected path, including
+indexed loads: with X = 1, moving `LDA $8100,X` to `LDA $80FF,X` adds a cycle.
+
 ## Self-modification
 
 SMC is permitted only for declared one- or two-byte operand fields. A field may

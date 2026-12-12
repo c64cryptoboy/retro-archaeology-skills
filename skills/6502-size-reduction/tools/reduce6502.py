@@ -39,7 +39,9 @@ def main():
     parser.add_argument('--expected-sha256', required=True)
     parser.add_argument('--timing-policy', choices=('ordinary', 'interrupt', 'cycle-exact'),
                         default='ordinary')
-    parser.add_argument('--terminal-live', nargs='*', default=[])
+    parser.add_argument('--terminal-live', nargs='*', default=ReductionConfig().terminal_live,
+                        help='complete live output set (default: all registers and flags; '
+                             'a bare option declares none live)')
     parser.add_argument('--entry-fact', action='append', type=entry_fact, default=[])
     parser.add_argument('--assert-no-interior-entries', action='store_true')
     parser.add_argument('--assert-no-code-as-data', action='store_true')

@@ -66,6 +66,9 @@ def check_inline_jsr(mem, base, note):
 
 def analyze(mem, base, entries, maximum, *, inline_jsr=None):
     validate_extent(mem, base)
+    entries = list(entries)
+    if any(not 0 <= entry <= 0xffff for entry in entries):
+        raise ValueError('CFG entry must be a 16-bit address')
     end = base + len(mem)
     note = check_inline_jsr(mem, base, inline_jsr) if inline_jsr is not None else None
     queue = deque(entries)

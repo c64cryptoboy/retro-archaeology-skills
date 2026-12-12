@@ -300,6 +300,54 @@ class AppleDos33Tests(unittest.TestCase):
         self.assertEqual([entry['id'] for entry in manifest['files']], ['entry-002', 'entry-007'])
         self.assertEqual(manifest['files'][0]['catalog']['entry_offset'], 81)
 
+    def test_volume_metadata_as_data_retains_evidence_without_assembly(self):
+        for coordinate in ((17, 15), (17, 0)):
+            with self.subTest(coordinate=coordinate):
+                disk = Disk()
+                # The catalog link makes bytes 0 through 3 look like a binary
+                # header with load address $1100 and a 14-byte payload.
+                disk.sector(17, 15)[1:3] = bytes([17, 14])
+                disk.entry(file_type=4)
+                disk.ts_list(pairs=[coordinate])
+                disk.entry(slot=1, name='OTHER', ts=(18, 1))
+                disk.ts_list(coordinate=(18, 1), pairs=[(19, 0)])
+                disk.sector(19, 0)[:4] = b'\x02\x00ok'
+
+                manifest, artifacts = disk.read()
+                entry = manifest['files'][0]
+                self.assertEqual(codes(manifest), {'sector_overlap'})
+                self.assertEqual(artifacts[entry['data_sectors'][0]['artifact']],
+                                 bytes(disk.sector(*coordinate)))
+                self.assertEqual(artifacts['files/entry-001/payload.bin'], b'ok')
+                self.assertEqual(entry['assembly'], 'not_assembled')
+                self.assertEqual(entry['payload_status'], 'not_assembled')
+                for name in ('allocated', 'header', 'payload', 'slack'):
+                    self.assertNotIn(f'files/entry-000/{name}.bin', artifacts)
+
+    def test_own_ts_list_as_data_retains_evidence_without_assembly(self):
+        for index, target in enumerate(((18, 1), (18, 14))):
+            with self.subTest(target=target):
+                disk = Disk().basic(payload=b'ok')
+                # Both links look like binary headers with a 14-byte payload,
+                # whether the first data pair points to its own list or ahead.
+                disk.entry(slot=1, file_type=4, ts=(18, 1), count=4)
+                disk.ts_list(coordinate=(18, 1), pairs=[target], next_list=(18, 14))
+                disk.ts_list(coordinate=(18, 14), pairs=(), start=122, next_list=(19, 14))
+                disk.ts_list(coordinate=(19, 14), pairs=(), start=244)
+
+                manifest, artifacts = disk.read()
+                entry = manifest['files'][1]
+                self.assertEqual(codes(manifest), {'sector_overlap'})
+                self.assertTrue(entry['allocation_chain_complete'])
+                raw = bytes(disk.sector(*target))
+                self.assertEqual(artifacts[entry['ts_lists'][index]['artifact']], raw)
+                self.assertEqual(artifacts[entry['data_sectors'][0]['artifact']], raw)
+                self.assertEqual(artifacts['files/entry-000/payload.bin'], b'ok')
+                self.assertEqual(entry['payload_status'], 'not_assembled')
+                self.assertEqual(entry['assembly'], 'not_assembled')
+                for name in ('allocated', 'header', 'payload', 'slack'):
+                    self.assertNotIn(f'files/entry-001/{name}.bin', artifacts)
+
     def test_allocation_counts_overlap_and_free_bitmap_orientation(self):
         disk = Disk().basic()
         disk.entry(count=9)

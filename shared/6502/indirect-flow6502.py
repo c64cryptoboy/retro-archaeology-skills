@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Locate static JMP (pointer) sites and nearby/direct writes to their pointer bytes in a PRG."""
 import argparse
-from analysis6502 import load_prg, decode, operand_word, dump
+from analysis6502 import cli_prg, decode, operand_word, dump
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('prg'); args=p.parse_args()
-    base,mem=load_prg(args.prg); instructions=[]
+    base,mem=cli_prg(p, args.prg); instructions=[]
     pc=base
     # Linear scan is intentional here: it finds candidates, not confirmed code.
     while pc < base+len(mem):

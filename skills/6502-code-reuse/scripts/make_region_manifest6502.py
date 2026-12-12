@@ -26,9 +26,7 @@ def create_manifest(
     data = source.read_bytes()
     if not data:
         raise ValueError("raw region must not be empty")
-    output_dir.mkdir(parents=True, exist_ok=True)
     region_name = f"{region_id}.bin"
-    (output_dir / region_name).write_bytes(data)
 
     mask_data = None
     mask_name = None
@@ -37,7 +35,6 @@ def create_manifest(
         if len(mask_data) != len(data):
             raise ValueError("known mask must have the same size as the region")
         mask_name = f"{region_id}.known.mask"
-        (output_dir / mask_name).write_bytes(mask_data)
 
     region = region_record(
         region_id=region_id,
@@ -60,6 +57,10 @@ def create_manifest(
         regions=[region],
         capture={"adapter": "make_region_manifest6502.py"},
     )
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / region_name).write_bytes(data)
+    if mask_name is not None and mask_data is not None:
+        (output_dir / mask_name).write_bytes(mask_data)
     write_manifest(output_dir / "regions.json", manifest)
     return manifest
 
