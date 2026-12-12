@@ -61,8 +61,16 @@ not shifted whole-image integration or a new automatic compactor rule.
 ```bash
 python3 tools/reduce6502.py INPUT.bin OUTPUT.bin --report REPORT.json \
   --base-address 0x8000 --expected-sha256 HASH --assert-no-interior-entries \
-  --assert-no-code-as-data --timing-policy ordinary --terminal-live A X SP F:N F:Z
+  --assert-no-code-as-data --timing-policy ordinary
 ```
+
+Supply the raw bytes of one reviewed block, not the two-byte PRG load header.
+Hash that block separately, retain the original PRG hash, and use the block's
+actual execution address.  Omit `--terminal-live` when outputs are unknown:
+all modeled registers and flags are then live.  An explicit list **replaces**
+that set; a bare option declares every output dead.  For example, with only
+`--terminal-live A`, the reducer may replace `LDY #$42; TYA; RTS` with
+`LDA #$42; RTS`, losing Y.  Do not exclude Y if the caller reads it.
 
 One asserted straight-line documented-NMOS block; optional terminal RTS/RTI.
 No branches/JMP/JSR/BRK, loop rolling, NOP removal or surrounding layout repair.

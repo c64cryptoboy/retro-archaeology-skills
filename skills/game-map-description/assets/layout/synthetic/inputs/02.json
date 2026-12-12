@@ -1,0 +1,90 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Synthetic sample 02",
+  "scope": "Original normalized synthetic input; no source-game content.",
+  "sources": [
+    {
+      "id": "synthetic",
+      "label": "Original synthetic data authored independently for this held-out evaluation."
+    }
+  ],
+  "regions": [
+    {
+      "id": "rg24",
+      "name": "Collection 1"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "hc8",
+      "name": "Reed",
+      "region": "rg24"
+    },
+    {
+      "id": "dw9",
+      "name": "Thimble",
+      "region": "rg24"
+    },
+    {
+      "id": "zm6",
+      "name": "Kettle",
+      "region": "rg24"
+    },
+    {
+      "id": "pf3",
+      "name": "Pollen",
+      "region": "rg24"
+    },
+    {
+      "id": "kt1",
+      "name": "Quartz",
+      "region": "rg24"
+    }
+  ],
+  "exits": [
+    {
+      "from": "hc8",
+      "direction": "east",
+      "to": "pf3",
+      "layout": "auto"
+    },
+    {
+      "from": "zm6",
+      "direction": "south",
+      "to": "kt1",
+      "layout": "auto",
+      "kind": "conditional",
+      "condition": "The latch is released"
+    },
+    {
+      "from": "zm6",
+      "direction": "in",
+      "to": "pf3",
+      "layout": "auto"
+    },
+    {
+      "from": "pf3",
+      "direction": "west",
+      "to": "hc8",
+      "layout": "auto"
+    },
+    {
+      "from": "pf3",
+      "direction": "east",
+      "to": "zm6",
+      "layout": "auto"
+    },
+    {
+      "from": "kt1",
+      "direction": "west",
+      "to": "dw9",
+      "layout": "auto"
+    },
+    {
+      "from": "dw9",
+      "direction": "north",
+      "to": "hc8",
+      "layout": "auto"
+    }
+  ]
+}

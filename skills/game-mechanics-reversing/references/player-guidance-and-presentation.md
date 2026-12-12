@@ -49,6 +49,19 @@ Before finalizing a chronological presentation, copy or adapt `../assets/PRESENT
 
 A concise walkthrough may omit demonstrations, but the ledger must account for them. Keep a scenic route or checkpoint plan for worthwhile findings that do not belong in the main run.
 
+## From observation to narration
+
+A fictional example shows what to say and what to leave out:
+
+| Record | Entry |
+|---|---|
+| E-01, paired observation | Restore the same checkpoint with a streak of three stamps.  Bank and the counter drops to zero; decline and it stays at three. |
+| M-01, mechanic | Banking cleared the streak in E-01.  Other starting values are untested. |
+| P-01, possible purpose | This might reward holding onto a streak, but no benefit for doing so has been shown.  The designer’s intent is unknown. |
+| Presenter ledger | M-01: **SAY** “Banking here clears our three-stamp streak” before the choice.  P-01: **SKIP** the unverified explanation. |
+
+After a cut or rewrite, recheck **SAY** entries against the current narration at the planned cue, not merely somewhere in the script.  A successful route rehearsal cannot catch a missing warning.  Reopen an entry if the cue disappeared, the wording changed the meaning, or the advice now comes too late.
+
 ## Route-step contract
 
 For each material step include, when relevant:

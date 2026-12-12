@@ -28,7 +28,7 @@ Optional fields:
 - Do not count mirrors/current CPU views independently from their physical sources.
 - Do not emit disk buffers, graphics blobs, or device state as CPU memory merely because the container stores them as hexadecimal bytes.
 - Never scan a byte marked unknown by the known mask.
-- An absent `baseAddress` means offsets are not claimed as CPU addresses.
+- With `baseAddress`, the entire region must fit in one 16-bit CPU address range ending at or before `$FFFF`.  Split banked or wrapping captures into separate mapped regions, or omit `baseAddress` to report offsets only.
 - Preserve source offsets/module names/YAML paths so extraction can be audited.
 
 ### What “identical” covers in a sparse reference

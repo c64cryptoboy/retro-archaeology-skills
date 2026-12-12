@@ -40,6 +40,7 @@ These routines are functionally part of BASIC V2 even though they physically res
 | `$E097` | `RND` | BASIC RND() implementation; dispatch by FAC sign/zero |
 | `$E0F9` | `BASIC_IO_ERROR` | Convert KERNAL status/errors into BASIC errors |
 | `$E10C` | `OUTDO` / output helper | BASIC output through KERNAL |
+| `$E124` | `GETIN_BASIC` | Call GETIN (`$FFE4`) and handle errors for BASIC.  The GET statement starts at `$AB7B` in BASIC ROM. |
 | `$E12A` | `SYS` | BASIC SYS command |
 | `$E156` | `SAVE_BASIC` | BASIC SAVE command |
 | `$E165` | `VERIFY_BASIC` | BASIC VERIFY command |
@@ -47,9 +48,10 @@ These routines are functionally part of BASIC V2 even though they physically res
 | `$E1BE` | `OPEN_BASIC` | BASIC OPEN command |
 | `$E1C7` | `CLOSE_BASIC` | BASIC CLOSE command |
 | `$E1D4` | `SLPARA` | Parse logical file/device/secondary-address parameters |
-| `$E206` | `COMBYT` | Parse comma followed by byte expression |
-| `$E20E` | `GET_BASIC` | BASIC GET statement |
-| `$E219` | `GETIN_BASIC` | GET input path |
+| `$E200` | `COMBYT` | Require a comma and argument via `$E20E`, then parse a byte expression via `$B79E` |
+| `$E206` | `CHECK_MORE` | Call CHRGOT.  At a statement terminator, discard the immediate return address before RTS to end parameter parsing. |
+| `$E20E` | `REQUIRE_COMMA_ARG` | Require a comma via `$AEFD`, then raise SYNTAX ERROR (`$AF08`) if no argument follows |
+| `$E219` | `OPEN_CLOSE_PARAMS` | Parse file parameters for OPEN and CLOSE, starting with the logical file number |
 | `$E264` | `COS` | Cosine; BASIC function vector at `$A066` |
 | `$E26B` | `SIN` | Sine; BASIC function vector at `$A068` |
 | `$E2B4` | `TAN` | Tangent; BASIC function vector at `$A06A` |
@@ -68,32 +70,34 @@ For example, `$E168` performs BASIC LOAD statement processing and eventually inv
 
 # Screen editor and keyboard — roughly `$E400-$ECFF`
 
-This region contains the screen editor, keyboard scan/decode, cursor handling, screen scrolling, and much of the normal IRQ housekeeping.
+On `901227-03`, these labels distinguish editor routines, internal control flow, and data.  IRQ continuations and output branches depend on the existing stack frame; they are not standalone calls.
 
 | Address | Suggested symbol | Meaning |
 |---|---|---|
-| `$E422` | `CLRSCR`-related | Initialize/clear screen state |
-| `$E4DA` | `GETIN_SCREEN` | Keyboard/screen GETIN path |
-| `$E505` | `CHRIN_SCREEN` | Screen/keyboard CHRIN |
-| `$E544` | `SCREEN_INPUT` | Read logical line / editor input |
-| `$E566` | `SCREEN_GET_CHAR` | Character fetch from screen line |
-| `$E5B4` | `SCREEN_PUT_CHAR` | Screen character output/editing path |
-| `$E632` | `NEWLINE` / line advance | Move to next logical/physical line |
-| `$E6B6` | `SCROLL` | Scroll screen |
-| `$E701` | `OPEN_SPACE` | Insert/open screen line or character space |
-| `$E716` | `MOVE_LINE` | Screen line copy/move helper |
-| `$E87C` | `PLOT_INTERNAL` | Cursor position helper |
-| `$E8EA` | `SET_SCREEN_PTR` | Compute screen/color pointers for current row |
-| `$E965` | `SET_COLOR_PTR` | Color/screen pointer helper |
-| `$E9F0` | `PRINT_SCREEN` | CHROUT screen-device path |
-| `$EA13` | `SCREEN_CONTROL` | PETSCII control-character handling |
-| `$EA31` | `IRQ_HOUSEKEEPING` | Normal KERNAL IRQ entry/housekeeping |
-| `$EA61` | `KEYBOARD_SCAN` | Scan keyboard matrix / key decode |
-| `$EA7E` | `IRQ_CONTINUE` | IRQ continuation after keyboard scan |
-| `$EA81` | `IRQ_EXIT` | IRQ exit path |
-| `$EB48` | `KEY_DECODE` | Keyboard table/decode handling |
-| `$EB79` | `KEY_TABLES` | Keyboard translation tables / related data |
-| `$EC44` | `SCREEN_LINES` / editor tables | Screen editor lookup data |
+| `$E422` | `BASIC_STARTUP_MESSAGE` | Called at `$E39A` during BASIC startup.  Print the banner (leading CLR byte `$93` at `$E473`) and free byte count, then jump to NEW at `$A644` |
+| `$E4DA` | `STORE_CURRENT_COLOR` | The row-fill loop calls this at `$EA07`: `LDA $0286`, `STA ($F3),Y`, `RTS` |
+| `$E505` | `SCREEN_INTERNAL` | Target of `$FFED`: return X = 40 columns, Y = 25 rows |
+| `$E50A` | `PLOT_INTERNAL` | Target of `$FFF0`: read or set cursor position (X = row, Y = column) |
+| `$E544` | `CLEAR_SCREEN` | Rebuild the editor line table from `$0288`, fill 25 rows with spaces and the current color, then fall through to `$E566` |
+| `$E566` | `HOME_CURSOR` | Zero column (`$D3`) and row (`$D6`) without clearing the screen, then fall through to `$E56C` |
+| `$E56C` | `UPDATE_LOGICAL_LINE` | Also called by the PLOT setter.  Follow line links (`$D9,X`) to adjust the logical column, set the last column (`$D5`), and refresh the screen and color pointers |
+| `$E5B4` | `DEQUEUE_KEY` | With a nonempty queue (GETIN jump at `$F147`), take `$0277`, shift the buffer, decrement `$C6`, and return the key in A after CLI |
+| `$E632` | `CHRIN_EDITOR` | CHRIN jumps here from `$F163` or `$F170`.  If `$D0` is zero, wait for a key at `$E5CD`; otherwise read from `($D1),Y` |
+| `$E6B6` | `ADVANCE_CURSOR` | After character output (`$E6A5`), adjust the row via `$E8B3`, increment `$D3`, and check against `$D5`.  Only some paths scroll |
+| `$E701` | `BACK_TO_PREVIOUS_LINE` | Internal DEL/cursor-left helper at column zero.  Back up a row and use `$D5` as the column; at row zero, two PLAs discard the helper return address |
+| `$E716` | `CHROUT_SCREEN` | For device 3, CHROUT jumps here at `$F1D2`.  Save the byte in `$D7` and dispatch printable characters and editor controls |
+| `$E8EA` | `SCROLL_UP` | Called at `$E885` on reaching the bottom.  Copy rows and colors up via `$E9C8`, blank the last row via `$E9FF`, and shift the line links |
+| `$E965` | `OPEN_SCREEN_ROW` | When INSERT needs room (`$E802`), find the next line boundary and shift rows down via `$E9C8` or scroll at the bottom |
+| `$E9F0` | `SET_SCREEN_ROW_PTR` | Build `$D1/$D2` from `$ECF0,X`, the low two bits of `$D9,X`, and `$0288`.  Color pointer setup is separate (`$EA24`) |
+| `$EA13` | `WRITE_SCREEN_CELL` | At column `$D3`, store the screen code from A through `($D1),Y` and the color from X through `($F3),Y` (see `$E6A2`) |
+| `$EA31` | `IRQ_HOUSEKEEPING` | Default `$0314` IRQ handler: call UDTIM (`$FFEA`), then handle cursor blink |
+| `$EA61` | `IRQ_CASSETTE` | IRQ continuation: check cassette sense (`$01` bit 4) and handle the motor before `JSR $EA87` |
+| `$EA7E` | `IRQ_CONTINUE` | After the scan, read CIA1 interrupt status (`LDA $DC0D`) and fall through to `$EA81` |
+| `$EA81` | `IRQ_EXIT` | Restore Y, X, and A, then RTI |
+| `$EA87` | `SCNKEY_INTERNAL` | Target of `$FF9F` and the IRQ's `JSR` at `$EA7B`.  Scan the keyboard via `$DC00/$DC01` |
+| `$EB48` | `KEY_DECODE` | Default target of `JMP ($028F)` at `$EADD`.  Handle modifier keys and select a translation table for the lookup at `$EAE0` |
+| `$EB79` | `KEY_TABLE_POINTERS` | Data: four little-endian translation table addresses.  The code at `$EB6C` loads one into `$F5/$F6` |
+| `$EC44` | `CHARSET_CONTROLS` | Internal output path from `$E7D1`, not data.  `$0E` sets `$D018` bit 1; `$8E` (tested at `$EC4F`) clears it.  `$08` and `$09` control switching via `$0291` |
 
 ## `$EA31` significance
 
@@ -308,7 +312,7 @@ These are the documented stable entry points. Prefer these names whenever calls 
 | `$FFE4` | `GETIN` | Get character from current input device |
 | `$FFE7` | `CLALL` | Close all channels/files |
 | `$FFEA` | `UDTIM` | Update jiffy clock |
-| `$FFED` | `SCREEN` | Return screen rows/columns |
+| `$FFED` | `SCREEN` | Return width in X and height in Y |
 | `$FFF0` | `PLOT` | Read/set cursor position |
 | `$FFF3` | `IOBASE` | Return base address of I/O devices |
 
@@ -354,7 +358,7 @@ If output device is the screen, control characters can change cursor position, c
 
 #### PLOT `$FFF0`
 
-Carry distinguishes read versus set operation. Do not assume every call simply sets the cursor.
+On KERNAL `901227-03`, `$FFF0` jumps to `$E50A`.  `SEC` before the call reads X from `$D6` (row) and Y from `$D3` (logical column).  `CLC` sets the cursor from X and Y, then calls `$E56C` to adjust for linked screen lines before reading the position back.  Unlike SCREEN, PLOT takes the vertical coordinate in X.
 
 ---
 
@@ -377,25 +381,33 @@ BASIC-IN-KERNAL:
 $E000 EXP continuation
 $E059 POLY / polynomial-series helper
 $E097 RND
+$E124 BASIC wrapper for GETIN
 $E12A SYS
 $E156 SAVE statement
 $E165 VERIFY statement
 $E168 LOAD statement
 $E1BE OPEN statement
 $E1C7 CLOSE statement
-$E20E GET statement
+$E200 comma and byte expression
+$E206 check for more parameters
+$E20E require comma and argument
+$E219 OPEN/CLOSE parameters
 $E37B BASIC warm start
 $E394 BASIC cold start
 
 SCREEN / IRQ:
-$E4DA GETIN screen path
-$E505 CHRIN screen path
-$E6B6 screen scroll
-$E9F0 screen CHROUT path
+$E4DA store current color
+$E505 SCREEN internal
+$E50A PLOT internal
+$E6B6 advance cursor
+$E716 screen CHROUT path
+$E8EA scroll screen up
+$E9F0 set screen row pointer
 $EA31 normal IRQ housekeeping
-$EA61 keyboard scan
+$EA61 IRQ cassette check
 $EA7E IRQ continuation
 $EA81 IRQ exit
+$EA87 SCNKEY internal
 
 IEC:
 $ED09 TALK internal

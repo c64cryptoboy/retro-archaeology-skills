@@ -15,6 +15,7 @@ from unittest import mock
 
 import petspeed as ps
 import petspeed_region as region
+import variant_02fff9b6
 
 
 PROFILE = json.loads(Path(__file__).with_name('petspeed_profile.json').read_text())
@@ -226,6 +227,21 @@ class RegionTests(unittest.TestCase):
         for bad in cases:
             with self.subTest(length=len(bad)), synthetic_runtime(), self.assertRaises(ps.DecodeError):
                 region.disassemble_region(bad, START, START + 1)
+
+    def test_same_entry_different_runtime_refused(self):
+        # Both runtimes enter at $2245, but $B4 has different floating semantics.
+        code = b'\xb4'
+        classic = self.decode(code)
+        self.assertEqual(classic['instructions'][0]['mnemonic'], 'SGN')
+        prg = fixture(code)
+        real_sha = ps.sha
+        with mock.patch.object(ps, 'sha', side_effect=lambda data:
+                               variant_02fff9b6.RUNTIME_SHA256 if data == RUNTIME else real_sha(data)):
+            selected = ps.select_profile(prg, PROFILE)
+            self.assertEqual(selected['entryBytes'], PROFILE['entryBytes'])
+            self.assertEqual(selected['opcodes']['B4']['mnemonic'], 'SGN_VARIANT_BC39')
+            with self.assertRaisesRegex(ps.DecodeError, 'only the pinned JMP'):
+                region.disassemble_region(prg, START, START + len(code))
 
     def test_alternate_selection_refused(self):
         alternate = dict(PROFILE, entryBytes='4c6722')

@@ -1,0 +1,159 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Synthetic sample 06",
+  "scope": "Original normalized synthetic input; no source-game content.",
+  "sources": [
+    {
+      "id": "synthetic",
+      "label": "Original synthetic data authored independently for this held-out evaluation."
+    }
+  ],
+  "regions": [
+    {
+      "id": "rg31",
+      "name": "Collection 1"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "eh7",
+      "name": "Brooch",
+      "region": "rg31"
+    },
+    {
+      "id": "fc8",
+      "name": "Button",
+      "region": "rg31"
+    },
+    {
+      "id": "pn1",
+      "name": "Thread",
+      "region": "rg31"
+    },
+    {
+      "id": "us3",
+      "name": "Lens",
+      "region": "rg31"
+    },
+    {
+      "id": "my6",
+      "name": "Ribbon",
+      "region": "rg31"
+    },
+    {
+      "id": "jw4",
+      "name": "Stamp",
+      "region": "rg31"
+    }
+  ],
+  "exits": [
+    {
+      "from": "jw4",
+      "direction": "in",
+      "to": "eh7",
+      "layout": "auto"
+    },
+    {
+      "from": "us3",
+      "direction": "up",
+      "to": "fc8",
+      "layout": "auto"
+    },
+    {
+      "from": "pn1",
+      "direction": "up",
+      "to": "jw4",
+      "layout": "auto"
+    },
+    {
+      "from": "my6",
+      "direction": "in",
+      "to": "us3",
+      "layout": "auto"
+    },
+    {
+      "from": "fc8",
+      "direction": "in",
+      "to": "pn1",
+      "layout": "auto"
+    },
+    {
+      "from": "us3",
+      "direction": "out",
+      "to": "my6",
+      "layout": "auto"
+    },
+    {
+      "from": "jw4",
+      "direction": "out",
+      "to": "us3",
+      "layout": "auto"
+    },
+    {
+      "from": "jw4",
+      "direction": "down",
+      "to": "pn1",
+      "layout": "auto"
+    },
+    {
+      "from": "fc8",
+      "direction": "out",
+      "to": "eh7",
+      "layout": "auto"
+    },
+    {
+      "from": "my6",
+      "direction": "down",
+      "to": "eh7",
+      "layout": "auto"
+    },
+    {
+      "from": "pn1",
+      "direction": "in",
+      "to": "my6",
+      "layout": "auto"
+    },
+    {
+      "from": "eh7",
+      "direction": "in",
+      "to": "fc8",
+      "layout": "auto"
+    },
+    {
+      "from": "fc8",
+      "direction": "down",
+      "to": "us3",
+      "layout": "auto"
+    },
+    {
+      "from": "eh7",
+      "direction": "up",
+      "to": "my6",
+      "layout": "auto"
+    },
+    {
+      "from": "pn1",
+      "direction": "out",
+      "to": "fc8",
+      "layout": "auto"
+    },
+    {
+      "from": "us3",
+      "direction": "in",
+      "to": "jw4",
+      "layout": "auto"
+    },
+    {
+      "from": "my6",
+      "direction": "out",
+      "to": "pn1",
+      "layout": "auto"
+    },
+    {
+      "from": "eh7",
+      "direction": "out",
+      "to": "jw4",
+      "layout": "auto"
+    }
+  ]
+}

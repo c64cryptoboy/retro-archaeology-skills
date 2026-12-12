@@ -1,0 +1,103 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Synthetic sample 05",
+  "scope": "Original normalized synthetic input; no source-game content.",
+  "sources": [
+    {
+      "id": "synthetic",
+      "label": "Original synthetic data authored independently for this held-out evaluation."
+    }
+  ],
+  "regions": [
+    {
+      "id": "rg67",
+      "name": "Collection 1"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "wp2",
+      "name": "Inventory placard recounting amber-glass washers, blue ceramic beads, copper clasps, dried violet petals, enamel buttons, folded receipts, and green silk thread -- accession 739B",
+      "region": "rg67"
+    },
+    {
+      "id": "sm8",
+      "name": "Résumé register: \"archived\" entries, spare seals, and handwritten corrections | volume [Q] / copy `delta`",
+      "region": "rg67"
+    },
+    {
+      "id": "ck5",
+      "name": "Inspection docket & duplicate docket: provenance notes, replacement labels, and a supplementary index of small objects",
+      "region": "rg67"
+    },
+    {
+      "id": "ld6",
+      "name": "Inventory placard recounting amber-glass washers, blue ceramic beads, copper clasps, dried violet petals, enamel buttons, folded receipts, and green silk thread -- accession 739A",
+      "region": "rg67"
+    },
+    {
+      "id": "av1",
+      "name": "Catalogue of remarkably unremarkable keepsakes, annotated in pencil by successive custodians whose initials are repeated on every envelope",
+      "region": "rg67"
+    }
+  ],
+  "exits": [
+    {
+      "from": "av1",
+      "direction": "north",
+      "to": "wp2",
+      "layout": "auto"
+    },
+    {
+      "from": "ld6",
+      "direction": "east",
+      "to": "wp2",
+      "layout": "auto"
+    },
+    {
+      "from": "sm8",
+      "direction": "north",
+      "to": "ld6",
+      "layout": "auto"
+    },
+    {
+      "from": "ld6",
+      "direction": "south",
+      "to": "sm8",
+      "layout": "auto"
+    },
+    {
+      "from": "wp2",
+      "direction": "west",
+      "to": "ld6",
+      "layout": "auto"
+    },
+    {
+      "from": "av1",
+      "direction": "west",
+      "to": "sm8",
+      "layout": "auto"
+    },
+    {
+      "from": "wp2",
+      "direction": "south",
+      "to": "av1",
+      "layout": "auto"
+    },
+    {
+      "from": "av1",
+      "direction": "east",
+      "to": "ck5",
+      "layout": "auto",
+      "kind": "action",
+      "state": "dynamic",
+      "trigger": "Release the numbered clasp"
+    },
+    {
+      "from": "sm8",
+      "direction": "east",
+      "to": "av1",
+      "layout": "auto"
+    }
+  ]
+}

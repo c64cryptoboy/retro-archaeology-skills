@@ -88,7 +88,14 @@ For every significant address, track references from:
 - indirect jumps,
 - indirect-indexed and indexed-indirect addressing when a base pointer can be identified.
 
-When Retro Debugger can expose xrefs, query and use them. Use the `dataXrefs` produced by `cfg6502.py` as a static supplement, then run `ptrscan6502.py --cfg-json cfg.json` to investigate candidate address tables.
+When Retro Debugger can expose xrefs, query and use them.  Supplement them with `dataXrefs` from `cfg6502.py`.  To look for pointer tables, save the CFG JSON and pass **the same PRG** to both commands.  From the skill directory, replacing `0xADDR` with an evidenced entry:
+
+```sh
+python3 ../../shared/6502/cfg6502.py file.prg --entry 0xADDR --json > cfg.json &&
+python3 ../../shared/6502/ptrscan6502.py file.prg --cfg-json cfg.json
+```
+
+The scanner reads potential pointers from the PRG.  The CFG ranks their targets; it does not supply the bytes or prove that code uses the table.
 
 When it cannot, infer them from disassembly and memory searches.
 

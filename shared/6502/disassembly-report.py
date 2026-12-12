@@ -7,8 +7,8 @@ from cfg6502 import inline_jsr_summary
 def main():
  p=argparse.ArgumentParser(description=__doc__); p.add_argument('cfg_json'); p.add_argument('--notes-json',help='object with facts, hypotheses, worklist arrays'); p.add_argument('--output',required=True)
  a=p.parse_args(); cfg=read_json(a.cfg_json); notes=read_json(a.notes_json) if a.notes_json else {}
- heading = 'Static control-flow evidence' if 'inlineJsr' in cfg else 'Confirmed control-flow evidence'
- lines=['# 6502 Disassembly Evidence Report','',f"- PRG range: `${cfg['loadAddress']:04X}-${cfg['endAddressExclusive']-1:04X}`",f"- Entry points: {', '.join(f'`${x:04X}`' for x in cfg['entries'])}",f"- Recursively reached instructions: {len(cfg['instructions'])}",'',f'## {heading}','']
+ count = sum(1 for ins in cfg['instructions'] if not ins.get('invalid') and not ins.get('truncated'))
+ lines=['# 6502 Disassembly Evidence Report','',f"- PRG range: `${cfg['loadAddress']:04X}-${cfg['endAddressExclusive']-1:04X}`",f"- Entry points: {', '.join(f'`${x:04X}`' for x in cfg['entries'])}",f"- Recursively reached instructions: {count}",'','## Static control-flow evidence','']
  for edge in cfg['edges']:
   if edge['kind'] != 'analyst_supplied_continuation':
    lines.append(f"- `${edge['from']:04X}` → `${edge['to']:04X}` — {edge['kind']}{' (outside PRG)' if not edge['internal'] else ''}")

@@ -110,15 +110,30 @@ def interpret(chip, writes, *, clock_hz, tick_hz, end_tick, base=None):
     return dict(chip=chip,base=base,clock_hz=str(clock),tick_hz=str(rate),end_tick=end_tick,intervals=result)
 
 
+def _read_writes(source):
+    rows = csv.DictReader(source, strict=True)
+    header = rows.fieldnames or []
+    if any(header.count(name) != 1 for name in ('tick', 'address', 'value')):
+        raise ValueError('CSV header must include tick, address, and value exactly once each')
+    for row in rows:
+        # DictReader puts excess fields under None and pads short rows with None.
+        if None in row or None in row.values():
+            raise ValueError(f'CSV line {rows.line_num}: field count does not match header')
+        yield int(row['tick'], 0), int(row['address'], 0), int(row['value'], 0)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('chip',choices=('sid','ted')); p.add_argument('trace',type=Path)
     p.add_argument('--clock-hz',required=True,type=Fraction); p.add_argument('--tick-hz',required=True,type=Fraction)
     p.add_argument('--end-tick',required=True,type=int); p.add_argument('--base',type=lambda s:int(s,0))
     args=p.parse_args()
-    with args.trace.open(newline='') as f:
-        writes=((int(row['tick'],0),int(row['address'],0),int(row['value'],0)) for row in csv.DictReader(f))
-        result=interpret(args.chip,writes,clock_hz=args.clock_hz,tick_hz=args.tick_hz,end_tick=args.end_tick,base=args.base)
+    try:
+        with args.trace.open(newline='') as f:
+            result = interpret(args.chip, _read_writes(f), clock_hz=args.clock_hz,
+                               tick_hz=args.tick_hz, end_tick=args.end_tick, base=args.base)
+    except (csv.Error, ValueError) as exc:
+        p.error(str(exc))
     print(json.dumps(result,indent=2))
 
 

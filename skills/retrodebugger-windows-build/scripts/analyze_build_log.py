@@ -16,7 +16,7 @@ DIAGNOSTIC = re.compile(
     r"^(?!\s*(?:\d+>)?\s*(?:\+\s*)?(?:echo|Write-Host|Write-Output)(?=\s|$))\s*(?:\d+>)?\s*(?:"
     r"cl(?:\.exe)?\s*:\s*Command\s+line\s+|"
     r"(?:(?:[A-Z]:)?[^:\"<>|]*\(\d+(?:,\d+)?\)|(?:[A-Z]:)?[^:\"<>|]+:\d+(?::\d+)?|"
-    r"(?:[A-Z]:)?[^:\"<>|]*\.(?:lib|obj|vcxproj|csproj|targets|props)(?:\([^\"<>|]*\))?|"
+    r"(?:[A-Z]:)?[^:\"<>|]*\.(?:lib|obj|sln|vcxproj|csproj|targets|props)(?:\([^\"<>|]*\))?|"
     r"(?:clang(?:-cl|\+\+)?|cl|link|lld-link|ld(?:\.lld)?|msbuild)(?:\.exe)?)\s*:\s*"
     r")?(?P<severity>fatal\s+error|error|warning)\s*"
     r"(?P<code>[A-Z]+\d{4,5})?\s*:\s*(?P<message>.+?)\s*$",

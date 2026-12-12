@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.pi/
 
 # Optional user-supplied ROMs -- never part of this distribution
 /skills/c64-rom-reference/assets/roms/*.bin

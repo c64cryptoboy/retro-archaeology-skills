@@ -21,12 +21,12 @@ def follow(body, top):
             raise ValueError("unknown token")
         if ip >= len(body):
             raise ValueError("missing operand")
-        operand = body[ip]
-        ip += 1
+        operand_at = ip
+        ip += 1  # Both C8 arms advance, but only even inputs read the displacement.
         if token == 0x53:
-            top = (top + operand) % 256
+            top = (top + body[operand_at]) % 256
         elif top % 2 == 0:
-            ip = (ip + operand) % 256
+            ip = (ip + body[operand_at]) % 256
     raise ValueError("did not return within the leaf")
 
 
@@ -35,10 +35,27 @@ def expect(actual, wanted):
         raise AssertionError(f"expected {wanted!r}, got {actual!r}")
 
 
+class TracedBody:
+    """Record actual byte lookups, not bounds checks or IP advances."""
+
+    def __init__(self, body):
+        self.body = body
+        self.reads = []
+
+    def __len__(self):
+        return len(self.body)
+
+    def __getitem__(self, offset):
+        self.reads.append(offset)
+        return self.body[offset]
+
+
 def check_rounding(body):
     for top in range(256):
         odd = top % 2
-        expect(follow(body, top), ([0, 2, 4] if odd else [0, 4], (top + odd) % 256))
+        traced = TracedBody(body)
+        expect(follow(traced, top), ([0, 2, 4] if odd else [0, 4], (top + odd) % 256))
+        expect(traced.reads, [0, 2, 3, 4] if odd else [0, 1, 4])
 
 
 def main():
@@ -51,6 +68,7 @@ def main():
         (bytes.fromhex("C8 01 53 01 01"), 6, "not an operation start"),
         (bytes.fromhex("C8 02 FF 01 01"), 7, "unknown token"),
         (BODY[:3], 7, "missing operand"),
+        (BODY[:1], 7, "missing operand"),  # Even a skipped byte must exist.
     ]:
         try:
             follow(bad, top)
@@ -69,7 +87,8 @@ def main():
         pass
     else:
         raise AssertionError("accepted wrong even edge")
-    print("PASS: 256 inputs, changed addend, and four wrong controls")
+    print("PASS: 256 inputs (paths, reads, and results), changed addend, "
+          "and five wrong controls")
 
 
 if __name__ == "__main__":

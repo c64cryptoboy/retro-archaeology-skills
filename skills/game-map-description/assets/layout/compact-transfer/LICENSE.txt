@@ -1,0 +1,12 @@
+SPDX-License-Identifier: CC0-1.0
+
+CC0 1.0 Universal Public Domain Dedication
+
+To the extent possible under law, the authors dedicate the original synthetic fixture content in case-a.json and case-b.json, and the accompanying original expectation notes and documentation, to the public domain by waiving all copyright and related or neighboring rights under CC0 1.0 Universal.
+
+This dedication permits public reuse, modification, and redistribution without attribution or additional restrictions.  The work is provided without warranties.
+
+The full CC0 1.0 Universal legal instrument is available at:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+External validator software is not included in this dedication.  It retains its own applicable terms.

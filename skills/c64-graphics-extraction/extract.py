@@ -11,15 +11,28 @@ from sprites import decode_sprites
 from vic_state import State
 
 
+def _capture_identity(state):
+    inputs = {'ram': state.ram, 'vic': state.vic, 'color_ram': state.color, 'chargen': state.chargen}
+    if state.known_ram is not None:
+        inputs['sparse_ram_with_unknown_zero_filled'] = inputs.pop('ram')
+        inputs['ram_coverage_mask'] = state.known_ram
+    return {'capture_descriptor_sha256': state.descriptor_sha256, 'cia2_pins': state.cia2_pins,
+            'input_sha256': {k: sha256(v).hexdigest() for k, v in inputs.items() if v is not None}}
+
+
 def decode(state, only='all', slots=range(8)):
     """Return native color-index planes, packed background priority, and reusable source blocks, with no file writes."""
     if only not in ('all', 'background', 'sprites'):
         raise ValueError('only must be all, background, or sprites')
-    return {'background': decode_background(state) if only != 'sprites' else None,
+    return {'capture': _capture_identity(state),
+            'background': decode_background(state) if only != 'sprites' else None,
             'sprites': decode_sprites(state, slots) if only != 'background' else []}
 
 
 def export(state, result, output, *, sheets=False, prg=False, asm=False, koala=False, artstudio=False):
+    capture = _capture_identity(state)
+    if result.get('capture') != capture:
+        raise ValueError('export requires the same capture used by decode')
     bg = result['background']
     if koala and (bg is None or bg['mode'] != 'multicolor-bitmap'):
         raise ValueError('Koala requires a multicolor bitmap background; no mode conversion is performed')
@@ -27,14 +40,9 @@ def export(state, result, output, *, sheets=False, prg=False, asm=False, koala=F
         raise ValueError('Art Studio requires a hires bitmap background; no mode conversion is performed')
     out = Path(output)
     out.mkdir(exist_ok=False)
-    inputs = {'ram': state.ram, 'vic': state.vic, 'color_ram': state.color, 'chargen': state.chargen}
-    if state.known_ram is not None:
-        inputs['sparse_ram_with_unknown_zero_filled'] = inputs.pop('ram')
-        inputs['ram_coverage_mask'] = state.known_ram
-    meta = {'format': 'c64-vic-assets-v1', 'capture_descriptor_sha256': state.descriptor_sha256, 'scope': 'frozen asset planes, not a raster capture',
+    meta = {'format': 'c64-vic-assets-v1', **capture, 'scope': 'frozen asset planes, not a raster capture',
             'palette': PALETTE, 'palette_kind': 'illustrative RGB; index 255 means transparent',
-            'cia2_pins': state.cia2_pins, 'bank': state.bank, 'matrix_address': state.screen,
-            'input_sha256': {k: sha256(v).hexdigest() for k, v in inputs.items() if v is not None},
+            'bank': state.bank, 'matrix_address': state.screen,
             'vic_registers_hex': state.vic.hex(), 'blocks': {}, 'sprites': [], 'sheets': {}}
     def block(name, address, data):
         filename = f'{name}.bin'

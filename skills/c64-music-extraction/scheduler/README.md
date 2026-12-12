@@ -17,3 +17,14 @@ Timestamp play calls at entry, not at `call number × nominal timer period`.  Ev
 The first writes are therefore 0.950 ms apart, not 0.800 ms.  The log alone says nothing about audible onset.  For that, measure rendered PCM against a stated onset criterion and time resolution, with the sample origin aligned to the run.
 
 **Decision rule.**  Choose the event the tick represents and the window you will report.  For a complete one-event-per-tick sequence with observed cycles `T[i]`, use an exact uniform clock only if a single period `P` satisfies `T[i] = T[0] + i × P` at every tick in that window.  Otherwise use measured cycle differences divided by the machine clock; where evidence is missing, mark timing unknown.  A uniform IRQ clock does not certify uniform entries or writes.  An average rate can summarize a window, not timestamp its individual events.
+
+**Count intervals, not entries.**  To time `N` complete play intervals, include the next entry `E[N]` in the uniformity check.  It closes the window `[E[0], E[N])` but belongs to the next interval.
+
+For example, two synthetic runs at 1 MHz both start with entries at cycles 1220, 2020, and 2820.  These establish **two** intervals totaling 1600 cycles.  With unchanged dispatch latency, only the fourth entry distinguishes these outcomes:
+
+| Third interval | Exclusive end `E[3]` | Duration of all three intervals |
+|---|---:|---:|
+| Timer keeps counting | 3620 | 2.400 ms |
+| Timer stops for 144 cycles, then resumes without reload | 3764 | 2.544 ms |
+
+Without that boundary, report the two measured intervals and leave the third duration unknown.  An independently timed capture end can close an excerpt without proving the last interval was complete.

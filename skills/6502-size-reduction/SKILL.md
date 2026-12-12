@@ -10,6 +10,8 @@ Use this skill to reduce native 6502-family code bytes under an explicit semanti
 
 This is a **portable LLM-assisted capability** with standalone deterministic tools. Run commands from this skill directory and retain the repository's shared support directory. Give stable signature-based work to deterministic rules; use LLM reasoning for semantics, domains, representation choices, artifact mapping, and image-specific integration. Promote a semantic pattern into a rule only after it recurs and has checkable preconditions and negative tests.
 
+New here?  [Walk through a six-byte PRG](references/first-block.md) and compare two caller contracts before trying the tools on a larger image.
+
 ## Mandatory first steps
 
 1. Preserve the original and record size, SHA-256, CPU variant, container, runtime mapping, and entries.

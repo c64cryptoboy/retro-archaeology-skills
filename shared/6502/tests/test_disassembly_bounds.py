@@ -122,6 +122,33 @@ class DisassemblyBoundsTests(unittest.TestCase):
                 self.assert_cli_error(self.invoke(tool, bytes.fromhex('ff ff ea 60')),
                                       'PRG load range exceeds 16-bit address space')
 
+    def test_evidence_tools_reject_overflow_but_permit_final_byte(self):
+        for tool in ('indirect-flow6502.py', 'ptrscan6502.py', 'data-classify6502.py'):
+            with self.subTest(tool=tool):
+                self.assert_cli_error(self.invoke(tool, bytes.fromhex('ff ff ea 6c 34 12')),
+                                      'PRG load range exceeds 16-bit address space')
+                result = self.invoke(tool, bytes.fromhex('fd ff 6c 34 12'))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                if tool == 'indirect-flow6502.py':
+                    site, = json.loads(result.stdout)['indirectJumpSites']
+                    self.assertEqual(site['pc'], 0xfffd)
+
+    def test_cfg_entries_must_be_addresses_even_when_external(self):
+        blob = bytes.fromhex('ff ff 60')
+        for entry in ('-1', '65536'):
+            with self.subTest(entry=entry):
+                self.assert_cli_error(self.invoke('cfg6502.py', blob, '--entry', entry, '--json'),
+                                      'entry must be a 16-bit address')
+        result = self.invoke('cfg6502.py', blob, '--entry', '0', '--entry', '0xffff', '--json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)['entries'], [0, 65535])
+
+    def test_ptrscan_requires_positive_minimum(self):
+        for minimum in ('0', '-1'):
+            with self.subTest(minimum=minimum):
+                self.assert_cli_error(self.invoke('ptrscan6502.py', bytes.fromhex('ff ff 60'),
+                                                  '--min-run', minimum), 'must be positive')
+
     def test_analyze_rejects_nonwrapping_extent_overflow(self):
         for base, raw in ((0xffff, b'\xea\x60'), (0, b'\xea' * 65537)):
             with self.subTest(base=base):

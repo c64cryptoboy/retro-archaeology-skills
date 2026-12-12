@@ -5,8 +5,9 @@ import operator
 import re
 import unittest
 from expression_display import binary, call, false_test, leaf, render, unary
-from symbolic import lift
-from test_reconstruct import row, texts
+from formats import decode
+from symbolic import lift, render as listing
+from test_reconstruct import row, texts, toy_blitz
 
 
 # Independent test-only lexer/parser. It does not import formatter precedence.
@@ -207,6 +208,31 @@ class ExpressionDisplayTests(unittest.TestCase):
             tree = binary(op, *args)
             with self.subTest(child=child, op=op, side=side):
                 self.assertEqual(parse(render(tree)), parse(explicit(tree)))
+
+
+class ExplicitPowerTests(unittest.TestCase):
+    def test_blitz_negative_base_is_not_negation_of_power(self):
+        # FAC5 -2, small 2, POWER versus small 2, small 2, POWER, NEGATE.
+        for code, expected in [('a8 82 80 00 00 00 b2 0b', '(-2) ^ 2'),
+                               ('b2 b2 0b 0e', '-(2 ^ 2)')]:
+            with self.subTest(code=code):
+                raw = decode(toy_blitz(code=bytes.fromhex(code + ' 3e 4f')), 'blitz')
+                text = listing(lift('blitz', raw))
+                printed = next(line.split('PRINT ')[1] for line in text.splitlines()
+                               if '[inferred] PRINT ' in line)
+                self.assertEqual(parse(printed), parse(expected))
+
+    def test_basic64_signed_word_base(self):
+        raw = report(row('CONST_WORD_INTEGER_ARG', 65534), row('CONST_BYTE_INTEGER', 2),
+                     row('INTEGER_POWER'), row('STORE_INTEGER_PAGE3', 10))
+        self.assertEqual(texts(lift('basic64', raw)), 'V_030A = ((-2) ^ 2)')
+
+    def test_speedcompiler_signed_fractional_operands(self):
+        raw = report(row('CONST_FLOAT', operands={'packedFloat': '82a0000000'}),
+                     row('CONST_FLOAT', operands={'packedFloat': '8080000000'}),
+                     row('FLOAT_POWER'), row('STORE_FLOAT', operands={'slot': 0, 'storage': 0x3000}))
+        raw['typedDataRecords'] = []
+        self.assertEqual(texts(lift('speedcompiler', raw)), 'V_3000 = ((-2.5) ^ (-0.5))')
 
 
 class DTLPreservingPresentationTests(unittest.TestCase):

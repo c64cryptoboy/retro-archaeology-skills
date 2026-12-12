@@ -1,0 +1,71 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Synthetic sample 07",
+  "scope": "Original normalized synthetic input; no source-game content.",
+  "sources": [
+    {
+      "id": "synthetic",
+      "label": "Original synthetic data authored independently for this held-out evaluation."
+    }
+  ],
+  "regions": [
+    {
+      "id": "rg58",
+      "name": "Collection 1"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "tj4",
+      "name": "Pip",
+      "region": "rg58"
+    },
+    {
+      "id": "kh2",
+      "name": "Bell",
+      "region": "rg58"
+    },
+    {
+      "id": "rv9",
+      "name": "Nib",
+      "region": "rg58"
+    },
+    {
+      "id": "bn6",
+      "name": "Cord",
+      "region": "rg58"
+    }
+  ],
+  "exits": [
+    {
+      "from": "rv9",
+      "direction": "east",
+      "to": "kh2",
+      "layout": "auto"
+    },
+    {
+      "from": "kh2",
+      "direction": "east",
+      "to": "tj4",
+      "layout": "auto"
+    },
+    {
+      "from": "bn6",
+      "direction": "south",
+      "to": "tj4",
+      "layout": "auto"
+    },
+    {
+      "from": "tj4",
+      "direction": "east",
+      "to": "rv9",
+      "layout": "auto"
+    },
+    {
+      "from": "tj4",
+      "direction": "north",
+      "to": "bn6",
+      "layout": "auto"
+    }
+  ]
+}

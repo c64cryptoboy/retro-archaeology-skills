@@ -55,6 +55,19 @@ def _track_chunk(events, end_tick):
     return struct.pack('>4sI', b'MTrk', len(track)) + track
 
 
+def load_ledger(path):
+    """Read UTF-8 JSON without letting a repeated key discard earlier events."""
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f'duplicate JSON key: {key!r}')
+            obj[key] = value
+        return obj
+
+    return json.loads(Path(path).read_text(encoding='utf-8'), object_pairs_hook=unique_object)
+
+
 def write_performance_midi(ledger, path, *, smf_type=0):
     """Use smf_type=1 for one named track per voice; the default preserves Type 0."""
     _integer(smf_type, 'smf_type', 0, 1)
@@ -142,7 +155,7 @@ def main():
                      help='use 1 for editable voice tracks; default: 0 (legacy single track)')
     args = cli.parse_args()
     try:
-        ledger = json.loads(args.ledger.read_text(encoding='utf-8'))
+        ledger = load_ledger(args.ledger)
         write_performance_midi(ledger, args.midi, smf_type=args.type)
     except (KeyError, TypeError, ValueError, OSError) as exc:
         cli.exit(2, f'{cli.prog}: {exc}\n')

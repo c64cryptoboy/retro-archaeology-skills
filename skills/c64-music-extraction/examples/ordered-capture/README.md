@@ -4,14 +4,27 @@ A player can raise a gate before or after setting its pitch and still leave the 
 
 ## Read the fixture without installing anything
 
-Run these commands **from this example directory**.  Set `skill` to the directory containing `trace_states.py` and `examples/glass-steps.sid`.
+Run these commands **from this example directory**.  Use fresh output names.  `skill` points to the directory containing `trace_states.py` and `examples/glass-steps.sid`.
 
 ```sh
-skill=/path/to/c64-music-extraction
+skill=../..
 python3 -B "$skill/trace_states.py" sid glass-steps-writes.csv --clock-hz 1022727 --tick-hz 1022727/17095 --end-tick 119 > glass-states.json
 ```
 
 For this original tune, the clock arguments **model** one play call per 17,095 NTSC CPU clocks.  No call spacing was measured.  Init seeds the latches at tick 0, before play call 0; the projection assigns **no duration** to init.  In the first interval, `writes` ends with the pitch low byte, high byte, and gate-on; `gate_edges` places that edge at write index 30 (zero-based, including init).  Voice 1 holds word 6430 until the next pitch, with its first gate fall at call 11.  The last fall is at 116, not the end of the excerpt.
+
+## Turn these writes into editable MIDI
+
+From the same directory, with just Python and **new output names**:
+
+```sh
+python3 -B glass_ledger.py > glass-ledger.json &&
+python3 -B ../../performance/performance_midi.py --type 1 glass-ledger.json glass-editable.mid
+```
+
+The [worked example](glass_ledger.py) reads the bundled CSV directly.  It relies on this player's specific pattern: pitch low, pitch high, gate on, then gate off 11 calls later, with no pitch change in between.  Moving the first gate ahead of the pitch stores leaves the call-end voices identical, but the example refuses that order.  Do not assume that every player attacks this way.
+
+Open the JSON next to the MIDI.  The first word, 6430, gives about 392 Hz.  The nearest key is 67; the [writer](../../performance/README.md) preserves the small tuning offset with pitch bend.  Look for a conductor and **three named voice tracks** on independent channels.  Voice 1 has eight notes; voices 2 and 3 have no notes.  Absolute call times are rounded to microseconds, then to 500 µs MIDI ticks.  The last release is at tick 3878 and all tracks end at 3978, retaining the final 50 ms of rest.  These are modeled gate times, not measurements of audible attacks or release tails.
 
 ## Regenerate only if you want to execute the player
 

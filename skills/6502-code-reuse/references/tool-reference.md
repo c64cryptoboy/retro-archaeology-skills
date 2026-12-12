@@ -64,6 +64,8 @@ Produces:
 - chains;
 - unique probable-routine coverage.
 
+Without a region base, instruction JSON and alignment details show relative branches as signed byte displacements from the next instruction (for example, `BNE next-17`).  Markdown labels those locations as offsets and uses the raw operand even when an older report's `text` contains an assumed target.  A known base, including zero, retains the CPU target.
+
 `max-reported-matches` limits retained detailed match objects. Ensure it is high enough for whole-comparison accounting when using a lock.
 
 ## `calibrate_reuse6502.py`
@@ -121,7 +123,9 @@ python3 scripts/render_alignment6502.py REPORT.json \
   [--pair-differences] [--output PATH]
 ```
 
-Without `--match`, selects the match with the longest supporting run. Default presentation separates unlike replacement hunks into non-overlapping one-sided rows.
+Without `--match`, selects the match with the longest supporting run.  Default presentation separates unlike replacement hunks into non-overlapping one-sided rows.
+
+Each side shows CPU addresses when its region has a base, otherwise region offsets.  On an `Offset` side, relative branches show the signed byte displacement from the next instruction (for example, `BNE next-17`), not an assumed CPU target.
 
 ## Library modules
 

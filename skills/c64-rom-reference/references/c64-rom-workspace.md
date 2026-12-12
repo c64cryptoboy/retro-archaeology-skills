@@ -89,7 +89,7 @@ Zero page is heavily shared between BASIC, KERNAL, screen editor, serial I/O, ca
 | `$006F-$0070` | — | Pointer to first string in string comparison |
 | `$0071-$0072` | — | Auxiliary array/VAL/polynomial pointer |
 | `$0073-$008A` | `CHRGET` | RAM-resident BASIC byte-fetch routine |
-| `$0079` | `CHRGOT` | Entry within CHRGET: examine current byte without advancing |
+| `$0079` | `CHRGOT` | Read the current byte with no initial increment.  CHRGOT skips spaces (`$20`) by branching back to `$0073`, advancing TXTPTR for each space. |
 | `$007A-$007B` | `TXTPTR` | Pointer to current BASIC text byte |
 | `$008B-$008F` | `RNDX` | Previous `RND()` state/result |
 
@@ -111,7 +111,7 @@ $0047 VARPNT   current variable value
 $0061 FAC      floating-point accumulator
 $0069 ARG      second floating-point operand
 $0073 CHRGET   BASIC text scanner
-$0079 CHRGOT   current-byte scanner
+$0079 CHRGOT   no initial increment; skips spaces
 $007A TXTPTR   BASIC program/direct-command text pointer
 ```
 
@@ -407,7 +407,7 @@ $0039 CURLIN   current BASIC line
 $0061 FAC      floating-point accumulator
 $0069 ARG      second FP register
 $0073 CHRGET   BASIC text scanner
-$0079 CHRGOT   BASIC current-byte scanner
+$0079 CHRGOT   no initial increment; skips spaces
 $007A TXTPTR   current BASIC text pointer
 
 KERNAL I/O:

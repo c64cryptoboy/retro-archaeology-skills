@@ -86,6 +86,27 @@ class GraphicsExportTests(unittest.TestCase):
             self.assertNotEqual(subprocess.run(cmd, cwd=root, capture_output=True).returncode, 0)
             self.assertEqual((out/'manifest.json').read_bytes(), before)
 
+    def test_export_refuses_mixed_captures_before_writing(self):
+        # All selectors are 00, so every dot must match the Koala background byte.
+        regs = bytearray(64)
+        regs[0x11], regs[0x16], regs[0x18], regs[0x21] = 0x30, 0x10, 0x18, 3
+        state = State(bytes(65536), bytes(regs), 2, bytes(1000))
+        scene = decode(state, 'background')
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)/'same'
+            equivalent = State(bytes(65536), bytes(regs), 2, bytes(1000))
+            meta = export(equivalent, scene, out, koala=True)
+            self.assertEqual((out/'background.idx').read_bytes(), bytes([3]) * 64000)
+            self.assertEqual((out/'screen.koa').read_bytes()[-1], 3)
+            self.assertEqual(bytes.fromhex(meta['vic_registers_hex'])[0x21], 3)
+
+            regs[0x21] = 7
+            other = State(state.ram, bytes(regs), 2, state.color)
+            mixed = Path(d)/'mixed'
+            with self.assertRaisesRegex(ValueError, 'capture'):
+                export(other, scene, mixed, koala=True)
+            self.assertFalse(mixed.exists())
+
     def test_koala_file_sections_and_mode_refusal(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

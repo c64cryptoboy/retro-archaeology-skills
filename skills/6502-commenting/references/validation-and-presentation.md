@@ -87,17 +87,28 @@ Comment an individual instruction when the reader benefits from knowing:
 
 For sequences whose purpose is obvious once described, use one comment for the block rather than repeating commentary on every line.
 
-For example:
+Put the comment on the whole block, not on the conditional `INC`.  Assume the caller establishes `screen_ptr` as a little-endian pointer in ordinary RAM.  The stride alone does not establish a screen layout.
 
+```asm
+    ; With D=0, advance the 16-bit pointer by 40 bytes, modulo 65536.
     LDA screen_ptr
     CLC
     ADC #$28
     STA screen_ptr
-    BCC no_carry
-    INC screen_ptr+1       ; Advance screen pointer by 40 bytes
+    BCC no_carry       ; STA preserves the low-byte carry from ADC.
+    INC screen_ptr+1
 no_carry:
+```
 
-is preferable to five comments that simply restate the instructions.
+`CLC` clears carry, not decimal mode.  On a decimal-capable 6502, `$2009` becomes `$2031` with D=0 but `$2037` with D=1.
+
+With D=0, A holds the new low byte, and C and V still describe the low-byte `ADC`.  Without carry, N and Z describe that low byte.  With carry, `INC` replaces N and Z from the **updated high byte**.  Thus `$20D8 → $2100` leaves Z clear despite A being zero, while `$FFF0 → $0018` sets Z despite a nonzero pointer.
+
+Try the bounded [CPU-model checks](../scripts/check_returns.py) from the skill directory (no hardware required):
+
+```sh
+PYTHONPATH=../../shared/6502 python3 -B -O scripts/check_returns.py -v
+```
 
 ## Confidence
 

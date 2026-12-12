@@ -41,10 +41,11 @@ def disassemble_region(prg: bytes, start: int, stop: int) -> dict:
     """
     if type(start) is not int or type(stop) is not int:
         raise ps.DecodeError('start and stop must be integer addresses')
-    profile = json.loads(Path(__file__).with_name('petspeed_profile.json').read_text())
-    profile = ps.select_profile(prg, profile)
-    if profile['entryBytes'] != '4c4522':
-        raise ps.DecodeError('interval API supports only the pinned JMP $2245 revision')
+    base_profile = json.loads(Path(__file__).with_name('petspeed_profile.json').read_text())
+    profile = ps.select_profile(prg, base_profile)
+    # The non-classic 02fff9b6 runtime also enters at $2245.
+    if profile['entryBytes'] != '4c4522' or profile['runtimeSha256'] != base_profile['runtimeSha256']:
+        raise ps.DecodeError('interval API supports only the pinned JMP $2245 classic revision')
     raw, base, layout = ps.inspect_image(prg, profile)
     code_start, code_stop = layout['codeStart'], layout['topCode']
     if not code_start <= start < stop <= code_stop:

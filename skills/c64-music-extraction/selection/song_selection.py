@@ -53,11 +53,14 @@ def select_song(stream: BinaryIO, song: Optional[int] = None) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('file', help='input file with a fixed PSID v1 through v4 header')
-    parser.add_argument('--song', type=int, help='1-based song number (default: header startSong)')
+    parser.add_argument('--song', type=int, action='append', default=[],
+                        help='1-based song number (default: header startSong)')
     args = parser.parse_args()
+    if len(args.song) > 1:
+        parser.error('specify --song at most once')
     try:
         with open(args.file, 'rb') as stream:
-            result = select_song(stream, args.song)
+            result = select_song(stream, args.song[0] if args.song else None)
     except (OSError, ValueError) as exc:
         parser.exit(2, f'{parser.prog}: {exc}\n')
     print(json.dumps(result, indent=2))

@@ -122,6 +122,33 @@ class AnimationTests(unittest.TestCase):
             self.assertEqual(read_png(out/f['png']), (52, 42, expected_rgba(self.expected[tick])))
         self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
 
+    def test_index_layer_cannot_silently_drop_sprite_expansion(self):
+        # The body's red dot at x=3 shows through a hole unless the black pair doubles.
+        (self.root/'front.spr').write_bytes(b'\x80' + bytes(62))
+        (self.root/'slot0.idx').write_bytes(bytes([0, 0]) + bytes([255]) * 502)
+        self.spec['size'] = [48, 42]
+        self.spec['source_loop'] = None
+        layers = [{'asset': name, 'at': [290, 70]} for name in ('body', 'front')]
+        self.spec['frames'] = [dict(id='overlap', hold=1, base='clear', layers=layers)]
+        native = dict(indices='slot0.idx', size=[24, 21])
+        packed = dict(sprite='front.spr', multicolor=True, own=0, shared_0=3, shared_1=5)
+        for name, front, row in [('native', native, [0, 0, 255, 2]),
+                                 ('doubled', dict(packed, expand_x=True), [0, 0, 0, 0])]:
+            self.spec['assets']['front'] = front
+            self.save_spec()
+            out = self.root/name
+            export_animation(self.seq, out)
+            self.assertEqual(movie_ticks(out)[0][:4], bytes(row))
+
+        for axis in ('expand_x', 'expand_y'):
+            with self.subTest(axis=axis):
+                self.spec['assets']['front'] = {**native, axis: True}
+                self.save_spec()
+                out = self.root/axis
+                with self.assertRaisesRegex(ValueError, 'expansion'):
+                    export_animation(self.seq, out)
+                self.assertFalse(out.exists())
+
     def test_wrong_reconstructions_disagree_with_running_original(self):
         # All three are syntactically valid.  Failure comes from comparing
         # actual timed drawings, not labels, dimensions, or descriptor hashes.

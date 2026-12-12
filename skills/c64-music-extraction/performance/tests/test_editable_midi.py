@@ -1,5 +1,6 @@
 """Reopen the physical track chunks, not an already-merged event stream."""
 import struct
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -69,6 +70,50 @@ class EditableMidiTests(unittest.TestCase):
             self.assertEqual(track[1:-1], expected)
         self.assertEqual(noise[1:-1], [(240, 'meta', 6, b'noise:on'), (240, 'on', 10, 42, 80),
                                        (280, 'meta', 6, b'noise:off'), (280, 'off', 10, 42, 0)])
+
+    def test_glass_steps_from_ordered_stores(self):
+        example = HERE.parents[1] / 'examples' / 'ordered-capture' / 'glass_ledger.py'
+        ledger = self.path.with_suffix('.json')
+        with ledger.open('wb') as out:
+            subprocess.run([sys.executable, '-B', example], stdout=out, check=True)
+        subprocess.run([sys.executable, '-B', HERE.parent / 'performance_midi.py',
+                        '--type', '1', ledger, self.path], check=True)
+        tracks = read_tracks(self.path)
+        self.assertEqual([track[0][3] for track in tracks],
+                         [b'Conductor', b'SID 1 voice 1', b'SID 1 voice 2', b'SID 1 voice 3'])
+        for channel, track in enumerate(tracks):
+            self.assertEqual(track[-1], (3978, 'meta', 47, b''))
+            if channel:
+                self.assertEqual({e[2] for e in track if e[1] != 'meta'}, {channel})
+        # Absolute boundaries from 17,095 cycles per call and 500 us per tick.
+        starts = [0, 501, 1003, 1504, 2006, 2507, 3009, 3510]
+        stops = [368, 869, 1371, 1872, 2374, 2875, 3376, 3878]
+        expected = []
+        for start, stop, key, bend in zip(starts, stops, [67, 70, 65, 74] * 2,
+                                          [8187, 8191, 8194, 8194] * 2):
+            expected.extend([(start, 'bend', 1, bend), (start, 'on', 1, key, 80),
+                             (stop, 'off', 1, key, 0)])
+        self.assertEqual([e for t in tracks for e in t if e[1] in ('on', 'off', 'bend')], expected)
+
+    def test_cli_rejects_duplicate_notes_before_overwriting_midi(self):
+        ledger = self.path.with_suffix('.json')
+        command = [sys.executable, '-B', HERE.parent / 'performance_midi.py',
+                   '--type', '1', ledger, self.path]
+        source = """{"bend_range": 2, "end_us": 500000, "voices": [
+            {"notes": [{"start_us": 0, "end_us": 250000, "key": 60,
+                        "curve": [{"us": 0, "pitch": 60}]}], "channel": 4},
+            {"notes": [], "channel": 7}]}"""
+        ledger.write_text(source, encoding='utf-8')
+        subprocess.run(command, check=True)
+        self.assertIn((0, 'on', 4, 60, 80), read_tracks(self.path)[1])
+        original = self.path.read_bytes()
+
+        duplicate = source.replace('"channel": 4', '"notes": [], "channel": 4')
+        ledger.write_text(duplicate, encoding='utf-8')
+        result = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("duplicate JSON key: 'notes'", result.stderr)
+        self.assertEqual(self.path.read_bytes(), original)
 
     def test_no_noise_and_unnamed_voice(self):
         del self.ledger['noise'], self.ledger['voices'][2]['name']

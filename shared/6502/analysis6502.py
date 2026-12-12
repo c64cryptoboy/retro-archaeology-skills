@@ -1,7 +1,7 @@
 """Shared, deliberately conservative helpers for offline 6502-analysis scripts."""
 import json
 from pathlib import Path
-from dis6502 import ops
+from dis6502 import ops, validate_extent
 
 BRANCHES = {'BPL', 'BMI', 'BVC', 'BVS', 'BCC', 'BCS', 'BNE', 'BEQ'}
 
@@ -14,7 +14,16 @@ def load_prg(path):
     blob = Path(path).read_bytes()
     if len(blob) < 3:
         raise ValueError('PRG needs a two-byte load address and at least one byte')
-    return blob[0] | blob[1] << 8, bytearray(blob[2:])
+    base, memory = blob[0] | blob[1] << 8, bytearray(blob[2:])
+    validate_extent(memory, base)
+    return base, memory
+
+
+def cli_prg(parser, path):
+    try:
+        return load_prg(path)
+    except ValueError as exc:
+        parser.error(str(exc))
 
 
 def save_prg(path, base, memory):

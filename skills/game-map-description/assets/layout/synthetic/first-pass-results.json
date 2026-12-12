@@ -1,0 +1,386 @@
+{
+  "freeze_sha256": "fc2af1b9eb9342c0e8898c7ee845dcd67e10e51a260bed1a64dd2bf0d891bf03",
+  "sealed_manifest_sha256": "4e2cd7839012632f75183d79f01a8e1cd1ea85c306dc8b4749a8ecabced0c45c",
+  "inventory_sha256": "33065e06c0ea129f52466ee3e17696e9ae95cb915451a3e2d40cdc2f7ad7c3c4",
+  "code_changed_after_disclosure": false,
+  "outer_process_timeout_seconds": 90,
+  "runs": [
+    {
+      "name": "heldout-01",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1420827999991161,
+      "input_sha256": "0c9461049d0b017defc467916f1e72a73875e826e11afeb329fa80741c489126",
+      "source_copy_exact": true,
+      "status": "candidate",
+      "expected_compass": {
+        "status": "feasible",
+        "constraint_count": 14,
+        "reason": "Equality classes admit strict acyclic axis orders, with no forced room coincidence."
+      },
+      "reason": null,
+      "counts": {
+        "rooms": 6,
+        "exit_slots": 14,
+        "expanded_arcs": 14,
+        "connections": 7
+      },
+      "metrics": {
+        "room_overlaps": 0,
+        "route_room_intersections": 0,
+        "route_crossings": 0,
+        "route_contacts": 0,
+        "shared_route_segments": 0,
+        "missing_routes": 0,
+        "label_room_overlaps": 0,
+        "label_label_overlaps": 0,
+        "label_measurement_scope": "SVG monospace endpoint labels only; native text and route/label clearance require visual inspection",
+        "direction_violations": 0,
+        "abstract_graph_planar": true,
+        "topology": {
+          "pass": true,
+          "expected_arcs": 14,
+          "observed_arcs": 14,
+          "missing": [],
+          "extra": [],
+          "errors": [],
+          "scope": "Actual room-to-room outcomes, exact endpoint labels, flow, IDs, and region references; full source semantics retained separately"
+        }
+      },
+      "independent_compass": {
+        "checked": 14,
+        "violations": []
+      },
+      "room_ids_exact": true,
+      "declared_constraint_count_matches_manifest": true
+    },
+    {
+      "name": "heldout-02",
+      "exit_code": 0,
+      "elapsed_seconds": 0.12933065700053703,
+      "input_sha256": "a832d1c6eb7dd3ca7a5f49f9f7a562a6c67d5201f32c116ccac1d058834bbfb1",
+      "source_copy_exact": true,
+      "status": "candidate",
+      "expected_compass": {
+        "status": "feasible",
+        "constraint_count": 6,
+        "reason": "Equality classes admit strict acyclic axis orders, with no forced room coincidence.  The IN return has no compass constraint."
+      },
+      "reason": null,
+      "counts": {
+        "rooms": 5,
+        "exit_slots": 7,
+        "expanded_arcs": 7,
+        "connections": 5
+      },
+      "metrics": {
+        "room_overlaps": 0,
+        "route_room_intersections": 0,
+        "route_crossings": 0,
+        "route_contacts": 0,
+        "shared_route_segments": 0,
+        "missing_routes": 0,
+        "label_room_overlaps": 0,
+        "label_label_overlaps": 0,
+        "label_measurement_scope": "SVG monospace endpoint labels only; native text and route/label clearance require visual inspection",
+        "direction_violations": 0,
+        "abstract_graph_planar": true,
+        "topology": {
+          "pass": true,
+          "expected_arcs": 7,
+          "observed_arcs": 7,
+          "missing": [],
+          "extra": [],
+          "errors": [],
+          "scope": "Actual room-to-room outcomes, exact endpoint labels, flow, IDs, and region references; full source semantics retained separately"
+        }
+      },
+      "independent_compass": {
+        "checked": 6,
+        "violations": []
+      },
+      "room_ids_exact": true,
+      "declared_constraint_count_matches_manifest": true
+    },
+    {
+      "name": "heldout-03",
+      "exit_code": 1,
+      "elapsed_seconds": 0.1346114129992202,
+      "input_sha256": "ecb97153cd1ead6d1b86ee4278c9960905b2c410caab73116ace31f862298466",
+      "source_copy_exact": true,
+      "status": "needs-review",
+      "expected_compass": {
+        "status": "feasible",
+        "constraint_count": 4,
+        "reason": "Only the four same-region compass exits constrain geometry.  Vertical, IN/OUT, and transition outcomes do not impose compass vectors."
+      },
+      "reason": null,
+      "counts": {
+        "rooms": 6,
+        "exit_slots": 10,
+        "expanded_arcs": 15,
+        "connections": 12
+      },
+      "metrics": {
+        "room_overlaps": 0,
+        "route_room_intersections": 0,
+        "route_crossings": 4,
+        "route_contacts": 1,
+        "shared_route_segments": 0,
+        "missing_routes": 0,
+        "label_room_overlaps": 0,
+        "label_label_overlaps": 3,
+        "label_measurement_scope": "SVG monospace endpoint labels only; native text and route/label clearance require visual inspection",
+        "direction_violations": 0,
+        "abstract_graph_planar": true,
+        "topology": {
+          "pass": true,
+          "expected_arcs": 15,
+          "observed_arcs": 15,
+          "missing": [],
+          "extra": [],
+          "errors": [],
+          "scope": "Actual room-to-room outcomes, exact endpoint labels, flow, IDs, and region references; full source semantics retained separately"
+        }
+      },
+      "independent_compass": {
+        "checked": 4,
+        "violations": []
+      },
+      "room_ids_exact": true,
+      "declared_constraint_count_matches_manifest": true
+    },
+    {
+      "name": "heldout-04",
+      "exit_code": 0,
+      "elapsed_seconds": 0.13060616700022365,
+      "input_sha256": "ae3f2803e6e508d2de8bb414c15b7e27d29fa7a457f8507a27ce493825b1d823",
+      "source_copy_exact": true,
+      "status": "candidate",
+      "expected_compass": {
+        "status": "feasible",
+        "constraint_count": 7,
+        "reason": "Each regional constraint system is acyclic and has no forced room coincidence.  The isolated room has no constraints."
+      },
+      "reason": null,
+      "counts": {
+        "rooms": 7,
+        "exit_slots": 7,
+        "expanded_arcs": 7,
+        "connections": 4
+      },
+      "metrics": {
+        "room_overlaps": 0,
+        "route_room_intersections": 0,
+        "route_crossings": 0,
+        "route_contacts": 0,
+        "shared_route_segments": 0,
+        "missing_routes": 0,
+        "label_room_overlaps": 0,
+        "label_label_overlaps": 0,
+        "label_measurement_scope": "SVG monospace endpoint labels only; native text and route/label clearance require visual inspection",
+        "direction_violations": 0,
+        "abstract_graph_planar": true,
+        "topology": {
+          "pass": true,
+          "expected_arcs": 7,
+          "observed_arcs": 7,
+          "missing": [],
+          "extra": [],
+          "errors": [],
+          "scope": "Actual room-to-room outcomes, exact endpoint labels, flow, IDs, and region references; full source semantics retained separately"
+        }
+      },
+      "independent_compass": {
+        "checked": 7,
+        "violations": []
+      },
+      "room_ids_exact": true,
+      "declared_constraint_count_matches_manifest": true
+    },
+    {
+      "name": "heldout-05",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1308589979998942,
+      "input_sha256": "b760d6adec6dcb5db263f5d549cb94328f4506cf47c637d4224716a3764d1c46",
+      "source_copy_exact": true,
+      "status": "candidate",
+      "expected_compass": {
+        "status": "feasible",
+        "constraint_count": 9,
+        "reason": "Equality classes admit strict acyclic axis orders, with no forced room coincidence, including the dynamic exit."
+      },
+      "reason": null,
+      "counts": {
+        "rooms": 5,
+        "exit_slots": 9,
+        "expanded_arcs": 9,
+        "connections": 5
+      },
+      "metrics": {
+        "room_overlaps": 0,
+        "route_room_intersections": 0,
+        "route_crossings": 0,
+        "route_contacts": 0,
+        "shared_route_segments": 0,
+        "missing_routes": 0,
+        "label_room_overlaps": 0,
+        "label_label_overlaps": 0,
+        "label_measurement_scope": "SVG monospace endpoint labels only; native text and route/label clearance require visual inspection",
+        "direction_violations": 0,
+        "abstract_graph_planar": true,
+        "topology": {
+          "pass": true,
+          "expected_arcs": 9,
+          "observed_arcs": 9,
+          "missing": [],
+          "extra": [],
+          "errors": [],
+          "scope": "Actual room-to-room outcomes, exact endpoint labels, flow, IDs, and region references; full source semantics retained separately"
+        }
+      },
+      "independent_compass": {
+        "checked": 9,
+        "violations": []
+      },
+      "room_ids_exact": true,
+      "declared_constraint_count_matches_manifest": true
+    },
+    {
+      "name": "heldout-06",
+      "exit_code": 1,
+      "elapsed_seconds": 0.12767133099987404,
+      "input_sha256": "a77578502e9bdad81bcfb9d9d23270c21873a7ffcdc00e27b9d2658f56deb5d2",
+      "source_copy_exact": true,
+      "status": "needs-review",
+      "expected_compass": {
+        "status": "feasible",
+        "constraint_count": 0,
+        "reason": "Vacuously feasible: all direction classes are nonplanar, so there are no compass inequalities."
+      },
+      "reason": null,
+      "counts": {
+        "rooms": 6,
+        "exit_slots": 18,
+        "expanded_arcs": 18,
+        "connections": 9
+      },
+      "metrics": {
+        "room_overlaps": 0,
+        "route_room_intersections": 0,
+        "route_crossings": 3,
+        "route_contacts": 0,
+        "shared_route_segments": 0,
+        "missing_routes": 0,
+        "label_room_overlaps": 0,
+        "label_label_overlaps": 4,
+        "label_measurement_scope": "SVG monospace endpoint labels only; native text and route/label clearance require visual inspection",
+        "direction_violations": 0,
+        "abstract_graph_planar": false,
+        "topology": {
+          "pass": true,
+          "expected_arcs": 18,
+          "observed_arcs": 18,
+          "missing": [],
+          "extra": [],
+          "errors": [],
+          "scope": "Actual room-to-room outcomes, exact endpoint labels, flow, IDs, and region references; full source semantics retained separately"
+        }
+      },
+      "independent_compass": {
+        "checked": 0,
+        "violations": []
+      },
+      "room_ids_exact": true,
+      "declared_constraint_count_matches_manifest": true
+    },
+    {
+      "name": "heldout-07",
+      "exit_code": 2,
+      "elapsed_seconds": 0.10993402200074343,
+      "input_sha256": "99acf38e7a8f147cbf553a64d928181c466f87b57db1864dd6a730d084fc7fa1",
+      "source_copy_exact": true,
+      "status": "refused",
+      "expected_compass": {
+        "status": "contradictory",
+        "constraint_count": 5,
+        "reason": "The EAST cycle requires x(tj4) < x(rv9) < x(kh2) < x(tj4).  Strict inequalities cannot contain a cycle.",
+        "strict_order_cycle": [
+          "tj4",
+          "rv9",
+          "kh2",
+          "tj4"
+        ],
+        "minimum_listed_compass_exceptions": 1
+      },
+      "reason": "contradictory x constraints; (class, class, exit index) witness: [('bn6', 'rv9', 3), ('rv9', 'kh2', 0), ('kh2', 'bn6', 1)]",
+      "counts": null,
+      "metrics": {}
+    },
+    {
+      "name": "heldout-08",
+      "exit_code": 2,
+      "elapsed_seconds": 0.10802383999907761,
+      "input_sha256": "04538a7ba4ebf058204fba937fe73d04bf4539a254e568914270a9803be6a997",
+      "source_copy_exact": true,
+      "status": "refused",
+      "expected_compass": {
+        "status": "contradictory",
+        "constraint_count": 6,
+        "reason": "SOUTH la3→mo1 and NORTH qn5→la3 force equal x for mo1 and qn5.  WEST mo1→vp7 and EAST vp7→qn5 force equal y for mo1 and qn5.  These distinct same-region rooms would coincide, forbidden by the schema, even though axis inequalities alone are acyclic.",
+        "forced_coincidence_room_ids": [
+          "mo1",
+          "qn5"
+        ],
+        "minimum_listed_compass_exceptions": 1
+      },
+      "reason": "compass equalities force a room collision in component ['dx8', 'la3', 'mo1', 'qn5', 'vp7']",
+      "counts": null,
+      "metrics": {}
+    },
+    {
+      "name": "gothmog-known",
+      "exit_code": 1,
+      "elapsed_seconds": 1.0377084579995426,
+      "input_sha256": "44ffff687448df072074fcc94332b9ed9f604f98605be73a727c6cdb8b49c368",
+      "source_copy_exact": true,
+      "status": "needs-review",
+      "expected_compass": "known",
+      "reason": null,
+      "counts": {
+        "rooms": 78,
+        "exit_slots": 193,
+        "expanded_arcs": 202,
+        "connections": 108
+      },
+      "metrics": {
+        "room_overlaps": 0,
+        "route_room_intersections": 0,
+        "route_crossings": 51,
+        "route_contacts": 0,
+        "shared_route_segments": 0,
+        "missing_routes": 0,
+        "label_room_overlaps": 0,
+        "label_label_overlaps": 25,
+        "label_measurement_scope": "SVG monospace endpoint labels only; native text and route/label clearance require visual inspection",
+        "direction_violations": 0,
+        "abstract_graph_planar": true,
+        "topology": {
+          "pass": true,
+          "expected_arcs": 202,
+          "observed_arcs": 202,
+          "missing": [],
+          "extra": [],
+          "errors": [],
+          "scope": "Actual room-to-room outcomes, exact endpoint labels, flow, IDs, and region references; full source semantics retained separately"
+        }
+      },
+      "independent_compass": {
+        "checked": 177,
+        "violations": []
+      },
+      "room_ids_exact": true
+    }
+  ],
+  "provenance": "First frozen run, before any implementation changes prompted by these eight inputs. These fixtures are now disclosed regressions, not held-out for later work.",
+  "native_trizbort_acceptance": false
+}

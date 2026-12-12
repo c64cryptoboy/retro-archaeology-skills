@@ -8,6 +8,30 @@ emulator, compiler installation, source file or line map is required.
 
 This CLI analyzes supplied PRG or mapped raw-image bytes; it is not a disk-image or filesystem walker.  For a corpus search, first follow [storage coverage and partial-component identification](corpus-search.md): inspect different file systems, directory/boot/loader layouts, and supported physical encodings instead of stopping at normally extracted PRGs.  Partial evidence can identify a component without recovering a complete file; it must not be given a fabricated PRG header or load address, or treated as automatic decoder admission.
 
+## BLITZ first run
+
+For a BASIC-like listing, start in the skill directory with `python3 scripts/reconstruct/identify.py program.prg`.  Look for `status: identified`, `family: blitz`, and a match with both `role: compiled-object` and `layoutValid: true`.  Then run `python3 scripts/reconstruct/reconstruct.py program.prg` for the detailed listing on stdout.  The frontend uses the bundled `scripts/reconstruct/blitz_profile.json` for opcode rules and reads the layout from the PRG's startup pointers.  Unknown instruction lengths still stop decoding.
+
+**Try it without a PRG.**  This bundled fixture has a valid layout but no matching runtime signature.  From the skill directory:
+
+```sh
+(cd scripts/reconstruct && python3 -B - <<'PY'
+from test_reconstruct import toy_blitz
+from reconstruct import identify, reconstruct, decode, lift, render
+
+prg = toy_blitz(code=bytes.fromhex("b2 3e 4f"))
+print(identify(prg)["status"])
+try:
+    reconstruct(prg)
+except ValueError as error:
+    print(error)
+print(render(lift("blitz", decode(prg, "blitz"))))
+PY
+)
+```
+
+Expect `unknown`, then `cannot reconstruct: compiler family unknown`.  That refusal is deliberate.  Only the last line selects BLITZ explicitly for the test and shows `[inferred] PRINT 2` at `$1FA1` and `END` at `$1FA3`.  This tests the decoder and lifter, not identification of an unknown program.
+
 ## Commands
 
 From the skill directory:
@@ -74,6 +98,8 @@ not the author's exact original expressions. Many-to-one compilation is normal,
 not a reconstruction defect. Prefer clear code and few unsupported assumptions,
 not code golf. Equivalent source choices are distinct from uncertainty about
 behavior; validation should compare semantics rather than textual identity.
+In explicit symbolic listings, a negative literal used as a power base or exponent keeps its own parentheses.  For example, `((-2) ^ 2)` squares a negative value, while `(-(2 ^ 2))` negates the result.
+
 In shared symbolic expression listings, string constants quote ordinary PETSCII source bytes and spell graphics, controls, and embedded quotes as `CHR$(n)`.  For example, byte `$5F` is `CHR$(95)`, not an ASCII underscore.  That notation describes the stored byte, not an extra VM function call or a prediction about the active font.  The numbered PETSpeed exporter and embedded tokenized-BASIC islands have separate rendering contracts.
 
 Byte-identical recompilation is a separate claim requiring a round-trip check.

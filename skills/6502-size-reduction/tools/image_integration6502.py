@@ -15,7 +15,8 @@ from string import hexdigits
 from typing import Mapping
 
 from compaction6502 import (
-    CompactionConfig, CompactionResult, compact_code_region,
+    CompactionConfig, CompactionResult, _BRANCH_NAME_BY_OPCODE, _page_cross,
+    compact_code_region,
 )
 
 
@@ -143,7 +144,7 @@ def _encode_tail(reference: IncomingReference, final_target: int) -> bytes:
         displacement = raw - 0x10000
     else:
         raise IntegrationError(
-            f'final incoming branch at ${reference.source - 1:04X} is out of range'
+            f'incoming branch at ${reference.source - 1:04X} is out of range'
         )
     return bytes((displacement & 0xFF,))
 
@@ -172,6 +173,10 @@ def integrate_tail_region(image: bytes, manifest: TailRegionManifest,
         if actual != reference.expected_bytes:
             raise IntegrationError(
                 f'incoming reference bytes mismatch at ${reference.source:04X}'
+            )
+        if _encode_tail(reference, reference.target) != actual:
+            raise IntegrationError(
+                f'incoming reference target mismatch at ${reference.source:04X}'
             )
         if reference.target not in address_map:
             raise IntegrationError(
@@ -636,7 +641,7 @@ def _encode_reference(reference: RelocationReference, final_source: int,
         displacement = raw - 0x10000
     else:
         raise IntegrationError(
-            f'final relative reference {reference.name!r} at '
+            f'relative reference {reference.name!r} at '
             f'${final_source - 1:04X} is out of range'
         )
     return bytes((displacement & 0xFF,))
@@ -747,6 +752,10 @@ def integrate_whole_image(image: bytes, manifest: WholeImageManifest,
             raise IntegrationError(
                 f'reference bytes mismatch for {item.name!r} at ${item.source:04X}'
             )
+        if _encode_reference(item, item.source, item.target) != original_bytes:
+            raise IntegrationError(
+                f'reference target mismatch for {item.name!r} at ${item.source:04X}'
+            )
         final_source = _map_byte_range(
             item.source, length, manifest, compaction, smc_map
         )
@@ -758,6 +767,18 @@ def integrate_whole_image(image: bytes, manifest: WholeImageManifest,
         current = bytes(output[current_offset:current_offset + length])
         expected_current = item.expected_bytes
         if manifest.region_start <= item.source < manifest.region_end_exclusive:
+            # Unchanged branches need no repair, so use instruction provenance
+            # to identify the displacement in both layouts.
+            if item.encoding == 'rel8' and not any(
+                    span.kind == 'copied-instruction'
+                    and span.original_start + 1 == item.source
+                    and span.final_start + 1 == final_source
+                    and image[original_offset - 1] in _BRANCH_NAME_BY_OPCODE
+                    for span in compaction.provenance):
+                raise IntegrationError(
+                    f'rel8 source for {item.name!r} at ${item.source:04X} '
+                    'is not a retained branch displacement'
+                )
             for repair in compaction.reference_repairs:
                 source_offset = item.source - repair.original_source
                 if (0 <= source_offset
@@ -775,6 +796,14 @@ def integrate_whole_image(image: bytes, manifest: WholeImageManifest,
             item.target, manifest, compaction, smc_map
         )
         final_bytes = _encode_reference(item, final_source, final_target)
+        # rel8 sources name the displacement byte, not the branch opcode.
+        if (compaction.timing_policy == 'interrupt' and item.encoding == 'rel8'
+                and _page_cross(final_source - 1, final_target)
+                and not _page_cross(item.source - 1, item.target)):
+            raise IntegrationError(
+                f'interrupt policy: branch {item.name!r} at '
+                f'${final_source - 1:04X} adds a page-cross cycle'
+            )
         output[current_offset:current_offset + length] = final_bytes
         patches.append(RelocationPatch(
             item.name, item.kind, item.source, final_source,

@@ -3,6 +3,7 @@
 Presentation/provenance utilities are shared; this is not the BLITZ or FAC/ARG
 execution model. Unknown native effects remain explicit barriers.
 """
+from expression_display import explicit_binary
 from symbolic import Lifter,Expr,quoted,saved_channel
 
 
@@ -167,7 +168,7 @@ class SpeedLifter(Lifter):
    x=self.get('ints');self.set('ints',self.expr(('VM_INOT' if n=='INTEGER_NOT' else 'VM_INEG')+'('+x.text+')',[x]));return
   fb={'FLOAT_ADD':'+','FLOAT_SUBTRACT':'-','FLOAT_MULTIPLY':'*','FLOAT_DIVIDE':'/','FLOAT_POWER':'^'}
   if n in fb:
-   right=self.get('floats');left=self.get('floats');self.set('floats',self.expr('('+left.text+' '+fb[n]+' '+right.text+')',[left,right]));self.float_live=True;return
+   right=self.get('floats');left=self.get('floats');self.set('floats',self.expr(explicit_binary(fb[n],left.text,right.text),[left,right]));self.float_live=True;return
   if n=='INTEGER_TO_FLOAT':
    x=self.get('ints');self.fpush(self.expr('VM_I16_TO_FLOAT('+x.text+')',[x]),True);return
   if n=='FLOAT_TO_INTEGER':

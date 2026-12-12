@@ -25,7 +25,7 @@ The standalone whole-object decoder and reconstruction frontend can also use a d
 
 ## Reading one independently located routine
 
-If an unknown opcode prevents a whole-program listing, you can still study a **separately evidenced** interval of the classic `JMP $2245` runtime.  Use a decoded call target, map, or equivalent evidence to locate the start.  Do not hunt for a stretch of bytes merely because it decodes.
+If an unknown opcode prevents a whole-program listing, you can still study a **separately evidenced** interval of the classic `JMP $2245` runtime.  Both interval commands require the classic runtime fingerprint, not just the entry stub.  For the other `JMP $2245` revision (`02fff9b6`), use the whole-object decoder instead.  Use a decoded call target, map, or equivalent evidence to locate the start.  Do not hunt for a stretch of bytes merely because it decodes.
 
 ```sh
 python3 scripts/petspeed/petspeed_region.py program.prg --start 0x3000 --stop 0x3010

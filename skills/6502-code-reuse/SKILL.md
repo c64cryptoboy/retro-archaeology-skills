@@ -82,6 +82,8 @@ Only lock a passing calibration.  Missing controls or sensitivity runs are repor
 
 The validated defaults are a starting point, not a license to skip controls on a materially different corpus or CPU profile.
 
+**After a tool update:** even a reporting fix can change a locked file's hash.  Keep the old tools, lock, calibration, and results together for replay.  Don't edit the hashes to make an old lock pass.  For a new run, repeat the [calibration and lock steps](references/workflow.md) with the new tools.  If you've already seen the target, label the rerun accordingly.
+
 ### 5. Run the unknown pair once under the lock
 
 Use `run_locked_reuse6502.py`. Preserve the JSON and Markdown output as the authoritative primary result.
@@ -167,7 +169,7 @@ python3 -m unittest discover -s scripts/tests -v
 python3 -m py_compile scripts/*.py scripts/tests/*.py
 ```
 
-The bundled suite is synthetic and requires no commercial data.  See the [worked reuse example](references/synthetic-example.md) for a small first run and its evidence limits.
+For a quick first run, try the [relocated-routine example](references/synthetic-example.md).  It uses generated inputs, including calibration controls, without a commercial corpus.
 
 ## Validated basis
 

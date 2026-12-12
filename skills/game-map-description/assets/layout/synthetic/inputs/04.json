@@ -1,0 +1,106 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Synthetic sample 04",
+  "scope": "Original normalized synthetic input; no source-game content.",
+  "sources": [
+    {
+      "id": "synthetic",
+      "label": "Original synthetic data authored independently for this held-out evaluation."
+    }
+  ],
+  "regions": [
+    {
+      "id": "rg28",
+      "name": "Collection 3"
+    },
+    {
+      "id": "rg42",
+      "name": "Collection 1"
+    },
+    {
+      "id": "rg95",
+      "name": "Collection 2"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "gv5",
+      "name": "Copper",
+      "region": "rg42"
+    },
+    {
+      "id": "bc4",
+      "name": "Wool",
+      "region": "rg95"
+    },
+    {
+      "id": "ft2",
+      "name": "Nickel",
+      "region": "rg42"
+    },
+    {
+      "id": "na8",
+      "name": "Tin",
+      "region": "rg42"
+    },
+    {
+      "id": "qu7",
+      "name": "Flax",
+      "region": "rg95"
+    },
+    {
+      "id": "sp9",
+      "name": "Jade",
+      "region": "rg28"
+    },
+    {
+      "id": "yx1",
+      "name": "Hemp",
+      "region": "rg95"
+    }
+  ],
+  "exits": [
+    {
+      "from": "qu7",
+      "direction": "east",
+      "to": "bc4",
+      "layout": "auto"
+    },
+    {
+      "from": "bc4",
+      "direction": "west",
+      "to": "qu7",
+      "layout": "auto"
+    },
+    {
+      "from": "na8",
+      "direction": "south",
+      "to": "ft2",
+      "layout": "auto"
+    },
+    {
+      "from": "bc4",
+      "direction": "south",
+      "to": "yx1",
+      "layout": "auto"
+    },
+    {
+      "from": "gv5",
+      "direction": "east",
+      "to": "na8",
+      "layout": "auto"
+    },
+    {
+      "from": "na8",
+      "direction": "west",
+      "to": "gv5",
+      "layout": "auto"
+    },
+    {
+      "from": "ft2",
+      "direction": "north",
+      "to": "na8",
+      "layout": "auto"
+    }
+  ]
+}

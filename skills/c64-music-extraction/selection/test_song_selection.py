@@ -81,6 +81,13 @@ class SongTests(unittest.TestCase):
             self.assertEqual(bad.returncode, 2)
             self.assertIn(b'requested song', bad.stderr)
             self.assertEqual(bad.stdout, b'')
+            # Song 1 is VBI; silently replacing it with song 33 also changes the source.
+            for first in ('1', '0', '33'):
+                with self.subTest(first=first):
+                    duplicate = subprocess.run(cmd + ['--song', first, '--song=33'], capture_output=True)
+                    self.assertEqual(duplicate.returncode, 2)
+                    self.assertIn(b'--song', duplicate.stderr)
+                    self.assertEqual(duplicate.stdout, b'')
             self.assertEqual(path.read_bytes(), header())
 
 

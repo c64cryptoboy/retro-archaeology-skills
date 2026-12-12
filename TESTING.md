@@ -42,12 +42,13 @@ The log analyzer uses Python's standard library and is portable.  The optional c
 python -B tests/run.py
 ```
 
-This discovers every directory containing `test_*.py`, runs each in an isolated subprocess, and stops on failure.  It does not select an easier acceptance suite when prerequisites are missing.
+This discovers every directory containing `test_*.py` under `skills/`, `shared/`, and `tests/`, runs each in an isolated subprocess, and stops on failure.  Keep virtual environments outside the checkout.  The distribution checks still inspect the entire tree.  It does not select an easier acceptance suite when prerequisites are missing.
 
 Before running it, supply:
 
 1. **GCC** and a POSIX/little-endian environment for the RND C-backed tests.  The optional Windows-build skill's bundled clangd-helper process-control tests also need POSIX; this does not make the helper a native Windows runner.
 2. The exact **BASIC V2** and **KERNAL revision 3** images identified in the [ROM manifest](skills/c64-rom-reference/references/rom-manifest.md), named `basic.bin` and `kernal.bin`, in `skills/c64-rom-reference/assets/roms/`.  Use only images you are authorized to supply.  The downloader documented by [c64-rom-reference](skills/c64-rom-reference/SKILL.md) is optional, explicit, and never invoked by the test runner.
+3. **mido** for the music tests, plus **NetworkX** and Graphviz **`neato` with JSON output** for the map layout tests.  The [map worksheet](skills/game-map-description/SKILL.md#try-the-example) alone uses the Python standard library.  A tested combination on Linux is Python 3.12, mido 1.3.3, NetworkX 3.6.1, and Graphviz 2.43.0.
 
 For Windows acquisition, the [VICE/ROM acquisition handoff](IMPORTING-VICE-ROMS.md) identifies a verified VICE archive and maps its BASIC, KERNAL, and 1541 ROM files to the local asset directory with size/hash checks. Installing Windows VICE alone does not satisfy the GCC/POSIX test prerequisites.
 
@@ -55,9 +56,9 @@ No ROM images are bundled.  Without the required images, the ROM-dependent tests
 
 The full runner sets `PUBLIC_TOOLKIT_ROOT` to its own resolved repository root, overriding an absent or stale caller value.  No manual setting is needed when using that runner.
 
-For reproducibility, `tests/run.py` clears `PYTHONPATH`, `C64_ROM_DIR`, `C64_RND_PROJECT`, `C64_RND_RUN_DIR`, and `C64_RND_SHELL_DIR` in its subprocesses.  Setting one of those environment variables does not provision inputs for this runner.  Individual tools can use the configuration described in their own documentation.
+For reproducibility, `tests/run.py` clears `PYTHONPATH`, `C64_ROM_DIR`, `C64_RND_PROJECT`, `C64_RND_RUN_DIR`, `C64_RND_SHELL_DIR`, `DISASSEMBLY_TOOLS`, `DECODE_LOOP_TOOL`, `G64_READER`, and `BUILDLOG_ANALYZER` in its subprocesses.  Setting one of those environment variables does not provision inputs for this runner.  Individual tools can use the configuration described in their own documentation.
 
-The existing RND tests that depend on large graph metadata explicitly skip when it is absent.  Report those skips.  The compact data and bounded tests do not substitute for rerunning the exhaustive graph calculation, and the full test runner does not launch that calculation.
+The existing RND tests that depend on large graph metadata explicitly skip when it is absent.  Three p-code tests also skip without the optional pinned Reblitz64 compiler (`REBLITZ64_JS`).  Report any skips.  The compact data and bounded tests do not substitute for rerunning the exhaustive graph calculation, and the full test runner does not launch that calculation.
 
 ## Evidence boundaries
 

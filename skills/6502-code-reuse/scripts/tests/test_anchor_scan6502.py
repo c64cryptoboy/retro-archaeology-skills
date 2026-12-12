@@ -21,6 +21,17 @@ LOOP_ABS = bytes.fromhex(
 
 
 class InstructionViewTest(unittest.TestCase):
+    def test_branch_text_distinguishes_unknown_base_from_address_zero(self) -> None:
+        for base, operand, expected in (
+            (None, 0x00, "BNE next+0"),
+            (None, 0x7F, "BNE next+127"),
+            (None, 0x80, "BNE next-128"),
+            (0, 0xFC, "BNE $FFFE"),
+        ):
+            with self.subTest(base=base, operand=operand):
+                decoded = scan.decode_window(bytes((0xD0, operand)), 0, 1, base_address=base)
+                self.assertEqual(scan.instruction_json(decoded[0])["text"], expected)
+
     def test_relational_view_matches_relocation_and_width_change(self) -> None:
         left = scan.decode_window(LOOP_ZP, 0, 7, base_address=0x2000)
         right = scan.decode_window(LOOP_ABS, 0, 7, base_address=0x9000)

@@ -1,0 +1,82 @@
+{
+  "format": "game-map-description-v1",
+  "title": "Synthetic sample 08",
+  "scope": "Original normalized synthetic input; no source-game content.",
+  "sources": [
+    {
+      "id": "synthetic",
+      "label": "Original synthetic data authored independently for this held-out evaluation."
+    }
+  ],
+  "regions": [
+    {
+      "id": "rg74",
+      "name": "Collection 1"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "dx8",
+      "name": "Ash",
+      "region": "rg74"
+    },
+    {
+      "id": "vp7",
+      "name": "Yew",
+      "region": "rg74"
+    },
+    {
+      "id": "la3",
+      "name": "Elm",
+      "region": "rg74"
+    },
+    {
+      "id": "qn5",
+      "name": "Fir",
+      "region": "rg74"
+    },
+    {
+      "id": "mo1",
+      "name": "Oak",
+      "region": "rg74"
+    }
+  ],
+  "exits": [
+    {
+      "from": "la3",
+      "direction": "south",
+      "to": "mo1",
+      "layout": "auto"
+    },
+    {
+      "from": "mo1",
+      "direction": "west",
+      "to": "vp7",
+      "layout": "auto"
+    },
+    {
+      "from": "dx8",
+      "direction": "south",
+      "to": "vp7",
+      "layout": "auto"
+    },
+    {
+      "from": "qn5",
+      "direction": "north",
+      "to": "la3",
+      "layout": "auto"
+    },
+    {
+      "from": "vp7",
+      "direction": "east",
+      "to": "qn5",
+      "layout": "auto"
+    },
+    {
+      "from": "dx8",
+      "direction": "east",
+      "to": "la3",
+      "layout": "auto"
+    }
+  ]
+}

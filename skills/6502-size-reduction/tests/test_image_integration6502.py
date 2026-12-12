@@ -76,6 +76,12 @@ class ImageIntegration6502Tests(unittest.TestCase):
                           result.incoming_patches[0].target_final),
                          (0x8015, 0x8014))
 
+    def test_tail_refuses_stale_target_despite_matching_bytes(self):
+        image, _, compaction, manifest = self.fixture()
+        reference = replace(manifest.incoming_references[0], target=0x8010)
+        with self.assertRaisesRegex(IntegrationError, 'target mismatch'):
+            integrate_tail_region(image, replace(manifest, incoming_references=(reference,)), compaction)
+
     def test_manifest_and_expected_byte_guards_refuse(self):
         image, _region, compaction, manifest = self.fixture()
         bad_hash = TailRegionManifest(
@@ -406,6 +412,110 @@ class WholeImageIntegration6502Tests(unittest.TestCase):
         with self.assertRaisesRegex(IntegrationError, 'at least one stage'):
             integrate_whole_image_sequence(image, ())
 
+    def test_interrupt_checks_shifted_rel8_even_when_displacement_is_unchanged(self):
+        def integrate(loop, policy):
+            base = loop - 5
+            # Compact JSR to the last RTS, followed by a private RTS.
+            region = b'\x20' + (loop - 1).to_bytes(2, 'little') + b'\x60\x60'
+            suffix = bytes.fromhex('ca d0 fd 60')  # DEX; BNE back to DEX; RTS
+            image = region + suffix
+            compaction = compact_code_region(
+                region, base_address=base,
+                config=CompactionConfig(
+                    entries=(base,), timing_policy=policy,
+                    assert_complete_code_region=True,
+                    assert_all_incoming_references_repairable=True,
+                    assert_no_code_as_data=True,
+                    assert_no_self_modifying_code=True,
+                    assert_standard_jsr_rts=True,
+                ),
+            )
+            self.assertEqual(compaction.byte_delta, -1)
+            manifest = WholeImageManifest.from_dict({
+                'imageSha256': sha256(image).hexdigest(),
+                'imageBase': base, 'imageSize': len(image),
+                'regionStart': base, 'regionEndExclusive': loop,
+                'entries': [base],
+                'shiftedRanges': [{
+                    'name': 'loop', 'start': loop, 'endExclusive': loop + len(suffix),
+                    'kind': 'code', 'expectedSha256': sha256(suffix).hexdigest(),
+                }],
+                'references': [{
+                    'name': 'back-edge', 'source': loop + 2, 'target': loop,
+                    'encoding': 'rel8', 'expectedBytesHex': 'fd', 'kind': 'other',
+                }],
+                'fixedAnchors': [], 'smcOperandFields': [],
+                'assertCompactedRegionAllCode': True,
+                'assertNoRegionCodeAsData': True,
+                'assertShiftedRangesComplete': True,
+                'assertAllReferencesDeclared': True,
+                'assertFixedAnchorsComplete': True,
+                'assertNoUndeclaredSmc': True,
+                'assertWholeImageChangesAuthorized': True,
+            })
+            return integrate_whole_image(image, manifest, compaction)
+
+        # Moving the loop to $8100 is safe.  At $80FF, BNE returns from
+        # next PC $8102 to the preceding page despite the same $FD operand.
+        safe = integrate(0x8101, 'interrupt')
+        self.assertEqual(safe.relocation_patches[0].target_final, 0x8100)
+        # A crossing that already existed costs no extra cycle.
+        existing = integrate(0x80FE, 'interrupt')
+        self.assertEqual(existing.relocation_patches[0].target_final, 0x80FD)
+        ordinary = integrate(0x8100, 'ordinary')
+        self.assertEqual(ordinary.integrated[-4:], bytes.fromhex('ca d0 fd 60'))
+        with self.assertRaisesRegex(IntegrationError, 'adds a page-cross cycle'):
+            integrate(0x8100, 'interrupt')
+
+    def test_regional_rel8_requires_the_retained_branch_displacement(self):
+        # At $800F, both the BEQ opcode and its displacement encode $8000
+        # when treated as a rel8 source.  Only $8010 is the operand.
+        for original, expected in (
+                ('18 18 f0 ef 60', '18 f0 f0 60'),
+                # Stationary BEQ has no repair entry.  The preceding $F0
+                # is an LDA operand, not another branch opcode.
+                ('a5 f0 f0 ef 18 18 60', 'a5 f0 f0 ef 18 60')):
+            with self.subTest(original=original):
+                region = bytes.fromhex(original)
+                image = b'\xea' * 13 + region
+                compaction = compact_code_region(
+                    region, base_address=0x800D,
+                    config=CompactionConfig(
+                        entries=(0x800D,), timing_policy='interrupt',
+                        assert_complete_code_region=True,
+                        assert_all_incoming_references_repairable=True,
+                        assert_no_code_as_data=True,
+                        assert_no_self_modifying_code=True,
+                    ),
+                )
+                manifest = WholeImageManifest.from_dict({
+                    'imageSha256': sha256(image).hexdigest(),
+                    'imageBase': 0x8000, 'imageSize': len(image),
+                    'regionStart': 0x800D, 'regionEndExclusive': 0x8000 + len(image),
+                    'entries': [0x800D], 'shiftedRanges': [],
+                    'references': [{
+                        'name': 'back-edge', 'source': 0x8010, 'target': 0x8000,
+                        'encoding': 'rel8', 'expectedBytesHex': 'ef', 'kind': 'other',
+                    }],
+                    'fixedAnchors': [], 'smcOperandFields': [],
+                    'assertCompactedRegionAllCode': True,
+                    'assertNoRegionCodeAsData': True,
+                    'assertShiftedRangesComplete': True,
+                    'assertAllReferencesDeclared': True,
+                    'assertFixedAnchorsComplete': True,
+                    'assertNoUndeclaredSmc': True,
+                    'assertWholeImageChangesAuthorized': True,
+                })
+                result = integrate_whole_image(image, manifest, compaction)
+                self.assertEqual(result.integrated[13:], bytes.fromhex(expected))
+                branch = manifest.references[0]
+                stale = replace(branch, target=0x8001)
+                with self.assertRaisesRegex(IntegrationError, 'reference target mismatch'):
+                    integrate_whole_image(image, replace(manifest, references=(stale,)), compaction)
+                opcode = replace(branch, source=0x800F, expected_bytes=b'\xf0')
+                with self.assertRaisesRegex(IntegrationError, 'branch displacement'):
+                    integrate_whole_image(image, replace(manifest, references=(opcode,)), compaction)
+
     def test_compacted_external_rel8_is_repatched_for_shifted_target(self):
         base = 0x8000
         region = bytes.fromhex('a5 10 c9 00 d0 03')
@@ -654,6 +764,18 @@ class WholeImageIntegration6502Tests(unittest.TestCase):
         bad = dict(valid); bad['surprise'] = True
         with self.assertRaisesRegex(IntegrationError, 'unknown fields'):
             WholeImageManifest.from_dict(bad)
+
+    def test_refuse_stale_targets_despite_matching_bytes(self):
+        image, compaction, valid = self.whole_fixture()
+        manifest = WholeImageManifest.from_dict(valid)
+        for names in [('caller-suffix',), ('relative-suffix',),
+                      ('suffix-split-low', 'suffix-split-high')]:
+            with self.subTest(references=names):
+                # Both addresses are mapped, but only $801E matches the bytes.
+                refs = tuple(replace(item, target=0x8010) if item.name in names else item
+                             for item in manifest.references)
+                with self.assertRaisesRegex(IntegrationError, 'target mismatch'):
+                    integrate_whole_image(image, replace(manifest, references=refs), compaction)
 
     def test_hash_reference_anchor_and_smc_guards_refuse(self):
         image, compaction, valid = self.whole_fixture()
