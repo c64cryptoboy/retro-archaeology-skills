@@ -117,8 +117,6 @@ For an issue or PR comment reporting a successful test, open with one short, pla
 
 Write like a helpful contributor explaining the change to the maintainer, not an audit report.  Make this the default from the first draft, not a cleanup pass the user has to request.  Use plain, natural language to explain what broke, what changed, and what was tested.  First person is appropriate when describing the user's actual experience (for example, "This fixes the build on my end"); never invent experience or testing.
 
-Use Oxford commas and two spaces between sentences after a sentence-terminating period.  Do not use en dashes or em dashes in prose; use `--` with a space on each side instead.  Write numeric ranges in words, such as `devices 8 through 11`.  Apply sentence spacing within paragraphs without adding Markdown hard breaks, and preserve code, URLs, version numbers, and verbatim evidence.
-
 Lead with the practical question or problem the change helps solve. One or two short, recognizable examples can make a feature easier to understand; prefer generic examples over private project stories. Introduce API names and implementation details after the reader understands the benefit. Use short paragraphs, useful bullets, and ordinary headings such as "What this adds," "How it works," "Testing," and "Limitations and overhead" when they fit. These are options, not a mandatory template.
 
 Prefer concrete verbs to compressed audit labels. For example:
@@ -676,7 +674,7 @@ For a new issue without a form, normally provide a suggested title and complete 
 
 The output should be ready to copy and paste into GitHub.
 
-Do not hard-wrap prose at a fixed column width such as 80 characters. Keep each prose paragraph on one physical line and let GitHub or the reader's editor wrap it visually. Keep headings, list items, and code blocks structurally separate as Markdown requires.
+Keep headings, list items, and code blocks structurally separate as Markdown requires.  Preserve code, URLs, version numbers, and verbatim evidence.
 
 Do not include discussion about how the draft was produced unless the user asks for it.
 

@@ -1,6 +1,6 @@
 ---
 name: hvsc-submission
-description: Check the latest High Voltage SID Collection (HVSC) before proposing additions or changes.  Prepare C64 assembly, BASIC, and compiled BASIC SID rip packs, replacement rips, credit and playback fixes, BUGlist reports, and STIL cover or subtune corrections for owner review.  Use for HVSC eligibility, duplicate checks, submission format, contacts, and email drafts.
+description: Check the latest High Voltage SID Collection (HVSC) before proposing additions or changes.  Prepare C64 assembly, BASIC, and compiled BASIC SID rip packs, replacement rips, credit and playback fixes, BUGlist reports, and STIL cover or subtune corrections for owner review.  Use for SID cover identification, classical melody searches, medley timing, HVSC eligibility, duplicate checks, submission format, contacts, and email drafts.
 ---
 
 # Prepare an HVSC submission
@@ -28,7 +28,7 @@ Read the linked guide for the selected route.  Check current maintainer instruct
 | A demonstrably incomplete or broken rip, without a replacement | [BUGlist report](sid.md#bug-reports) if not already listed.  A quirk also present in the original belongs in STIL instead. |
 | A missing tune, extra subtune, or corrected executable rip | [One ZIP](sid.md#zip-and-manifest) for the crew with the SID files and a text manifest.  Put any accompanying STIL there, not in a second email to the STIL administrator. |
 
-For a mixed-language rip, [identify the scheduler](sid.md#compiled-basic-and-other-hosted-players) before choosing BASIC RSID or native playback.  For extraction, use [c64-music-extraction](../c64-music-extraction/SKILL.md) if available.  Return here to check eligibility, credits, packaging, and the draft.  No particular emulator, mail client, or agent harness is required.
+For an unidentified passage, use the [cover research method](stil.md#identify-a-cover-by-ear-and-by-notes) before drafting credits.  For a mixed-language rip, [identify the scheduler](sid.md#compiled-basic-and-other-hosted-players) before choosing BASIC RSID or native playback.  For extraction, use [c64-music-extraction](../c64-music-extraction/SKILL.md) if available.  Return here to check eligibility, credits, packaging, and the draft.  No particular emulator, mail client, or agent harness is required.
 
 ## 3. Hand off the exact draft
 
