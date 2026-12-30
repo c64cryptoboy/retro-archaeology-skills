@@ -45,6 +45,8 @@ Read the relevant proof before making an impossibility claim.  Read all of the r
 
 ## Scope and reporting guardrails
 
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can the reader say what was counted and whether the result applies to their example?
+
 1. The canonical closed subset `C` contains **2,936,012,800** states.  The all-valid-negative-FAC image `S` contains **10,745,675,776** distinct states.  `C ⊂ S`, `T(S) ⊆ C`, and `T(C) ⊆ C`; do not replace containment with `T(S)=C`.
 2. **547,608,330,240** normalized nonzero negative FAC encodings map into `S`.  Weighting those inputs differs from counting each distinct output state once.
 3. State identity includes all five RNDX bytes at `$008B-$008F`.  Canonical rank is a bijective enumeration, not the raw four mantissa bytes.  `S` uses a separate dense 64-bit rank.

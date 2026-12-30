@@ -286,6 +286,14 @@ def build_lock(
     return lock
 
 
+def comparison_peaks(comparisons: list[dict[str, Any]]) -> str:
+    if not comparisons:
+        return "no comparisons"
+    families = max(item["distinctProbableFamilies"] for item in comparisons)
+    locations = max(item["probableSharedRoutines"] for item in comparisons)
+    return f"**{families}** distinct probable families, **{locations}** probable locations"
+
+
 def render_markdown(report: dict[str, Any]) -> str:
     known = max(
         report["knownPositive"]["comparisons"],
@@ -303,8 +311,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Separation observed",
         "",
-        f"- Known-positive distinct probable families: **{known['distinctProbableFamilies'] if known else 0}**",
-        f"- Known-positive unique covered bytes: **{known['uniqueLeftBytes'] if known else 0} / {known['uniqueRightBytes'] if known else 0}**",
+        "Family and location counts are separate maxima over region pairs.  They can come from different pairs.",
+        "",
+        f"- Known positive: {comparison_peaks(report['knownPositive']['comparisons'])}",
+        "- Unique left/right bytes for the first pair with the most families: "
+        f"**{known['uniqueLeftBytes'] if known else 0} / {known['uniqueRightBytes'] if known else 0}**",
         f"- Maximum random/shuffle control anchors: **{report['anchorControls']['maximumAcceptedAnchorPairs']}**",
         f"- Maximum unrelated-control probable routines: **{unrelated['maximumProbableSharedRoutines']}**",
         f"- Maximum unrelated-control candidates: **{unrelated['maximumCandidateSimilarities']}**",
@@ -314,17 +325,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
     ]
     for sensitivity in report["knownPositive"]["sensitivityRuns"]:
-        if not sensitivity["comparisons"]:
-            continue
-        strongest = max(
-            sensitivity["comparisons"],
-            key=lambda item: item["probableSharedRoutines"],
-        )
         configuration = sensitivity["configuration"]
         lines.append(
             f"- Seed k={configuration['seedInstructionCount']}, probable minimum paired="
             f"{configuration['classificationThresholds']['probableSharedRoutine']['minimumPairedInstructions']}: "
-            f"**{strongest['probableSharedRoutines']}** probable routines"
+            f"{comparison_peaks(sensitivity['comparisons'])}"
         )
     lines.extend(
         [

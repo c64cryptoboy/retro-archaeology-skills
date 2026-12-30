@@ -137,6 +137,8 @@ If the new evidence creates an impossible planar cycle or mismatched direction, 
 
 ## Required quality gates
 
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can a mapper enter a small region, then follow a one-way exit using the worksheet alone?
+
 Before presenting a worksheet as complete:
 
 1. Every in-scope room is represented or explicitly excluded.

@@ -1,6 +1,6 @@
 ---
 name: pcode-disassembly
-description: Reconstruct and disassemble BLITZ!, Austro-Speed, INPUT64 Speedcompiler, PETSpeed, BASIC-64, DTL BASIC/Jetpack and other 6502-hosted p-code VMs using profile-driven deterministic decoding and evidence-backed static, compiler-assisted, source-correlated and runtime analysis. Use for compiler-family identification, corpus searches across file systems and storage layouts, binary-only BASIC-like reconstruction, small compiler probes, fetch/dispatch mapping, operand grammar recovery, BASIC-above-p-code listings, CFGs, trace validation, explicitly compiler-free freezes and cross-program validation. Not a universal compiled-BASIC decompiler.
+description: Reconstruct and disassemble BLITZ!, Austro-Speed, INPUT64 Speedcompiler, PETSpeed, BASIC-64, DTL BASIC/Jetpack and other 6502-hosted p-code VMs using profile-driven deterministic decoding and evidence-backed static, compiler-assisted, source-correlated and runtime analysis. Use for looking up known compiled software and component roles, compiler-family identification, corpus searches across file systems and storage layouts, binary-only BASIC-like reconstruction, small compiler probes, fetch/dispatch mapping, operand grammar recovery, BASIC-above-p-code listings, CFGs, trace validation, explicitly compiler-free freezes and cross-program validation. Not a universal compiled-BASIC decompiler.
 compatibility: Python 3.10+; optional C64 debugger for runtime evidence.
 ---
 
@@ -66,6 +66,8 @@ Treat **native structural candidates** separately from exact runtime signatures.
 - Runtime traces require declared state/patches, correct pre-increment IP and byte comparison. Do not corrupt live VM zero page. On affected Retro Debugger C64 snapshot APIs, pausing during snapshot capture can deadlock; follow the backend's validated snapshot procedure and preserve trace bytes first.
 
 ## Stop and hand off
+
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can a reader follow one statement and distinguish reconstructed names and syntax from recovered facts?
 
 For new recovery, retain input identities, VM/region map, profile and decoder versions, low-level bytes/instructions, supported/unknown forms, confidence, provenance and the smallest next discriminating question. Use `c64-rom-reference` for exact ROM/banking/workspace dependencies and the disk-preservation skill when protected media gates intake.
 

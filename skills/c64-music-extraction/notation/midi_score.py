@@ -10,7 +10,10 @@ from typing import Optional
 
 import mido
 
-from musicxml_score import write_musicxml
+if __package__:
+    from .musicxml_score import write_musicxml
+else:
+    from musicxml_score import write_musicxml
 
 
 def read_lanes(path):

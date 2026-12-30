@@ -137,6 +137,8 @@ python3 scripts/calibrate_reuse6502.py \
 
 Calibration exits unsuccessfully if the gate fails. The lock contains hashes of the core analysis tools and the calibration artifact. Do not edit the locked scripts or calibration after this point. If a necessary fix changes a core tool, create a new calibration and versioned lock before running the target.
 
+Compare families with families and locations with locations.  The calibration report gives both maxima for each run, not a sum over region pairs.  Locations count probable matches after deduplication.  Families use the detailed matches retained in the report, so check the reporting limit before interpreting a difference.
+
 ## Phase 6: authoritative target run
 
 ```bash
@@ -146,6 +148,8 @@ python3 scripts/run_locked_reuse6502.py \
 ```
 
 Preserve the primary output and lock hash. Do not replace it with a later, more favorable sensitivity result.
+
+Read the two coverage lines separately.  Bytes are unique per side.  The first line covers all reported probable locations.  Only the second line, using the first location per family (`familyRepresentativeTotals` in JSON), supplies the byte and supporting-pair totals for the strong classification.  Three copies of one routine still count as one family.
 
 ## Phase 7: target sensitivity
 

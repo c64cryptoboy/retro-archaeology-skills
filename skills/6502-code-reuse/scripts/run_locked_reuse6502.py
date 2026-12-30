@@ -171,16 +171,20 @@ def run_locked(
 
 def render_markdown(report: dict[str, Any]) -> str:
     evidence = report["overallEvidence"]
+    representatives = evidence["familyRepresentativeTotals"]
     prefix = [
         "# Locked 6502 code-reuse investigation",
         "",
         f"**Primary classification:** `{evidence['classification']}`",
         "",
-        f"- Probable shared routines: **{evidence['probableSharedRoutines']}**",
+        f"- Reported probable locations: **{evidence['probableSharedRoutines']}**",
         f"- Distinct exact probable families: **{evidence['distinctProbableFamilies']}**",
         f"- Candidate similarities: **{evidence['candidateSimilarities']}**",
-        f"- Unique covered bytes: left **{evidence['uniqueLeftBytes']}**, right **{evidence['uniqueRightBytes']}**",
-        f"- Supporting instruction pairs: **{evidence['supportingInstructionPairs']}**",
+        f"- All reported probable locations: **{evidence['uniqueLeftBytes']}** left bytes, "
+        f"**{evidence['uniqueRightBytes']}** right bytes, **{evidence['supportingInstructionPairs']}** supporting pairs",
+        f"- Strong gate (first location per family): **{representatives['uniqueLeftBytes']}** left bytes, "
+        f"**{representatives['uniqueRightBytes']}** right bytes, "
+        f"**{representatives['supportingInstructionPairs']}** supporting pairs",
         f"- Lock SHA-256: `{report['lockedRun']['lockSha256']}`",
         "",
         "> This primary result was produced with settings and analysis-tool hashes frozen before the unknown comparison.",

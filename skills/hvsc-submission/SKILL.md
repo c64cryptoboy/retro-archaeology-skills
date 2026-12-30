@@ -1,6 +1,6 @@
 ---
 name: hvsc-submission
-description: Check the latest High Voltage SID Collection (HVSC) before proposing additions or changes.  Prepare C64 assembly, BASIC, and compiled BASIC SID rip packs, replacement rips, credit and playback fixes, BUGlist reports, and STIL cover or subtune corrections for owner review.  Use for SID cover identification, classical melody searches, medley timing, HVSC eligibility, duplicate checks, submission format, contacts, and email drafts.
+description: Check the latest High Voltage SID Collection (HVSC) before proposing additions or changes.  Prepare C64 assembly, BASIC, and compiled BASIC SID rip packs, replacement rips, credit and playback fixes, BUGlist reports, and STIL cover or subtune corrections for owner review.  Use for SID cover identification, collection-wide searches by game musician or melody, classical quotations, medley timing, HVSC eligibility, duplicate checks, submission format, contacts, and email drafts.
 ---
 
 # Prepare an HVSC submission
@@ -28,9 +28,11 @@ Read the linked guide for the selected route.  Check current maintainer instruct
 | A demonstrably incomplete or broken rip, without a replacement | [BUGlist report](sid.md#bug-reports) if not already listed.  A quirk also present in the original belongs in STIL instead. |
 | A missing tune, extra subtune, or corrected executable rip | [One ZIP](sid.md#zip-and-manifest) for the crew with the SID files and a text manifest.  Put any accompanying STIL there, not in a second email to the STIL administrator. |
 
-For an unidentified passage, use the [cover research method](stil.md#identify-a-cover-by-ear-and-by-notes) before drafting credits.  For a mixed-language rip, [identify the scheduler](sid.md#compiled-basic-and-other-hosted-players) before choosing BASIC RSID or native playback.  For extraction, use [c64-music-extraction](../c64-music-extraction/SKILL.md) if available.  Return here to check eligibility, credits, packaging, and the draft.  No particular emulator, mail client, or agent harness is required.
+For an unidentified passage, use the [cover research method](stil.md#identify-a-cover-by-ear-and-by-notes) before drafting credits.  To find missing credits across a collection, [search by game musician](stil.md#search-a-collection-by-game-musician), then verify each candidate the same way.  For a mixed-language rip, [identify the scheduler](sid.md#compiled-basic-and-other-hosted-players) before choosing BASIC RSID or native playback.  For extraction, use [c64-music-extraction](../c64-music-extraction/SKILL.md) if available.  Return here to check eligibility, credits, packaging, and the draft.  No particular emulator, mail client, or agent harness is required.
 
 ## 3. Hand off the exact draft
+
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can an editor identify the tune, the requested change, and what supports it?
 
 - Recheck the live release, relevant entries, and submission route before handoff.  If anything changed since research, compare again, remove resolved items, and update the draft.  Repeat when reviving a saved draft.
 - Verify [HVSC.txt](https://www.hvsc.c64.org/download/C64Music/DOCUMENTS/HVSC.txt) §§3-1 and 3-2-2, [STIL.faq](https://www.hvsc.c64.org/download/C64Music/DOCUMENTS/STIL.faq) §§5 and 7, or the BUGlist header as appropriate.  At review, the crew mailbox was `hvsc.crew@gmail.com`, also listed for STIL administrator iAN CooG.  The site's `(sid)` means `@`.  Verify rather than assuming the channel, address, or person is unchanged.

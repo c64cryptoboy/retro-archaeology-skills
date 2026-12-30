@@ -55,6 +55,8 @@ Replace `0xADDR` with an evidenced entry; save CFG JSON for pointer scans and re
 
 ## Deliverable and stop gate
 
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can a reader follow one path and tell an observed edge from a proposed one?
+
 Retain input hashes/mapping, entries, code/data/unknown ranges, block effects and calling assumptions, xrefs, evidence references, meaningful labels and a prioritized open worklist. Revisit classifications after new callers or runtime forms emerge.
 
 A region is complete only within its declared evidence boundary: bytes accounted for, confirmed reachable instructions explained or explicitly open, data/indirect/mutable behavior addressed, and residual uncertainty reported. If required bytes, mapping, legal runtime state or CPU semantics are unavailable, stop at that boundary. Rendering all bytes as assembly is **not** completion.

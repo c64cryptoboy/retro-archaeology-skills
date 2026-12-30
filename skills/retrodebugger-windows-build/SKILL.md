@@ -1,6 +1,6 @@
 ---
 name: retrodebugger-windows-build
-description: Establish, diagnose, repair, and validate reproducible native Windows contributor builds of RetroDebugger and its sibling MTEngineSDL/uSockets dependencies. Use for Visual Studio/MSVC or ClangCL setup, Debug/Release configuration, CRT and linker failures, dependency orchestration, build-log evidence, symbol verification, clean-profile smoke tests, and keeping build repairs isolated from unrelated pull requests. Also use when changing RetroDebugger MCP tool registrations to check bridge tool-list tests and cross-platform CI coverage before a PR, or preparing an owner-run Git commit/push handoff after scoped validation.
+description: Establish, diagnose, repair, and validate reproducible native Windows contributor builds of RetroDebugger and its sibling MTEngineSDL/uSockets dependencies. Use for Visual Studio/MSVC or ClangCL setup, Debug/Release configuration, CRT and linker failures, dependency orchestration, build-log evidence, symbol verification, clean-profile smoke tests, and keeping build repairs isolated from unrelated pull requests. Also use when choosing a prebuilt release, setting up MCP, checking emulator readiness, or changing RetroDebugger MCP tool registrations to check bridge tool-list tests and cross-platform CI coverage before a PR, or preparing an owner-run Git commit/push handoff after scoped validation.
 license: MIT
 compatibility: Native Windows source builds require Visual Studio with C++, CMake, Git, and a Windows SDK; the portable log analyzer requires Python 3.10+ standard library; optional clangd preflight requires a POSIX host and clangd; MCP use requires a compatible client and debugger binary.
 ---
@@ -52,6 +52,8 @@ python3 scripts/analyze_build_log.py BUILD.log
 Exit 0 means a standalone success-marker line with no detected substantive error and all requested artifacts present; 1 means a detected error, even with a later marker, or a requested artifact missing from an otherwise successful log; 2 means incomplete/indeterminate.  `warning_counts` retains coded keys such as `C4996` and `LNK4099`, adds Clang option keys such as `-Wunused-variable`, and uses `uncoded` for recognized warnings without either.  Counts are transcript occurrences, not unique defects.  Inspect the original evidence before acceptance.  [Validation/delivery](references/validation-and-delivery.md) includes supported diagnostic/encoding forms, artifact hashing, optional JSON reporting, and native smoke commands.
 
 ## Deliverable and stop gate
+
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can the operator identify the required shell, expected result, and when to stop without running a command?
 
 Report exact revisions/configuration, command/log hash, artifact paths/sizes/hashes, warnings and first-failure/fix evidence, actual smoke observations/profile location, local/fork/PR state and remaining gaps. If native Windows is unavailable, deliver analysis/staged commands as **not yet executed**, with expected evidence and the next contingent action; do not label static review as runtime validation.
 

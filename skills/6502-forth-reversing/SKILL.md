@@ -36,6 +36,8 @@ For a counted loop, first identify where the limit, index, and caller's saved re
 
 ## 3. Produce two readings and state the limit
 
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can the reader trace one word and tell which names were supplied by the analyst?
+
 1. Deliver the raw ledger first.  Account for every byte in the claimed span exactly once per interpretation and mapping.  Label any unowned interval as unresolved.  Show calls, exits, joins, and side effects in execution order; check stack shapes on both sides of a join.
 2. Beside it, give a short Forth-style or plain-language rendering keyed to the ledger.  Mark editorial names and notation.  Introduce `IF` or loop syntax only when the lower-level edges justify it.  Keep opaque calls visible.  A known return boundary does not imply a known stack effect, and a static path does not establish that the word ran.
 3. If a token, inline width, dynamic target, or continuation is unknown, state precisely what is missing.  Stop following that edge; do not guess a width or restart at the next familiar byte.  Another independently evidenced entry can still be reported separately.  Unsupported defining words, dynamic execution, and changing mappings are not generic fall-through operations.

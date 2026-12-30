@@ -109,11 +109,22 @@ This check does not authorize branch mutations, commits, pushes, or GitHub write
 
 Recommend a focused build, regression test, or runtime check when code, tests, specifications, or realistic usage identify a credible concern material to the proposed change.  Explain directly and early what the check would resolve and whether it should precede the write-up or only final submission.  Do not treat every potentially informative measurement as mandatory, repeat sufficient checks without a relevant change, or delay a draft to exhaust hypothetical cases.  Once the proportional stopping criteria above are met, prepare the PR.  Keep genuinely required but unrun tests explicit, and label affected claims provisional; never claim a check passed when it has not run.
 
+## Demo videos for issues and pull requests
+
+Use video when seeing an interaction or a change over time helps a reviewer evaluate it.  Prefer one concise walkthrough per PR when several features fit a natural sequence.  These are upload preferences, not requirements for every contribution.
+
+* Prefer silent H.264 MP4 with no audio track.  Burn concise, readable captions into a separate band below the action.  Explain what to try and what changes without covering the controls or the result.
+* Start at 15 fps for mostly static interfaces.  Use 30 fps when motion, scrolling, or timing matters.  Do not exceed 30 fps for the review copy.
+* Keep each file under 10 MB.  This is a per-file target, not a budget for the whole PR.  Add another clip only when a separate example is easier to follow or the size limit would otherwise compromise legibility.  Choose natural breaks rather than splitting automatically by feature.  Check [GitHub's attachment limits](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files) if the destination differs.
+* Preserve the original recording.  Crop unrelated or private UI, identify mockups separately from working features, and disclose edits that affect timing or interpretation.  Check the exported files for size, format, legibility, and privacy at the expected viewing size.  Hand them to the contributor for review and manual attachment, not automatic upload.
+
 ## Tested comment lead
 
 For an issue or PR comment reporting a successful test, open with one short, plain outcome sentence such as “Tested on Windows x64 Debug -- works for me.”  Put supporting environment, checks, and material limits under **Details:** rather than making readers wait for the verdict.  Qualify the lead to the scope actually tested; do not say “works for me” for an unrun test, a failure, or an unverified broader claim.  Keep the details concise and distinguish separate builds or tests when combining evidence.
 
 ## Tone
+
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can the recipient explain the impact and tell what to reproduce, review, or decide?
 
 Write like a helpful contributor explaining the change to the maintainer, not an audit report.  Make this the default from the first draft, not a cleanup pass the user has to request.  Use plain, natural language to explain what broke, what changed, and what was tested.  First person is appropriate when describing the user's actual experience (for example, "This fixes the build on my end"); never invent experience or testing.
 

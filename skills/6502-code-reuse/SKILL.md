@@ -133,6 +133,8 @@ Supporting pairs share rows. Insertions/deletions and negatively scored replacem
 
 ## Evidence classes
 
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can a reader distinguish a shared implementation from a common idiom in one comparison?
+
 Use these labels conservatively:
 
 - **probable shared routine**: passes the locked structural threshold; still requires contextual interpretation.
