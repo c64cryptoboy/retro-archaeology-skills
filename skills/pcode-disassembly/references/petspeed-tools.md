@@ -11,6 +11,14 @@ python3 -X utf8 -m unittest discover -s scripts/petspeed -q
 
 Keep the `scripts/petspeed/` directory together, including `variant_2267.py` and `variant_02fff9b6.py` for the two non-classic runtime fingerprints. Python 3.10+ standard library only. Tests use synthetic bytes and require no commercial software, emulator or network access.
 
+**Upgrading an older two-file installation?**  For automatic selection, update the whole directory.  The classic runtime now also uses `classic_2245.json`.  To reproduce a listing with just the original classic grammar, run this from the skill directory:
+
+```sh
+python3 -X utf8 scripts/petspeed/petspeed.py PROGRAM.WOW --profile scripts/petspeed/petspeed_profile.json
+```
+
+This still checks the runtime fingerprint.  It does not select the extra classic opcodes or either variant.  Do not use it to force a different runtime through the decoder.
+
 `--source` requires the matching raw SEQ `.W` map. Supplied BASIC is annotation, not recovered or authenticated source. Preserve duplicate source anchors and the opaque map footer instead of inventing meaning. Output files must be fresh.
 
 Unknown runtime fingerprints, lengths/selectors, truncated instructions and invalid boundaries refuse. The historical base profile includes compact families, 122 explicit primary entries, and eight secondary selectors.  Automatic selection on the exact classic runtime adds four primary entries from `classic_2245.json`; an explicit `--profile` uses the supplied grammar as written. These counts are structural knowledge, not independently executed language-feature coverage.

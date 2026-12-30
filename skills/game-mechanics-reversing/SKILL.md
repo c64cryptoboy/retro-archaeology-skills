@@ -49,6 +49,8 @@ When repair/repackaging is in scope, choose preservation-faithful, normalized/re
 
 ## Completion and handoff
 
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can a newcomer play a turn from the rules, or follow the walkthrough without knowing the solution?
+
 Close the named boundary with a coverage matrix: source units/bytes; actions/adversarial contexts; state/scheduler; RNG; entities/items/resources/rooms/modes; progression/score/endings; lifecycle/persistence/reachability/recovery; documentation/discoverability; remnants and unusual-purpose dispositions. Mark each covered, not applicable, excluded or open. Scoped repair and presentation ledgers must be complete, with DO/ALT/SHOW/SAY/SKIP dispositions where applicable.
 
 Missing modules, unproved correspondence, unresolved dynamic/indirect code, unavailable material hardware behavior, unknown RNG call order or unsupported intent are explicit stop boundaries. Retain the smallest next check; do not invent certainty. Rendering every byte or finishing the game does not satisfy the audit.

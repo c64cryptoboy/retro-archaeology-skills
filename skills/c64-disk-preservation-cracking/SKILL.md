@@ -61,6 +61,8 @@ For simulation, establish source/destination, exact transformation, key/register
 
 ## Completion gate
 
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can the reader identify the preserved original, the working copy, and the limits of what was verified?
+
 An understanding-only result is ready when its bounded question, exact specimen/source mappings, producer-to-consumer evidence, failure hazards, assumptions, and unresolved observations are recorded and reviewed.  State whether each conclusion is observed, statically derived, or conditional.  Stop when that question is answered or its budget ends; a predicted transform or partial chain is not an executed bypass.
 
 A runnable derivative is ready only within its stated validation scope: master preserved; relevant loader and C64/drive responsibilities mapped; check and required effects evidenced; minimal changes audited; derived-carrier clean startup observed; and relevant later dependencies investigated proportionately.  Report which later loads, transitions, save/load, and restart behavior were tested and which remain untested.  A supported initial-load/title bypass is not whole-program validation.  Do not require unrelated loader bytes to be fully reversed once the preservation dependency is established, and do not publish proprietary inputs or derived images.

@@ -52,6 +52,8 @@ Unresolved effects or paths:
 
 ## Small worked example
 
+Optional [fresh-reader pass](../../shared/fresh-reader.md) on the draft: Can a maintainer explain the routine's inputs, effects, and one surprising case using the comments alone?
+
 See the [synthetic pointer-step example](examples/README.md) for a semantic contract, carry-path explanation, and bounded executable check using the shared CPU model.
 
 ## Completion
