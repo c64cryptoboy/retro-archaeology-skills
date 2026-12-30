@@ -109,6 +109,20 @@ class CalibrationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "did not pass"):
             locked_run.verify_lock(path)
 
+    def test_primary_and_sensitivity_show_both_peaks(self):
+        report = deepcopy(self.report)
+        known = report["knownPositive"]
+        pair = known["comparisons"][0]
+        # More locations in a second region need not mean more families.
+        repeated = dict(pair, leftRegion="copies", distinctProbableFamilies=1,
+                        probableSharedRoutines=9)
+        known["comparisons"].append(repeated)
+        variant = known["sensitivityRuns"][0]
+        variant["comparisons"] = [repeated, dict(pair, distinctProbableFamilies=2)]
+        text = calibration.render_markdown(report)
+        self.assertIn("Known positive: **3** distinct probable families, **9** probable locations", text)
+        self.assertIn("paired=16: **2** distinct probable families, **9** probable locations", text)
+
     def test_strong_counts_full_matches_not_locations_or_common_prefixes(self):
         lock = self.report["lockedConfiguration"]
         primary = json.loads(self.args[0].read_text())
@@ -123,6 +137,15 @@ class CalibrationTest(unittest.TestCase):
         self.assertEqual(limited["distinctProbableFamilies"], 1)
         self.assertEqual(limited["classification"], "limited-shared-routine-evidence")
         self.assertLess(limited["familyRepresentativeTotals"]["uniqueLeftBytes"], 256)
+
+        report["overallEvidence"] = limited
+        report["lockedRun"] = {"lockSha256": "example"}
+        text = locked_run.render_markdown(report)
+        for label, totals in (("All reported probable locations", limited),
+                              ("Strong gate (first location per family)", limited["familyRepresentativeTotals"])):
+            self.assertIn(f"{label}: **{totals['uniqueLeftBytes']}** left bytes, "
+                          f"**{totals['uniqueRightBytes']}** right bytes, "
+                          f"**{totals['supportingInstructionPairs']}** supporting pairs", text)
 
 
 if __name__ == "__main__":
