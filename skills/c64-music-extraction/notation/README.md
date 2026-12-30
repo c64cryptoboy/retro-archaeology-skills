@@ -17,6 +17,16 @@ python check_fixture.py
 
 `check_fixture.py` uses a system LilyPond or the isolated PyPI `lilypond==2.24.3` binary wheel.  For example, create a temporary venv and install `mido==1.3.3 lilypond==2.24.3` there.  No engraver or external importer is needed to emit `.ly` or `.musicxml`, or to run `test_musicxml.py`.  The included two-bar `fixture/` was authored for this test, including its hand-written gate oracle.  `fixture/make_example.py` recreates its SMF.  Its off-grid held note survives a barline as one attack, its two adjacent middle Cs remain two attacks, and the second staff starts and finishes with rests.  The negative shortens only the first C and replaces the missing duration with silence.  Both scores compile; only the correct one matches the expected releases.
 
+To call the same exporter from Python, start in the **skill directory**, one level above this folder:
+
+```python
+from notation.midi_score import engrave
+
+engrave("notation/fixture/performance.mid", "notation/fixture/plan.json", "score-out")
+```
+
+This writes `gates.csv`, `score.ly`, and `score.musicxml` to `score-out`.  Use a fresh output directory.
+
 ## Credit the selected subtune
 
 Look up the exact collection path and **one-based song number** before printing credits.  In HVSC STIL, a numbered section’s `TITLE` and `ARTIST` may identify a covered recording; they do not establish the C64 arranger or transcriber.  Keep the SID header’s file-level author separate from STIL’s subtune `NAME` and `AUTHOR`.  If the selected song has no specific credit, use the file title and song number.  Do not borrow the next song’s title, or silently label a catalog identification as verified authorship.

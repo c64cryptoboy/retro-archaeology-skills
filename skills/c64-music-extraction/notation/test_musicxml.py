@@ -4,6 +4,8 @@ import csv
 from fractions import Fraction
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
@@ -38,6 +40,17 @@ class MusicXMLTests(unittest.TestCase):
         ET.ElementTree(root).write(wrong, encoding='utf-8', xml_declaration=True)
         with self.assertRaisesRegex(ValueError, message):
             verify(wrong, self.oracle, self.plan['bars_32nds'])
+
+    def test_import_from_skill_root(self):
+        self.export()
+        target = self.out/'package'
+        subprocess.run([
+            sys.executable, '-B', '-c',
+            'from notation.midi_score import engrave; import sys; engrave(*sys.argv[1:])',
+            self.midi, self.out/'plan.json', target,
+        ], cwd=FIX.parents[1], check=True)
+        for name in ('gates.csv', 'score.ly', 'score.musicxml'):
+            self.assertEqual((target/name).read_bytes(), (self.out/name).read_bytes(), name)
 
     def test_authored_roundtrip(self):
         parts = self.export()
